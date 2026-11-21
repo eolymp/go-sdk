@@ -2156,7 +2156,6 @@ func (x *ListTestsOutput) GetItems() []*Test {
 type DescribeTestInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProblemId     string                 `protobuf:"bytes,1,opt,name=problem_id,json=problemId,proto3" json:"problem_id,omitempty"`
-	TestsetId     string                 `protobuf:"bytes,2,opt,name=testset_id,json=testsetId,proto3" json:"testset_id,omitempty"`
 	TestId        string                 `protobuf:"bytes,3,opt,name=test_id,json=testId,proto3" json:"test_id,omitempty"`
 	Version       uint32                 `protobuf:"varint,100,opt,name=version,proto3" json:"version,omitempty"` // request data for specific problem version
 	unknownFields protoimpl.UnknownFields
@@ -2196,13 +2195,6 @@ func (*DescribeTestInput) Descriptor() ([]byte, []int) {
 func (x *DescribeTestInput) GetProblemId() string {
 	if x != nil {
 		return x.ProblemId
-	}
-	return ""
-}
-
-func (x *DescribeTestInput) GetTestsetId() string {
-	if x != nil {
-		return x.TestsetId
 	}
 	return ""
 }
@@ -2268,7 +2260,6 @@ func (x *DescribeTestOutput) GetTest() *Test {
 type CreateTestInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProblemId     string                 `protobuf:"bytes,1,opt,name=problem_id,json=problemId,proto3" json:"problem_id,omitempty"`
-	TestsetId     string                 `protobuf:"bytes,2,opt,name=testset_id,json=testsetId,proto3" json:"testset_id,omitempty"`
 	Test          *Test                  `protobuf:"bytes,3,opt,name=test,proto3" json:"test,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2307,13 +2298,6 @@ func (*CreateTestInput) Descriptor() ([]byte, []int) {
 func (x *CreateTestInput) GetProblemId() string {
 	if x != nil {
 		return x.ProblemId
-	}
-	return ""
-}
-
-func (x *CreateTestInput) GetTestsetId() string {
-	if x != nil {
-		return x.TestsetId
 	}
 	return ""
 }
@@ -2372,7 +2356,6 @@ func (x *CreateTestOutput) GetTestId() string {
 type UpdateTestInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProblemId     string                 `protobuf:"bytes,1,opt,name=problem_id,json=problemId,proto3" json:"problem_id,omitempty"`
-	TestsetId     string                 `protobuf:"bytes,2,opt,name=testset_id,json=testsetId,proto3" json:"testset_id,omitempty"` // only names the test in the alternative path, never read as a value
 	TestId        string                 `protobuf:"bytes,3,opt,name=test_id,json=testId,proto3" json:"test_id,omitempty"`
 	Test          *Test_Patch            `protobuf:"bytes,6,opt,name=test,proto3" json:"test,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2412,13 +2395,6 @@ func (*UpdateTestInput) Descriptor() ([]byte, []int) {
 func (x *UpdateTestInput) GetProblemId() string {
 	if x != nil {
 		return x.ProblemId
-	}
-	return ""
-}
-
-func (x *UpdateTestInput) GetTestsetId() string {
-	if x != nil {
-		return x.TestsetId
 	}
 	return ""
 }
@@ -2476,7 +2452,6 @@ func (*UpdateTestOutput) Descriptor() ([]byte, []int) {
 type DeleteTestInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProblemId     string                 `protobuf:"bytes,1,opt,name=problem_id,json=problemId,proto3" json:"problem_id,omitempty"`
-	TestsetId     string                 `protobuf:"bytes,2,opt,name=testset_id,json=testsetId,proto3" json:"testset_id,omitempty"`
 	TestId        string                 `protobuf:"bytes,3,opt,name=test_id,json=testId,proto3" json:"test_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2515,13 +2490,6 @@ func (*DeleteTestInput) Descriptor() ([]byte, []int) {
 func (x *DeleteTestInput) GetProblemId() string {
 	if x != nil {
 		return x.ProblemId
-	}
-	return ""
-}
-
-func (x *DeleteTestInput) GetTestsetId() string {
-	if x != nil {
-		return x.TestsetId
 	}
 	return ""
 }
@@ -2786,39 +2754,31 @@ const file_eolymp_atlas_testing_service_proto_rawDesc = "" +
 	"\aversion\x18d \x01(\rR\aversion\"Q\n" +
 	"\x0fListTestsOutput\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12(\n" +
-	"\x05items\x18\x02 \x03(\v2\x12.eolymp.atlas.TestR\x05items\"\x84\x01\n" +
+	"\x05items\x18\x02 \x03(\v2\x12.eolymp.atlas.TestR\x05items\"e\n" +
 	"\x11DescribeTestInput\x12\x1d\n" +
 	"\n" +
-	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x1d\n" +
-	"\n" +
-	"testset_id\x18\x02 \x01(\tR\ttestsetId\x12\x17\n" +
+	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x17\n" +
 	"\atest_id\x18\x03 \x01(\tR\x06testId\x12\x18\n" +
 	"\aversion\x18d \x01(\rR\aversion\"<\n" +
 	"\x12DescribeTestOutput\x12&\n" +
-	"\x04test\x18\x01 \x01(\v2\x12.eolymp.atlas.TestR\x04test\"w\n" +
+	"\x04test\x18\x01 \x01(\v2\x12.eolymp.atlas.TestR\x04test\"X\n" +
 	"\x0fCreateTestInput\x12\x1d\n" +
 	"\n" +
-	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x1d\n" +
-	"\n" +
-	"testset_id\x18\x02 \x01(\tR\ttestsetId\x12&\n" +
+	"problem_id\x18\x01 \x01(\tR\tproblemId\x12&\n" +
 	"\x04test\x18\x03 \x01(\v2\x12.eolymp.atlas.TestR\x04test\"+\n" +
 	"\x10CreateTestOutput\x12\x17\n" +
-	"\atest_id\x18\x01 \x01(\tR\x06testId\"\xa2\x01\n" +
+	"\atest_id\x18\x01 \x01(\tR\x06testId\"\x83\x01\n" +
 	"\x0fUpdateTestInput\x12\x1d\n" +
 	"\n" +
-	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x1d\n" +
-	"\n" +
-	"testset_id\x18\x02 \x01(\tR\ttestsetId\x12\x17\n" +
+	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x17\n" +
 	"\atest_id\x18\x03 \x01(\tR\x06testId\x12,\n" +
 	"\x04test\x18\x06 \x01(\v2\x18.eolymp.atlas.Test.PatchR\x04testJ\x04\b\x04\x10\x05J\x04\b\x05\x10\x06\"\x12\n" +
-	"\x10UpdateTestOutput\"h\n" +
+	"\x10UpdateTestOutput\"I\n" +
 	"\x0fDeleteTestInput\x12\x1d\n" +
 	"\n" +
-	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x1d\n" +
-	"\n" +
-	"testset_id\x18\x02 \x01(\tR\ttestsetId\x12\x17\n" +
+	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x17\n" +
 	"\atest_id\x18\x03 \x01(\tR\x06testId\"\x12\n" +
-	"\x10DeleteTestOutput2\xf7 \n" +
+	"\x10DeleteTestOutput2\xc6\x1e\n" +
 	"\x0eTestingService\x12\xc0\x01\n" +
 	"\x13UpdateTestingConfig\x12&.eolymp.atlas.UpdateTestingConfigInput\x1a'.eolymp.atlas.UpdateTestingConfigOutput\"X\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
@@ -2948,50 +2908,50 @@ const file_eolymp_atlas_testing_service_proto_rawDesc = "" +
 	"\x17\x8a\xe3\n" +
 	"\x13atlas:problem:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02!\x12\x1f/problems/{problem_id}/testsets\x12\xdb\x01\n" +
+	"\x01\x82\xd3\xe4\x93\x02!\x12\x1f/problems/{problem_id}/testsets\x12\xa4\x01\n" +
 	"\n" +
-	"CreateTest\x12\x1d.eolymp.atlas.CreateTestInput\x1a\x1e.eolymp.atlas.CreateTestOutput\"\x8d\x01\xea\xe2\n" +
+	"CreateTest\x12\x1d.eolymp.atlas.CreateTestInput\x1a\x1e.eolymp.atlas.CreateTestOutput\"W\xea\xe2\n" +
 	"\f\xf5\xe2\n" +
 	"\x00\x00 A\xf8\xe2\n" +
 	"\xc8\x01\x82\xe3\n" +
 	"\x17\x8a\xe3\n" +
 	"\x13atlas:problem:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x02\x82\xd3\xe4\x93\x02TZ4\"2/problems/{problem_id}/testsets/{testset_id}/tests\"\x1c/problems/{problem_id}/tests\x12\xef\x01\n" +
+	"\x02\x82\xd3\xe4\x93\x02\x1e\"\x1c/problems/{problem_id}/tests\x12\xae\x01\n" +
 	"\n" +
-	"UpdateTest\x12\x1d.eolymp.atlas.UpdateTestInput\x1a\x1e.eolymp.atlas.UpdateTestOutput\"\xa1\x01\xea\xe2\n" +
+	"UpdateTest\x12\x1d.eolymp.atlas.UpdateTestInput\x1a\x1e.eolymp.atlas.UpdateTestOutput\"a\xea\xe2\n" +
 	"\f\xf5\xe2\n" +
 	"\x00\x00 A\xf8\xe2\n" +
 	"\xc8\x01\x82\xe3\n" +
 	"\x17\x8a\xe3\n" +
 	"\x13atlas:problem:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x02\x82\xd3\xe4\x93\x02hZ>\x1a</problems/{problem_id}/testsets/{testset_id}/tests/{test_id}\x1a&/problems/{problem_id}/tests/{test_id}\x12\xef\x01\n" +
+	"\x02\x82\xd3\xe4\x93\x02(\x1a&/problems/{problem_id}/tests/{test_id}\x12\xae\x01\n" +
 	"\n" +
-	"DeleteTest\x12\x1d.eolymp.atlas.DeleteTestInput\x1a\x1e.eolymp.atlas.DeleteTestOutput\"\xa1\x01\xea\xe2\n" +
+	"DeleteTest\x12\x1d.eolymp.atlas.DeleteTestInput\x1a\x1e.eolymp.atlas.DeleteTestOutput\"a\xea\xe2\n" +
 	"\f\xf5\xe2\n" +
 	"\x00\x00 A\xf8\xe2\n" +
 	"\xc8\x01\x82\xe3\n" +
 	"\x17\x8a\xe3\n" +
 	"\x13atlas:problem:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x03\x82\xd3\xe4\x93\x02hZ>*</problems/{problem_id}/testsets/{testset_id}/tests/{test_id}*&/problems/{problem_id}/tests/{test_id}\x12\xf4\x01\n" +
-	"\fDescribeTest\x12\x1f.eolymp.atlas.DescribeTestInput\x1a .eolymp.atlas.DescribeTestOutput\"\xa0\x01\xea\xe2\n" +
+	"\x03\x82\xd3\xe4\x93\x02(*&/problems/{problem_id}/tests/{test_id}\x12\xb3\x01\n" +
+	"\fDescribeTest\x12\x1f.eolymp.atlas.DescribeTestInput\x1a .eolymp.atlas.DescribeTestOutput\"`\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00 A\xf8\xe2\n" +
 	"2\x82\xe3\n" +
 	"\x17\x8a\xe3\n" +
 	"\x13atlas:problem:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02hZ>\x12</problems/{problem_id}/testsets/{testset_id}/tests/{test_id}\x12&/problems/{problem_id}/tests/{test_id}\x12\xd7\x01\n" +
-	"\tListTests\x12\x1c.eolymp.atlas.ListTestsInput\x1a\x1d.eolymp.atlas.ListTestsOutput\"\x8c\x01\xea\xe2\n" +
+	"\x01\x82\xd3\xe4\x93\x02(\x12&/problems/{problem_id}/tests/{test_id}\x12\xa0\x01\n" +
+	"\tListTests\x12\x1c.eolymp.atlas.ListTestsInput\x1a\x1d.eolymp.atlas.ListTestsOutput\"V\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00 A\xf8\xe2\n" +
 	"2\x82\xe3\n" +
 	"\x17\x8a\xe3\n" +
 	"\x13atlas:problem:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02TZ4\x122/problems/{problem_id}/testsets/{testset_id}/tests\x12\x1c/problems/{problem_id}/tests\x12\xab\x01\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x1e\x12\x1c/problems/{problem_id}/tests\x12\xab\x01\n" +
 	"\fListExamples\x12\x1f.eolymp.atlas.ListExamplesInput\x1a .eolymp.atlas.ListExamplesOutput\"X\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\xa0A\xf8\xe2\n" +

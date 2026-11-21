@@ -80,7 +80,7 @@ type Test struct {
 	Id                 string      `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	VersionId          string      `protobuf:"bytes,20,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
 	TestsetId          string      `protobuf:"bytes,2,opt,name=testset_id,json=testsetId,proto3" json:"testset_id,omitempty"`
-	Index              int32       `protobuf:"varint,3,opt,name=index,proto3" json:"index,omitempty"` // Index, a sequential number, of the test within testset.
+	Index              int32       `protobuf:"varint,3,opt,name=index,proto3" json:"index,omitempty"` // Position in the problem: tests are numbered 1 to N, by testset and then within it.
 	Status             Test_Status `protobuf:"varint,60,opt,name=status,proto3,enum=eolymp.atlas.Test_Status" json:"status,omitempty"`
 	StatusMessage      string      `protobuf:"bytes,61,opt,name=status_message,json=statusMessage,proto3" json:"status_message,omitempty"` // Additional information regarding status
 	Example            bool        `protobuf:"varint,4,opt,name=example,proto3" json:"example,omitempty"`                                  // Flag which defines if test should be shown in as an example in the problem statement
