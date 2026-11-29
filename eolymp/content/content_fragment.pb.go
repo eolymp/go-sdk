@@ -76,6 +76,55 @@ func (Fragment_Visibility) EnumDescriptor() ([]byte, []int) {
 	return file_eolymp_content_content_fragment_proto_rawDescGZIP(), []int{0, 0}
 }
 
+type Fragment_Variant int32
+
+const (
+	Fragment_UNKNOWN_VARIANT Fragment_Variant = 0
+	Fragment_ARTICLE         Fragment_Variant = 1
+	Fragment_SHOW            Fragment_Variant = 2
+)
+
+// Enum value maps for Fragment_Variant.
+var (
+	Fragment_Variant_name = map[int32]string{
+		0: "UNKNOWN_VARIANT",
+		1: "ARTICLE",
+		2: "SHOW",
+	}
+	Fragment_Variant_value = map[string]int32{
+		"UNKNOWN_VARIANT": 0,
+		"ARTICLE":         1,
+		"SHOW":            2,
+	}
+)
+
+func (x Fragment_Variant) Enum() *Fragment_Variant {
+	p := new(Fragment_Variant)
+	*p = x
+	return p
+}
+
+func (x Fragment_Variant) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Fragment_Variant) Descriptor() protoreflect.EnumDescriptor {
+	return file_eolymp_content_content_fragment_proto_enumTypes[1].Descriptor()
+}
+
+func (Fragment_Variant) Type() protoreflect.EnumType {
+	return &file_eolymp_content_content_fragment_proto_enumTypes[1]
+}
+
+func (x Fragment_Variant) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Fragment_Variant.Descriptor instead.
+func (Fragment_Variant) EnumDescriptor() ([]byte, []int) {
+	return file_eolymp_content_content_fragment_proto_rawDescGZIP(), []int{0, 1}
+}
+
 type Fragment_Extra_Field int32
 
 const (
@@ -109,11 +158,11 @@ func (x Fragment_Extra_Field) String() string {
 }
 
 func (Fragment_Extra_Field) Descriptor() protoreflect.EnumDescriptor {
-	return file_eolymp_content_content_fragment_proto_enumTypes[1].Descriptor()
+	return file_eolymp_content_content_fragment_proto_enumTypes[2].Descriptor()
 }
 
 func (Fragment_Extra_Field) Type() protoreflect.EnumType {
-	return &file_eolymp_content_content_fragment_proto_enumTypes[1]
+	return &file_eolymp_content_content_fragment_proto_enumTypes[2]
 }
 
 func (x Fragment_Extra_Field) Number() protoreflect.EnumNumber {
@@ -141,6 +190,7 @@ type Fragment struct {
 	Automatic     bool                   `protobuf:"varint,15,opt,name=automatic,proto3" json:"automatic,omitempty"`                                           // content generated automatically
 	Visibility    Fragment_Visibility    `protobuf:"varint,16,opt,name=visibility,proto3,enum=eolymp.content.Fragment_Visibility" json:"visibility,omitempty"` // treated as PUBLIC unless set otherwise
 	AllowFeedback bool                   `protobuf:"varint,20,opt,name=allow_feedback,json=allowFeedback,proto3" json:"allow_feedback,omitempty"`
+	Variant       Fragment_Variant       `protobuf:"varint,21,opt,name=variant,proto3,enum=eolymp.content.Fragment_Variant" json:"variant,omitempty"` // treated as ARTICLE unless set otherwise
 	Title         string                 `protobuf:"bytes,12,opt,name=title,proto3" json:"title,omitempty"`
 	// Types that are valid to be assigned to Kind:
 	//
@@ -280,6 +330,13 @@ func (x *Fragment) GetAllowFeedback() bool {
 		return x.AllowFeedback
 	}
 	return false
+}
+
+func (x *Fragment) GetVariant() Fragment_Variant {
+	if x != nil {
+		return x.Variant
+	}
+	return Fragment_UNKNOWN_VARIANT
 }
 
 func (x *Fragment) GetTitle() string {
@@ -444,6 +501,7 @@ type Fragment_Patch struct {
 	Title         *string                `protobuf:"bytes,12,opt,name=title,proto3,oneof" json:"title,omitempty"`
 	Visibility    *Fragment_Visibility   `protobuf:"varint,16,opt,name=visibility,proto3,enum=eolymp.content.Fragment_Visibility,oneof" json:"visibility,omitempty"`
 	AllowFeedback *bool                  `protobuf:"varint,20,opt,name=allow_feedback,json=allowFeedback,proto3,oneof" json:"allow_feedback,omitempty"`
+	Variant       *Fragment_Variant      `protobuf:"varint,21,opt,name=variant,proto3,enum=eolymp.content.Fragment_Variant,oneof" json:"variant,omitempty"`
 	// what the fragment is: a page with content, or a link somewhere else. Writing one replaces the other.
 	//
 	// Types that are valid to be assigned to Kind:
@@ -550,6 +608,13 @@ func (x *Fragment_Patch) GetAllowFeedback() bool {
 	return false
 }
 
+func (x *Fragment_Patch) GetVariant() Fragment_Variant {
+	if x != nil && x.Variant != nil {
+		return *x.Variant
+	}
+	return Fragment_UNKNOWN_VARIANT
+}
+
 func (x *Fragment_Patch) GetKind() isFragment_Patch_Kind {
 	if x != nil {
 		return x.Kind
@@ -609,7 +674,7 @@ var File_eolymp_content_content_fragment_proto protoreflect.FileDescriptor
 
 const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"\n" +
-	"%eolymp/content/content_fragment.proto\x12\x0eeolymp.content\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf7\x10\n" +
+	"%eolymp/content/content_fragment.proto\x12\x0eeolymp.content\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xed\x14\n" +
 	"\bFragment\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12,\n" +
 	"\rresource_link\x18\xe9\a \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\fresourceLink\x12&\n" +
@@ -628,7 +693,8 @@ const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"\n" +
 	"visibility\x18\x10 \x01(\x0e2#.eolymp.content.Fragment.VisibilityR\n" +
 	"visibility\x12\x7f\n" +
-	"\x0eallow_feedback\x18\x14 \x01(\bBX\xa2\xf0\xf0\xe4\x01Rreaders are asked whether the page helped them, see eolymp.content.FeedbackServiceR\rallowFeedback\x12\x14\n" +
+	"\x0eallow_feedback\x18\x14 \x01(\bBX\xa2\xf0\xf0\xe4\x01Rreaders are asked whether the page helped them, see eolymp.content.FeedbackServiceR\rallowFeedback\x12\xea\x01\n" +
+	"\avariant\x18\x15 \x01(\x0e2 .eolymp.content.Fragment.VariantB\xad\x01\xa2\xf0\xf0\xe4\x01\xa6\x01how the page is laid out: ARTICLE (default) is a reading page with one text column and a table of contents, SHOW is a show or product page made of full-width sectionsR\avariant\x12\x14\n" +
 	"\x05title\x18\f \x01(\tR\x05title\x12/\n" +
 	"\acontent\x183 \x01(\v2\x13.eolymp.ecm.ContentH\x00R\acontent\x123\n" +
 	"\x04link\x184 \x01(\v2\x1d.eolymp.content.Fragment.LinkH\x00R\x04link\x12A\n" +
@@ -643,7 +709,7 @@ const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x12\x12\n" +
 	"\x0eCONTENT_RENDER\x10\x01\x12\x11\n" +
-	"\rCONTENT_VALUE\x10\x02\x1a\x81\x05\n" +
+	"\rCONTENT_VALUE\x10\x02\x1a\xce\x05\n" +
 	"\x05Patch\x12\x17\n" +
 	"\x04path\x18\n" +
 	" \x01(\tH\x01R\x04path\x88\x01\x01\x12 \n" +
@@ -656,12 +722,13 @@ const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"\n" +
 	"visibility\x18\x10 \x01(\x0e2#.eolymp.content.Fragment.VisibilityH\bR\n" +
 	"visibility\x88\x01\x01\x12*\n" +
-	"\x0eallow_feedback\x18\x14 \x01(\bH\tR\rallowFeedback\x88\x01\x01\x12/\n" +
+	"\x0eallow_feedback\x18\x14 \x01(\bH\tR\rallowFeedback\x88\x01\x01\x12?\n" +
+	"\avariant\x18\x15 \x01(\x0e2 .eolymp.content.Fragment.VariantH\n" +
+	"R\avariant\x88\x01\x01\x12/\n" +
 	"\acontent\x183 \x01(\v2\x13.eolymp.ecm.ContentH\x00R\acontent\x123\n" +
 	"\x04link\x184 \x01(\v2\x1d.eolymp.content.Fragment.LinkH\x00R\x04link\x12\x16\n" +
 	"\x06labels\x18d \x03(\tR\x06labels\x12&\n" +
-	"\funset_labels\x18e \x01(\bH\n" +
-	"R\vunsetLabels\x88\x01\x01B\x06\n" +
+	"\funset_labels\x18e \x01(\bH\vR\vunsetLabels\x88\x01\x01B\x06\n" +
 	"\x04kindB\a\n" +
 	"\x05_pathB\f\n" +
 	"\n" +
@@ -673,14 +740,20 @@ const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"_automaticB\b\n" +
 	"\x06_titleB\r\n" +
 	"\v_visibilityB\x11\n" +
-	"\x0f_allow_feedbackB\x0f\n" +
+	"\x0f_allow_feedbackB\n" +
+	"\n" +
+	"\b_variantB\x0f\n" +
 	"\r_unset_labelsJ\x04\b\v\x10\f\"\xaa\x02\n" +
 	"\n" +
 	"Visibility\x12\x16\n" +
 	"\x12VISIBILITY_UNKNOWN\x10\x00\x12;\n" +
 	"\x06PUBLIC\x10\x01\x1a/\x9a\xf0\xf0\xe4\x01)readable by anyone who can read the space\x12i\n" +
 	"\aPRIVATE\x10\x02\x1a\\\x9a\xf0\xf0\xe4\x01Vreadable only by an admin or a trusted service, never by an anonymous or member caller\x12\\\n" +
-	"\bUNLISTED\x10\x03\x1aN\x9a\xf0\xf0\xe4\x01Hreadable by anyone who has the path, but left out of listings and searchB\x06\n" +
+	"\bUNLISTED\x10\x03\x1aN\x9a\xf0\xf0\xe4\x01Hreadable by anyone who has the path, but left out of listings and search\"\xb9\x01\n" +
+	"\aVariant\x12\x13\n" +
+	"\x0fUNKNOWN_VARIANT\x10\x00\x12K\n" +
+	"\aARTICLE\x10\x01\x1a>\x9a\xf0\xf0\xe4\x018a reading page: one text column with a table of contents\x12L\n" +
+	"\x04SHOW\x10\x02\x1aB\x9a\xf0\xf0\xe4\x01<a show or product page: full-width sections, larger headingsB\x06\n" +
 	"\x04kindB1Z/github.com/eolymp/go-sdk/eolymp/content;contentb\x06proto3"
 
 var (
@@ -695,32 +768,35 @@ func file_eolymp_content_content_fragment_proto_rawDescGZIP() []byte {
 	return file_eolymp_content_content_fragment_proto_rawDescData
 }
 
-var file_eolymp_content_content_fragment_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_eolymp_content_content_fragment_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_eolymp_content_content_fragment_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_eolymp_content_content_fragment_proto_goTypes = []any{
 	(Fragment_Visibility)(0),      // 0: eolymp.content.Fragment.Visibility
-	(Fragment_Extra_Field)(0),     // 1: eolymp.content.Fragment.Extra.Field
-	(*Fragment)(nil),              // 2: eolymp.content.Fragment
-	(*Fragment_Link)(nil),         // 3: eolymp.content.Fragment.Link
-	(*Fragment_Extra)(nil),        // 4: eolymp.content.Fragment.Extra
-	(*Fragment_Patch)(nil),        // 5: eolymp.content.Fragment.Patch
-	(*ecm.Content)(nil),           // 6: eolymp.ecm.Content
-	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
+	(Fragment_Variant)(0),         // 1: eolymp.content.Fragment.Variant
+	(Fragment_Extra_Field)(0),     // 2: eolymp.content.Fragment.Extra.Field
+	(*Fragment)(nil),              // 3: eolymp.content.Fragment
+	(*Fragment_Link)(nil),         // 4: eolymp.content.Fragment.Link
+	(*Fragment_Extra)(nil),        // 5: eolymp.content.Fragment.Extra
+	(*Fragment_Patch)(nil),        // 6: eolymp.content.Fragment.Patch
+	(*ecm.Content)(nil),           // 7: eolymp.ecm.Content
+	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
 }
 var file_eolymp_content_content_fragment_proto_depIdxs = []int32{
-	0, // 0: eolymp.content.Fragment.visibility:type_name -> eolymp.content.Fragment.Visibility
-	6, // 1: eolymp.content.Fragment.content:type_name -> eolymp.ecm.Content
-	3, // 2: eolymp.content.Fragment.link:type_name -> eolymp.content.Fragment.Link
-	7, // 3: eolymp.content.Fragment.created_at:type_name -> google.protobuf.Timestamp
-	7, // 4: eolymp.content.Fragment.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 5: eolymp.content.Fragment.Patch.visibility:type_name -> eolymp.content.Fragment.Visibility
-	6, // 6: eolymp.content.Fragment.Patch.content:type_name -> eolymp.ecm.Content
-	3, // 7: eolymp.content.Fragment.Patch.link:type_name -> eolymp.content.Fragment.Link
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	0,  // 0: eolymp.content.Fragment.visibility:type_name -> eolymp.content.Fragment.Visibility
+	1,  // 1: eolymp.content.Fragment.variant:type_name -> eolymp.content.Fragment.Variant
+	7,  // 2: eolymp.content.Fragment.content:type_name -> eolymp.ecm.Content
+	4,  // 3: eolymp.content.Fragment.link:type_name -> eolymp.content.Fragment.Link
+	8,  // 4: eolymp.content.Fragment.created_at:type_name -> google.protobuf.Timestamp
+	8,  // 5: eolymp.content.Fragment.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 6: eolymp.content.Fragment.Patch.visibility:type_name -> eolymp.content.Fragment.Visibility
+	1,  // 7: eolymp.content.Fragment.Patch.variant:type_name -> eolymp.content.Fragment.Variant
+	7,  // 8: eolymp.content.Fragment.Patch.content:type_name -> eolymp.ecm.Content
+	4,  // 9: eolymp.content.Fragment.Patch.link:type_name -> eolymp.content.Fragment.Link
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_content_content_fragment_proto_init() }
@@ -741,7 +817,7 @@ func file_eolymp_content_content_fragment_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_content_content_fragment_proto_rawDesc), len(file_eolymp_content_content_fragment_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
