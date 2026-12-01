@@ -231,8 +231,12 @@ type CompleteInput struct {
 	// "unset", so an effort sent there disables thinking.
 	Effort CompleteInput_Effort `protobuf:"varint,14,opt,name=effort,proto3,enum=eolymp.ai.CompleteInput_Effort" json:"effort,omitempty"`
 	// JSON schema the answer ending a run has to conform to, empty leaves the answer unconstrained
-	OutputSchema  string                    `protobuf:"bytes,15,opt,name=output_schema,json=outputSchema,proto3" json:"output_schema,omitempty"`
-	Compaction    *CompleteInput_Compaction `protobuf:"bytes,16,opt,name=compaction,proto3" json:"compaction,omitempty"`
+	OutputSchema string                    `protobuf:"bytes,15,opt,name=output_schema,json=outputSchema,proto3" json:"output_schema,omitempty"`
+	Compaction   *CompleteInput_Compaction `protobuf:"bytes,16,opt,name=compaction,proto3" json:"compaction,omitempty"`
+	// Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `agent`
+	// is the name of the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule
+	// it ran for. Other keys are kept too, so a new dimension needs no change to how completions are made.
+	Labels        map[string]string `protobuf:"bytes,17,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -375,6 +379,13 @@ func (x *CompleteInput) GetOutputSchema() string {
 func (x *CompleteInput) GetCompaction() *CompleteInput_Compaction {
 	if x != nil {
 		return x.Compaction
+	}
+	return nil
+}
+
+func (x *CompleteInput) GetLabels() map[string]string {
+	if x != nil {
+		return x.Labels
 	}
 	return nil
 }
@@ -817,7 +828,7 @@ type CompleteInput_Container_Skill struct {
 
 func (x *CompleteInput_Container_Skill) Reset() {
 	*x = CompleteInput_Container_Skill{}
-	mi := &file_eolymp_ai_completion_service_proto_msgTypes[7]
+	mi := &file_eolymp_ai_completion_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -829,7 +840,7 @@ func (x *CompleteInput_Container_Skill) String() string {
 func (*CompleteInput_Container_Skill) ProtoMessage() {}
 
 func (x *CompleteInput_Container_Skill) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_ai_completion_service_proto_msgTypes[7]
+	mi := &file_eolymp_ai_completion_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -870,7 +881,7 @@ var File_eolymp_ai_completion_service_proto protoreflect.FileDescriptor
 
 const file_eolymp_ai_completion_service_proto_rawDesc = "" +
 	"\n" +
-	"\"eolymp/ai/completion_service.proto\x12\teolymp.ai\x1a\x1deolymp/ai/finish_reason.proto\x1a\x17eolymp/ai/message.proto\x1a\x15eolymp/ai/usage.proto\x1a\x1eeolymp/annotations/audit.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\"\xce\v\n" +
+	"\"eolymp/ai/completion_service.proto\x12\teolymp.ai\x1a\x1deolymp/ai/finish_reason.proto\x1a\x17eolymp/ai/message.proto\x1a\x15eolymp/ai/usage.proto\x1a\x1eeolymp/annotations/audit.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\"\xc7\f\n" +
 	"\rCompleteInput\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12.\n" +
 	"\bmessages\x18\x02 \x03(\v2\x12.eolymp.ai.MessageR\bmessages\x123\n" +
@@ -892,7 +903,8 @@ const file_eolymp_ai_completion_service_proto_rawDesc = "" +
 	"\routput_schema\x18\x0f \x01(\tR\foutputSchema\x12C\n" +
 	"\n" +
 	"compaction\x18\x10 \x01(\v2#.eolymp.ai.CompleteInput.CompactionR\n" +
-	"compaction\x1a\xbd\x01\n" +
+	"compaction\x12<\n" +
+	"\x06labels\x18\x11 \x03(\v2$.eolymp.ai.CompleteInput.LabelsEntryR\x06labels\x1a\xbd\x01\n" +
 	"\x04Tool\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12 \n" +
@@ -914,7 +926,10 @@ const file_eolymp_ai_completion_service_proto_rawDesc = "" +
 	"\x05Skill\x12\x19\n" +
 	"\bskill_id\x18\x01 \x01(\tR\askillId\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x18\n" +
-	"\aversion\x18\x03 \x01(\tR\aversion\"G\n" +
+	"\aversion\x18\x03 \x01(\tR\aversion\x1a9\n" +
+	"\vLabelsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"G\n" +
 	"\n" +
 	"ToolChoice\x12\x17\n" +
 	"\x13UNKNOWN_TOOL_CHOICE\x10\x00\x12\b\n" +
@@ -996,7 +1011,7 @@ func file_eolymp_ai_completion_service_proto_rawDescGZIP() []byte {
 }
 
 var file_eolymp_ai_completion_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_eolymp_ai_completion_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_eolymp_ai_completion_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_eolymp_ai_completion_service_proto_goTypes = []any{
 	(CompleteInput_ToolChoice)(0),         // 0: eolymp.ai.CompleteInput.ToolChoice
 	(CompleteInput_Effort)(0),             // 1: eolymp.ai.CompleteInput.Effort
@@ -1008,42 +1023,44 @@ var file_eolymp_ai_completion_service_proto_goTypes = []any{
 	(*CompleteInput_Reasoning)(nil),       // 7: eolymp.ai.CompleteInput.Reasoning
 	(*CompleteInput_Compaction)(nil),      // 8: eolymp.ai.CompleteInput.Compaction
 	(*CompleteInput_Container)(nil),       // 9: eolymp.ai.CompleteInput.Container
-	(*CompleteInput_Container_Skill)(nil), // 10: eolymp.ai.CompleteInput.Container.Skill
-	(*Message)(nil),                       // 11: eolymp.ai.Message
-	(*Message_ContentBlock)(nil),          // 12: eolymp.ai.Message.ContentBlock
-	(FinishReason)(0),                     // 13: eolymp.ai.FinishReason
-	(*Usage)(nil),                         // 14: eolymp.ai.Usage
-	(*Message_ToolCall)(nil),              // 15: eolymp.ai.Message.ToolCall
-	(*Message_ToolResult)(nil),            // 16: eolymp.ai.Message.ToolResult
-	(*Message_ServerToolResult)(nil),      // 17: eolymp.ai.Message.ServerToolResult
+	nil,                                   // 10: eolymp.ai.CompleteInput.LabelsEntry
+	(*CompleteInput_Container_Skill)(nil), // 11: eolymp.ai.CompleteInput.Container.Skill
+	(*Message)(nil),                       // 12: eolymp.ai.Message
+	(*Message_ContentBlock)(nil),          // 13: eolymp.ai.Message.ContentBlock
+	(FinishReason)(0),                     // 14: eolymp.ai.FinishReason
+	(*Usage)(nil),                         // 15: eolymp.ai.Usage
+	(*Message_ToolCall)(nil),              // 16: eolymp.ai.Message.ToolCall
+	(*Message_ToolResult)(nil),            // 17: eolymp.ai.Message.ToolResult
+	(*Message_ServerToolResult)(nil),      // 18: eolymp.ai.Message.ServerToolResult
 }
 var file_eolymp_ai_completion_service_proto_depIdxs = []int32{
-	11, // 0: eolymp.ai.CompleteInput.messages:type_name -> eolymp.ai.Message
+	12, // 0: eolymp.ai.CompleteInput.messages:type_name -> eolymp.ai.Message
 	6,  // 1: eolymp.ai.CompleteInput.tools:type_name -> eolymp.ai.CompleteInput.Tool
 	0,  // 2: eolymp.ai.CompleteInput.tool_choice:type_name -> eolymp.ai.CompleteInput.ToolChoice
 	9,  // 3: eolymp.ai.CompleteInput.container:type_name -> eolymp.ai.CompleteInput.Container
 	7,  // 4: eolymp.ai.CompleteInput.reasoning:type_name -> eolymp.ai.CompleteInput.Reasoning
 	1,  // 5: eolymp.ai.CompleteInput.effort:type_name -> eolymp.ai.CompleteInput.Effort
 	8,  // 6: eolymp.ai.CompleteInput.compaction:type_name -> eolymp.ai.CompleteInput.Compaction
-	12, // 7: eolymp.ai.CompleteOutput.content:type_name -> eolymp.ai.Message.ContentBlock
-	13, // 8: eolymp.ai.CompleteOutput.finish_reason:type_name -> eolymp.ai.FinishReason
-	14, // 9: eolymp.ai.CompleteOutput.usage:type_name -> eolymp.ai.Usage
-	2,  // 10: eolymp.ai.CompleteChunk.type:type_name -> eolymp.ai.CompleteChunk.ChunkType
-	15, // 11: eolymp.ai.CompleteChunk.call:type_name -> eolymp.ai.Message.ToolCall
-	16, // 12: eolymp.ai.CompleteChunk.result:type_name -> eolymp.ai.Message.ToolResult
-	14, // 13: eolymp.ai.CompleteChunk.usage:type_name -> eolymp.ai.Usage
-	13, // 14: eolymp.ai.CompleteChunk.finish_reason:type_name -> eolymp.ai.FinishReason
-	17, // 15: eolymp.ai.CompleteChunk.server_tool_result:type_name -> eolymp.ai.Message.ServerToolResult
-	10, // 16: eolymp.ai.CompleteInput.Container.skills:type_name -> eolymp.ai.CompleteInput.Container.Skill
-	3,  // 17: eolymp.ai.CompletionService.Complete:input_type -> eolymp.ai.CompleteInput
-	3,  // 18: eolymp.ai.CompletionService.CompleteStream:input_type -> eolymp.ai.CompleteInput
-	4,  // 19: eolymp.ai.CompletionService.Complete:output_type -> eolymp.ai.CompleteOutput
-	5,  // 20: eolymp.ai.CompletionService.CompleteStream:output_type -> eolymp.ai.CompleteChunk
-	19, // [19:21] is the sub-list for method output_type
-	17, // [17:19] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	10, // 7: eolymp.ai.CompleteInput.labels:type_name -> eolymp.ai.CompleteInput.LabelsEntry
+	13, // 8: eolymp.ai.CompleteOutput.content:type_name -> eolymp.ai.Message.ContentBlock
+	14, // 9: eolymp.ai.CompleteOutput.finish_reason:type_name -> eolymp.ai.FinishReason
+	15, // 10: eolymp.ai.CompleteOutput.usage:type_name -> eolymp.ai.Usage
+	2,  // 11: eolymp.ai.CompleteChunk.type:type_name -> eolymp.ai.CompleteChunk.ChunkType
+	16, // 12: eolymp.ai.CompleteChunk.call:type_name -> eolymp.ai.Message.ToolCall
+	17, // 13: eolymp.ai.CompleteChunk.result:type_name -> eolymp.ai.Message.ToolResult
+	15, // 14: eolymp.ai.CompleteChunk.usage:type_name -> eolymp.ai.Usage
+	14, // 15: eolymp.ai.CompleteChunk.finish_reason:type_name -> eolymp.ai.FinishReason
+	18, // 16: eolymp.ai.CompleteChunk.server_tool_result:type_name -> eolymp.ai.Message.ServerToolResult
+	11, // 17: eolymp.ai.CompleteInput.Container.skills:type_name -> eolymp.ai.CompleteInput.Container.Skill
+	3,  // 18: eolymp.ai.CompletionService.Complete:input_type -> eolymp.ai.CompleteInput
+	3,  // 19: eolymp.ai.CompletionService.CompleteStream:input_type -> eolymp.ai.CompleteInput
+	4,  // 20: eolymp.ai.CompletionService.Complete:output_type -> eolymp.ai.CompleteOutput
+	5,  // 21: eolymp.ai.CompletionService.CompleteStream:output_type -> eolymp.ai.CompleteChunk
+	20, // [20:22] is the sub-list for method output_type
+	18, // [18:20] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_ai_completion_service_proto_init() }
@@ -1061,7 +1078,7 @@ func file_eolymp_ai_completion_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_ai_completion_service_proto_rawDesc), len(file_eolymp_ai_completion_service_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
