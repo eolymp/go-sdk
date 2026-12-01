@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UsageService_AggregateUsage_FullMethodName = "/eolymp.ai.UsageService/AggregateUsage"
+	UsageService_AggregateUsage_FullMethodName     = "/eolymp.ai.UsageService/AggregateUsage"
+	UsageService_DescribeTokenUsage_FullMethodName = "/eolymp.ai.UsageService/DescribeTokenUsage"
 )
 
 // UsageServiceClient is the client API for UsageService service.
@@ -33,6 +34,10 @@ type UsageServiceClient interface {
 	// events. Up to two grouping dimensions are allowed. A completion which carries no label for a dimension falls
 	// into the group with an empty value. Reading it takes read access to the space.
 	AggregateUsage(ctx context.Context, in *AggregateUsageInput, opts ...grpc.CallOption) (*AggregateUsageOutput, error)
+	// DescribeTokenUsage reports how many AI tokens the space has consumed within a period, which is what the AI
+	// token quota is measured against. The period defaults to the subscription's current quota period, or the last
+	// 30 days if the space has no subscription.
+	DescribeTokenUsage(ctx context.Context, in *DescribeTokenUsageInput, opts ...grpc.CallOption) (*DescribeTokenUsageOutput, error)
 }
 
 type usageServiceClient struct {
@@ -53,6 +58,16 @@ func (c *usageServiceClient) AggregateUsage(ctx context.Context, in *AggregateUs
 	return out, nil
 }
 
+func (c *usageServiceClient) DescribeTokenUsage(ctx context.Context, in *DescribeTokenUsageInput, opts ...grpc.CallOption) (*DescribeTokenUsageOutput, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DescribeTokenUsageOutput)
+	err := c.cc.Invoke(ctx, UsageService_DescribeTokenUsage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UsageServiceServer is the server API for UsageService service.
 // All implementations should embed UnimplementedUsageServiceServer
 // for forward compatibility.
@@ -64,6 +79,10 @@ type UsageServiceServer interface {
 	// events. Up to two grouping dimensions are allowed. A completion which carries no label for a dimension falls
 	// into the group with an empty value. Reading it takes read access to the space.
 	AggregateUsage(context.Context, *AggregateUsageInput) (*AggregateUsageOutput, error)
+	// DescribeTokenUsage reports how many AI tokens the space has consumed within a period, which is what the AI
+	// token quota is measured against. The period defaults to the subscription's current quota period, or the last
+	// 30 days if the space has no subscription.
+	DescribeTokenUsage(context.Context, *DescribeTokenUsageInput) (*DescribeTokenUsageOutput, error)
 }
 
 // UnimplementedUsageServiceServer should be embedded to have
@@ -75,6 +94,9 @@ type UnimplementedUsageServiceServer struct{}
 
 func (UnimplementedUsageServiceServer) AggregateUsage(context.Context, *AggregateUsageInput) (*AggregateUsageOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method AggregateUsage not implemented")
+}
+func (UnimplementedUsageServiceServer) DescribeTokenUsage(context.Context, *DescribeTokenUsageInput) (*DescribeTokenUsageOutput, error) {
+	return nil, status.Error(codes.Unimplemented, "method DescribeTokenUsage not implemented")
 }
 func (UnimplementedUsageServiceServer) testEmbeddedByValue() {}
 
@@ -114,6 +136,24 @@ func _UsageService_AggregateUsage_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UsageService_DescribeTokenUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DescribeTokenUsageInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsageServiceServer).DescribeTokenUsage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UsageService_DescribeTokenUsage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsageServiceServer).DescribeTokenUsage(ctx, req.(*DescribeTokenUsageInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UsageService_ServiceDesc is the grpc.ServiceDesc for UsageService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -124,6 +164,10 @@ var UsageService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AggregateUsage",
 			Handler:    _UsageService_AggregateUsage_Handler,
+		},
+		{
+			MethodName: "DescribeTokenUsage",
+			Handler:    _UsageService_DescribeTokenUsage_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

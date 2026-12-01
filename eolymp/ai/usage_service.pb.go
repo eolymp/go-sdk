@@ -248,6 +248,110 @@ func (x *AggregateUsageOutput) GetBuckets() []*AggregateUsageOutput_Bucket {
 	return nil
 }
 
+type DescribeTokenUsageInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PeriodStart   *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=period_start,json=periodStart,proto3" json:"period_start,omitempty"`
+	PeriodEnd     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=period_end,json=periodEnd,proto3" json:"period_end,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DescribeTokenUsageInput) Reset() {
+	*x = DescribeTokenUsageInput{}
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DescribeTokenUsageInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DescribeTokenUsageInput) ProtoMessage() {}
+
+func (x *DescribeTokenUsageInput) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DescribeTokenUsageInput.ProtoReflect.Descriptor instead.
+func (*DescribeTokenUsageInput) Descriptor() ([]byte, []int) {
+	return file_eolymp_ai_usage_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DescribeTokenUsageInput) GetPeriodStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PeriodStart
+	}
+	return nil
+}
+
+func (x *DescribeTokenUsageInput) GetPeriodEnd() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PeriodEnd
+	}
+	return nil
+}
+
+type DescribeTokenUsageOutput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BilledTokens  uint64                 `protobuf:"varint,1,opt,name=billed_tokens,json=billedTokens,proto3" json:"billed_tokens,omitempty"` // tokens counted against the AI token quota within the period
+	Completions   uint32                 `protobuf:"varint,2,opt,name=completions,proto3" json:"completions,omitempty"`                       // number of completions within the period
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DescribeTokenUsageOutput) Reset() {
+	*x = DescribeTokenUsageOutput{}
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DescribeTokenUsageOutput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DescribeTokenUsageOutput) ProtoMessage() {}
+
+func (x *DescribeTokenUsageOutput) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DescribeTokenUsageOutput.ProtoReflect.Descriptor instead.
+func (*DescribeTokenUsageOutput) Descriptor() ([]byte, []int) {
+	return file_eolymp_ai_usage_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *DescribeTokenUsageOutput) GetBilledTokens() uint64 {
+	if x != nil {
+		return x.BilledTokens
+	}
+	return 0
+}
+
+func (x *DescribeTokenUsageOutput) GetCompletions() uint32 {
+	if x != nil {
+		return x.Completions
+	}
+	return 0
+}
+
 type AggregateUsageInput_Filter struct {
 	state         protoimpl.MessageState      `protogen:"open.v1"`
 	Agent         []*wellknown.ExpressionEnum `protobuf:"bytes,1,rep,name=agent,proto3" json:"agent,omitempty"`
@@ -259,7 +363,7 @@ type AggregateUsageInput_Filter struct {
 
 func (x *AggregateUsageInput_Filter) Reset() {
 	*x = AggregateUsageInput_Filter{}
-	mi := &file_eolymp_ai_usage_service_proto_msgTypes[2]
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -271,7 +375,7 @@ func (x *AggregateUsageInput_Filter) String() string {
 func (*AggregateUsageInput_Filter) ProtoMessage() {}
 
 func (x *AggregateUsageInput_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_ai_usage_service_proto_msgTypes[2]
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -318,7 +422,7 @@ type AggregateUsageOutput_Bucket struct {
 
 func (x *AggregateUsageOutput_Bucket) Reset() {
 	*x = AggregateUsageOutput_Bucket{}
-	mi := &file_eolymp_ai_usage_service_proto_msgTypes[3]
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -330,7 +434,7 @@ func (x *AggregateUsageOutput_Bucket) String() string {
 func (*AggregateUsageOutput_Bucket) ProtoMessage() {}
 
 func (x *AggregateUsageOutput_Bucket) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_ai_usage_service_proto_msgTypes[3]
+	mi := &file_eolymp_ai_usage_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -394,7 +498,14 @@ const file_eolymp_ai_usage_service_proto_rawDesc = "" +
 	"dimensions\x18\x02 \x03(\tR\n" +
 	"dimensions\x12\x14\n" +
 	"\x05value\x18\n" +
-	" \x01(\x04R\x05value2\xce\x01\n" +
+	" \x01(\x04R\x05value\"\x93\x01\n" +
+	"\x17DescribeTokenUsageInput\x12=\n" +
+	"\fperiod_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\vperiodStart\x129\n" +
+	"\n" +
+	"period_end\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tperiodEnd\"a\n" +
+	"\x18DescribeTokenUsageOutput\x12#\n" +
+	"\rbilled_tokens\x18\x01 \x01(\x04R\fbilledTokens\x12 \n" +
+	"\vcompletions\x18\x02 \x01(\rR\vcompletions2\xf7\x02\n" +
 	"\fUsageService\x12\xa0\x01\n" +
 	"\x0eAggregateUsage\x12\x1e.eolymp.ai.AggregateUsageInput\x1a\x1f.eolymp.ai.AggregateUsageOutput\"M\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
@@ -403,7 +514,15 @@ const file_eolymp_ai_usage_service_proto_rawDesc = "" +
 	"\x17\x8a\xe3\n" +
 	"\x13universe:space:read\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/ai/usage:aggregate\x1a\x1b\x82\xf0\xf0\xe4\x01\x15eolymp.universe.SpaceB'Z%github.com/eolymp/go-sdk/eolymp/ai;aib\x06proto3"
+	"\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/ai/usage:aggregate\x12\xa6\x01\n" +
+	"\x12DescribeTokenUsage\x12\".eolymp.ai.DescribeTokenUsageInput\x1a#.eolymp.ai.DescribeTokenUsageOutput\"G\xea\xe2\n" +
+	"\v\xf5\xe2\n" +
+	"\x00\x00\xa0@\xf8\xe2\n" +
+	"\x14\x82\xe3\n" +
+	"\x17\x8a\xe3\n" +
+	"\x13universe:space:read\xa2\xe3\n" +
+	"\x04\xa8\xe3\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x0f\x12\r/usage/tokens\x1a\x1b\x82\xf0\xf0\xe4\x01\x15eolymp.universe.SpaceB'Z%github.com/eolymp/go-sdk/eolymp/ai;aib\x06proto3"
 
 var (
 	file_eolymp_ai_usage_service_proto_rawDescOnce sync.Once
@@ -418,35 +537,41 @@ func file_eolymp_ai_usage_service_proto_rawDescGZIP() []byte {
 }
 
 var file_eolymp_ai_usage_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_eolymp_ai_usage_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_eolymp_ai_usage_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_eolymp_ai_usage_service_proto_goTypes = []any{
 	(AggregateUsageInput_Metric)(0),     // 0: eolymp.ai.AggregateUsageInput.Metric
 	(AggregateUsageInput_Dimension)(0),  // 1: eolymp.ai.AggregateUsageInput.Dimension
 	(*AggregateUsageInput)(nil),         // 2: eolymp.ai.AggregateUsageInput
 	(*AggregateUsageOutput)(nil),        // 3: eolymp.ai.AggregateUsageOutput
-	(*AggregateUsageInput_Filter)(nil),  // 4: eolymp.ai.AggregateUsageInput.Filter
-	(*AggregateUsageOutput_Bucket)(nil), // 5: eolymp.ai.AggregateUsageOutput.Bucket
-	(*timestamppb.Timestamp)(nil),       // 6: google.protobuf.Timestamp
-	(*wellknown.ExpressionEnum)(nil),    // 7: eolymp.wellknown.ExpressionEnum
-	(*wellknown.ExpressionID)(nil),      // 8: eolymp.wellknown.ExpressionID
+	(*DescribeTokenUsageInput)(nil),     // 4: eolymp.ai.DescribeTokenUsageInput
+	(*DescribeTokenUsageOutput)(nil),    // 5: eolymp.ai.DescribeTokenUsageOutput
+	(*AggregateUsageInput_Filter)(nil),  // 6: eolymp.ai.AggregateUsageInput.Filter
+	(*AggregateUsageOutput_Bucket)(nil), // 7: eolymp.ai.AggregateUsageOutput.Bucket
+	(*timestamppb.Timestamp)(nil),       // 8: google.protobuf.Timestamp
+	(*wellknown.ExpressionEnum)(nil),    // 9: eolymp.wellknown.ExpressionEnum
+	(*wellknown.ExpressionID)(nil),      // 10: eolymp.wellknown.ExpressionID
 }
 var file_eolymp_ai_usage_service_proto_depIdxs = []int32{
 	0,  // 0: eolymp.ai.AggregateUsageInput.metric:type_name -> eolymp.ai.AggregateUsageInput.Metric
 	1,  // 1: eolymp.ai.AggregateUsageInput.group_by:type_name -> eolymp.ai.AggregateUsageInput.Dimension
-	6,  // 2: eolymp.ai.AggregateUsageInput.range_start:type_name -> google.protobuf.Timestamp
-	6,  // 3: eolymp.ai.AggregateUsageInput.range_end:type_name -> google.protobuf.Timestamp
-	4,  // 4: eolymp.ai.AggregateUsageInput.filters:type_name -> eolymp.ai.AggregateUsageInput.Filter
-	5,  // 5: eolymp.ai.AggregateUsageOutput.buckets:type_name -> eolymp.ai.AggregateUsageOutput.Bucket
-	7,  // 6: eolymp.ai.AggregateUsageInput.Filter.agent:type_name -> eolymp.wellknown.ExpressionEnum
-	8,  // 7: eolymp.ai.AggregateUsageInput.Filter.user_id:type_name -> eolymp.wellknown.ExpressionID
-	8,  // 8: eolymp.ai.AggregateUsageInput.Filter.rule_id:type_name -> eolymp.wellknown.ExpressionID
-	2,  // 9: eolymp.ai.UsageService.AggregateUsage:input_type -> eolymp.ai.AggregateUsageInput
-	3,  // 10: eolymp.ai.UsageService.AggregateUsage:output_type -> eolymp.ai.AggregateUsageOutput
-	10, // [10:11] is the sub-list for method output_type
-	9,  // [9:10] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	8,  // 2: eolymp.ai.AggregateUsageInput.range_start:type_name -> google.protobuf.Timestamp
+	8,  // 3: eolymp.ai.AggregateUsageInput.range_end:type_name -> google.protobuf.Timestamp
+	6,  // 4: eolymp.ai.AggregateUsageInput.filters:type_name -> eolymp.ai.AggregateUsageInput.Filter
+	7,  // 5: eolymp.ai.AggregateUsageOutput.buckets:type_name -> eolymp.ai.AggregateUsageOutput.Bucket
+	8,  // 6: eolymp.ai.DescribeTokenUsageInput.period_start:type_name -> google.protobuf.Timestamp
+	8,  // 7: eolymp.ai.DescribeTokenUsageInput.period_end:type_name -> google.protobuf.Timestamp
+	9,  // 8: eolymp.ai.AggregateUsageInput.Filter.agent:type_name -> eolymp.wellknown.ExpressionEnum
+	10, // 9: eolymp.ai.AggregateUsageInput.Filter.user_id:type_name -> eolymp.wellknown.ExpressionID
+	10, // 10: eolymp.ai.AggregateUsageInput.Filter.rule_id:type_name -> eolymp.wellknown.ExpressionID
+	2,  // 11: eolymp.ai.UsageService.AggregateUsage:input_type -> eolymp.ai.AggregateUsageInput
+	4,  // 12: eolymp.ai.UsageService.DescribeTokenUsage:input_type -> eolymp.ai.DescribeTokenUsageInput
+	3,  // 13: eolymp.ai.UsageService.AggregateUsage:output_type -> eolymp.ai.AggregateUsageOutput
+	5,  // 14: eolymp.ai.UsageService.DescribeTokenUsage:output_type -> eolymp.ai.DescribeTokenUsageOutput
+	13, // [13:15] is the sub-list for method output_type
+	11, // [11:13] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_ai_usage_service_proto_init() }
@@ -460,7 +585,7 @@ func file_eolymp_ai_usage_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_ai_usage_service_proto_rawDesc), len(file_eolymp_ai_usage_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   4,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

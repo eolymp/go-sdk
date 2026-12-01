@@ -110,3 +110,14 @@ func (s *UsageServiceService) AggregateUsage(ctx context.Context, in *AggregateU
 
 	return out, nil
 }
+
+func (s *UsageServiceService) DescribeTokenUsage(ctx context.Context, in *DescribeTokenUsageInput) (*DescribeTokenUsageOutput, error) {
+	out := &DescribeTokenUsageOutput{}
+	path := "/usage/tokens"
+
+	if err := s.do(ctx, "GET", path, in, out); err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}

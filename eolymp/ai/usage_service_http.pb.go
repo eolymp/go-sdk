@@ -204,6 +204,9 @@ func RegisterUsageServiceHttpHandlers(router *mux.Router, prefix string, cli Usa
 	router.Handle(prefix+"/ai/usage:aggregate", _UsageService_AggregateUsage_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.ai.UsageService.AggregateUsage")
+	router.Handle(prefix+"/usage/tokens", _UsageService_DescribeTokenUsage_Rule0(cli)).
+		Methods("GET").
+		Name("eolymp.ai.UsageService.DescribeTokenUsage")
 }
 
 // RegisterUsageServiceHttpProxy adds proxy handlers for for UsageServiceClient
@@ -223,6 +226,27 @@ func _UsageService_AggregateUsage_Rule0(cli UsageServiceClient) http.Handler {
 		var header, trailer metadata.MD
 
 		out, err := cli.AggregateUsage(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
+		if err != nil {
+			_UsageService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		_UsageService_HTTPWriteResponse(w, out, header, trailer)
+	})
+}
+
+func _UsageService_DescribeTokenUsage_Rule0(cli UsageServiceClient) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		in := &DescribeTokenUsageInput{}
+
+		if err := _UsageService_HTTPReadQueryString(r, in, 131072); err != nil {
+			_UsageService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		var header, trailer metadata.MD
+
+		out, err := cli.DescribeTokenUsage(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
 		if err != nil {
 			_UsageService_HTTPWriteErrorResponse(w, err)
 			return
