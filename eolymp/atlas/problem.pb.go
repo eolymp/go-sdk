@@ -178,10 +178,16 @@ type Problem struct {
 	// How members rated the problem.
 	Rating *Problem_Rating `protobuf:"bytes,52,opt,name=rating,proto3" json:"rating,omitempty"`
 	// Difficulty from 0 (very easy) to 5 (very hard)
-	Difficulty    uint32             `protobuf:"varint,21,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
-	Examples      []*Problem_Example `protobuf:"bytes,60,rep,name=examples,proto3" json:"examples,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Difficulty uint32 `protobuf:"varint,21,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
+	// Difficulty on the contest rating scale: a contestant with this rating solves the problem about half the
+	// time. Measured from rated contests where the problem was used, otherwise estimated from `difficulty`.
+	// 0 when the problem has neither.
+	DifficultyRating uint32 `protobuf:"varint,24,opt,name=difficulty_rating,json=difficultyRating,proto3" json:"difficulty_rating,omitempty"`
+	// The difficulty rating is estimated from `difficulty`, not measured from contest results.
+	DifficultyRatingEstimated bool               `protobuf:"varint,25,opt,name=difficulty_rating_estimated,json=difficultyRatingEstimated,proto3" json:"difficulty_rating_estimated,omitempty"`
+	Examples                  []*Problem_Example `protobuf:"bytes,60,rep,name=examples,proto3" json:"examples,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *Problem) Reset() {
@@ -382,6 +388,20 @@ func (x *Problem) GetDifficulty() uint32 {
 	return 0
 }
 
+func (x *Problem) GetDifficultyRating() uint32 {
+	if x != nil {
+		return x.DifficultyRating
+	}
+	return 0
+}
+
+func (x *Problem) GetDifficultyRatingEstimated() bool {
+	if x != nil {
+		return x.DifficultyRatingEstimated
+	}
+	return false
+}
+
 func (x *Problem) GetExamples() []*Problem_Example {
 	if x != nil {
 		return x.Examples
@@ -426,16 +446,17 @@ func (*Problem_Extra) Descriptor() ([]byte, []int) {
 }
 
 type Problem_Patch struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Number        *int32                 `protobuf:"varint,10,opt,name=number,proto3,oneof" json:"number,omitempty"`
-	Visible       *bool                  `protobuf:"varint,11,opt,name=visible,proto3,oneof" json:"visible,omitempty"`
-	Origin        *string                `protobuf:"bytes,13,opt,name=origin,proto3,oneof" json:"origin,omitempty"`
-	Topics        []string               `protobuf:"bytes,20,rep,name=topics,proto3" json:"topics,omitempty"`
-	Difficulty    *uint32                `protobuf:"varint,21,opt,name=difficulty,proto3,oneof" json:"difficulty,omitempty"`
-	UnsetTopics   *bool                  `protobuf:"varint,22,opt,name=unset_topics,json=unsetTopics,proto3,oneof" json:"unset_topics,omitempty"` // clears the topics, which an empty list cannot express
-	Type          *Problem_Type          `protobuf:"varint,23,opt,name=type,proto3,enum=eolymp.atlas.Problem_Type,oneof" json:"type,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Number           *int32                 `protobuf:"varint,10,opt,name=number,proto3,oneof" json:"number,omitempty"`
+	Visible          *bool                  `protobuf:"varint,11,opt,name=visible,proto3,oneof" json:"visible,omitempty"`
+	Origin           *string                `protobuf:"bytes,13,opt,name=origin,proto3,oneof" json:"origin,omitempty"`
+	Topics           []string               `protobuf:"bytes,20,rep,name=topics,proto3" json:"topics,omitempty"`
+	Difficulty       *uint32                `protobuf:"varint,21,opt,name=difficulty,proto3,oneof" json:"difficulty,omitempty"`
+	UnsetTopics      *bool                  `protobuf:"varint,22,opt,name=unset_topics,json=unsetTopics,proto3,oneof" json:"unset_topics,omitempty"` // clears the topics, which an empty list cannot express
+	Type             *Problem_Type          `protobuf:"varint,23,opt,name=type,proto3,enum=eolymp.atlas.Problem_Type,oneof" json:"type,omitempty"`
+	DifficultyRating *uint32                `protobuf:"varint,24,opt,name=difficulty_rating,json=difficultyRating,proto3,oneof" json:"difficulty_rating,omitempty"` // contest-measured difficulty rating, 0 goes back to the estimate
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Problem_Patch) Reset() {
@@ -515,6 +536,13 @@ func (x *Problem_Patch) GetType() Problem_Type {
 		return *x.Type
 	}
 	return Problem_UNKNOWN_TYPE
+}
+
+func (x *Problem_Patch) GetDifficultyRating() uint32 {
+	if x != nil && x.DifficultyRating != nil {
+		return *x.DifficultyRating
+	}
+	return 0
 }
 
 type Problem_Constraints struct {
@@ -738,7 +766,7 @@ var File_eolymp_atlas_problem_proto protoreflect.FileDescriptor
 
 const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\n" +
-	"\x1aeolymp/atlas/problem.proto\x12\feolymp.atlas\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\"\x8c\x18\n" +
+	"\x1aeolymp/atlas/problem.proto\x12\feolymp.atlas\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\"\xd1\x19\n" +
 	"\aProblem\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12\x19\n" +
 	"\x03url\x18\xaa\x05 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x03url\x12,\n" +
@@ -767,14 +795,16 @@ const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\x06rating\x184 \x01(\v2\x1c.eolymp.atlas.Problem.RatingB\x06\xa8\xf0\xf0\xe4\x01\x01R\x06rating\x12\x1e\n" +
 	"\n" +
 	"difficulty\x18\x15 \x01(\rR\n" +
-	"difficulty\x12A\n" +
+	"difficulty\x123\n" +
+	"\x11difficulty_rating\x18\x18 \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\x10difficultyRating\x12F\n" +
+	"\x1bdifficulty_rating_estimated\x18\x19 \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x19difficultyRatingEstimated\x12A\n" +
 	"\bexamples\x18< \x03(\v2\x1d.eolymp.atlas.Problem.ExampleB\x06\xa8\xf0\xf0\xe4\x01\x01R\bexamples\x1a\xc5\x01\n" +
 	"\x05Extra\"\xbb\x01\n" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x122\n" +
 	"\rCONTENT_VALUE\x10\x03\x1a\x1f\x9a\xf0\xf0\xe4\x01\x19include problem statement\x12\x1a\n" +
 	"\x0eCONTENT_RENDER\x10\x04\x1a\x06\xb8\xf0\xf0\xe4\x01\x01\x12O\n" +
-	"\fRATING_VALUE\x10\x05\x1a=\x9a\xf0\xf0\xe4\x017include the calling member's own rating in rating.value\x1a\xc5\x02\n" +
+	"\fRATING_VALUE\x10\x05\x1a=\x9a\xf0\xf0\xe4\x017include the calling member's own rating in rating.value\x1a\x8d\x03\n" +
 	"\x05Patch\x12\x1b\n" +
 	"\x06number\x18\n" +
 	" \x01(\x05H\x00R\x06number\x88\x01\x01\x12\x1d\n" +
@@ -785,14 +815,16 @@ const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"difficulty\x18\x15 \x01(\rH\x03R\n" +
 	"difficulty\x88\x01\x01\x12&\n" +
 	"\funset_topics\x18\x16 \x01(\bH\x04R\vunsetTopics\x88\x01\x01\x123\n" +
-	"\x04type\x18\x17 \x01(\x0e2\x1a.eolymp.atlas.Problem.TypeH\x05R\x04type\x88\x01\x01B\t\n" +
+	"\x04type\x18\x17 \x01(\x0e2\x1a.eolymp.atlas.Problem.TypeH\x05R\x04type\x88\x01\x01\x120\n" +
+	"\x11difficulty_rating\x18\x18 \x01(\rH\x06R\x10difficultyRating\x88\x01\x01B\t\n" +
 	"\a_numberB\n" +
 	"\n" +
 	"\b_visibleB\t\n" +
 	"\a_originB\r\n" +
 	"\v_difficultyB\x0f\n" +
 	"\r_unset_topicsB\a\n" +
-	"\x05_type\x1a\xf5\x01\n" +
+	"\x05_typeB\x14\n" +
+	"\x12_difficulty_rating\x1a\xf5\x01\n" +
 	"\vConstraints\x12$\n" +
 	"\x0etime_limit_min\x18< \x01(\rR\ftimeLimitMin\x12$\n" +
 	"\x0etime_limit_max\x18= \x01(\rR\ftimeLimitMax\x12\"\n" +

@@ -27,9 +27,10 @@ const (
 type ListProblemsInput_Sortable int32
 
 const (
-	ListProblemsInput_DEFAULT ListProblemsInput_Sortable = 0
-	ListProblemsInput_RECENT  ListProblemsInput_Sortable = 1
-	ListProblemsInput_POPULAR ListProblemsInput_Sortable = 2
+	ListProblemsInput_DEFAULT           ListProblemsInput_Sortable = 0
+	ListProblemsInput_RECENT            ListProblemsInput_Sortable = 1
+	ListProblemsInput_POPULAR           ListProblemsInput_Sortable = 2
+	ListProblemsInput_DIFFICULTY_RATING ListProblemsInput_Sortable = 3
 )
 
 // Enum value maps for ListProblemsInput_Sortable.
@@ -38,11 +39,13 @@ var (
 		0: "DEFAULT",
 		1: "RECENT",
 		2: "POPULAR",
+		3: "DIFFICULTY_RATING",
 	}
 	ListProblemsInput_Sortable_value = map[string]int32{
-		"DEFAULT": 0,
-		"RECENT":  1,
-		"POPULAR": 2,
+		"DEFAULT":           0,
+		"RECENT":            1,
+		"POPULAR":           2,
+		"DIFFICULTY_RATING": 3,
 	}
 )
 
@@ -1434,18 +1437,19 @@ func (x *ExportProblemOutput) GetSnapshotUrl() string {
 }
 
 type ListProblemsInput_Filter struct {
-	state         protoimpl.MessageState       `protogen:"open.v1"`
-	Id            []*wellknown.ExpressionID    `protobuf:"bytes,1,rep,name=id,proto3" json:"id,omitempty"`
-	TopicId       []*wellknown.ExpressionID    `protobuf:"bytes,2,rep,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
-	IsVisible     []*wellknown.ExpressionBool  `protobuf:"bytes,3,rep,name=is_visible,json=isVisible,proto3" json:"is_visible,omitempty"`
-	IsPrivate     []*wellknown.ExpressionBool  `protobuf:"bytes,4,rep,name=is_private,json=isPrivate,proto3" json:"is_private,omitempty"`
-	Number        []*wellknown.ExpressionInt   `protobuf:"bytes,5,rep,name=number,proto3" json:"number,omitempty"`
-	Difficulty    []*wellknown.ExpressionInt   `protobuf:"bytes,6,rep,name=difficulty,proto3" json:"difficulty,omitempty"`
-	Status        []*wellknown.ExpressionEnum  `protobuf:"bytes,7,rep,name=status,proto3" json:"status,omitempty"`
-	Score         []*wellknown.ExpressionFloat `protobuf:"bytes,9,rep,name=score,proto3" json:"score,omitempty"`
-	IsBookmarked  []*wellknown.ExpressionBool  `protobuf:"bytes,8,rep,name=is_bookmarked,json=isBookmarked,proto3" json:"is_bookmarked,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState       `protogen:"open.v1"`
+	Id               []*wellknown.ExpressionID    `protobuf:"bytes,1,rep,name=id,proto3" json:"id,omitempty"`
+	TopicId          []*wellknown.ExpressionID    `protobuf:"bytes,2,rep,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	IsVisible        []*wellknown.ExpressionBool  `protobuf:"bytes,3,rep,name=is_visible,json=isVisible,proto3" json:"is_visible,omitempty"`
+	IsPrivate        []*wellknown.ExpressionBool  `protobuf:"bytes,4,rep,name=is_private,json=isPrivate,proto3" json:"is_private,omitempty"`
+	Number           []*wellknown.ExpressionInt   `protobuf:"bytes,5,rep,name=number,proto3" json:"number,omitempty"`
+	Difficulty       []*wellknown.ExpressionInt   `protobuf:"bytes,6,rep,name=difficulty,proto3" json:"difficulty,omitempty"`
+	Status           []*wellknown.ExpressionEnum  `protobuf:"bytes,7,rep,name=status,proto3" json:"status,omitempty"`
+	Score            []*wellknown.ExpressionFloat `protobuf:"bytes,9,rep,name=score,proto3" json:"score,omitempty"`
+	IsBookmarked     []*wellknown.ExpressionBool  `protobuf:"bytes,8,rep,name=is_bookmarked,json=isBookmarked,proto3" json:"is_bookmarked,omitempty"`
+	DifficultyRating []*wellknown.ExpressionInt   `protobuf:"bytes,10,rep,name=difficulty_rating,json=difficultyRating,proto3" json:"difficulty_rating,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ListProblemsInput_Filter) Reset() {
@@ -1537,6 +1541,13 @@ func (x *ListProblemsInput_Filter) GetScore() []*wellknown.ExpressionFloat {
 func (x *ListProblemsInput_Filter) GetIsBookmarked() []*wellknown.ExpressionBool {
 	if x != nil {
 		return x.IsBookmarked
+	}
+	return nil
+}
+
+func (x *ListProblemsInput_Filter) GetDifficultyRating() []*wellknown.ExpressionInt {
+	if x != nil {
+		return x.DifficultyRating
 	}
 	return nil
 }
@@ -1642,7 +1653,7 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"\x06locale\x18\xe2\b \x01(\tR\x06locale\x128\n" +
 	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.atlas.Problem.Extra.FieldR\x05extra\"H\n" +
 	"\x15DescribeProblemOutput\x12/\n" +
-	"\aproblem\x18\x01 \x01(\v2\x15.eolymp.atlas.ProblemR\aproblem\"\x8c\t\n" +
+	"\aproblem\x18\x01 \x01(\v2\x15.eolymp.atlas.ProblemR\aproblem\"\xf1\t\n" +
 	"\x11ListProblemsInput\x12\x16\n" +
 	"\x06offset\x18\n" +
 	" \x01(\x05R\x06offset\x12\x12\n" +
@@ -1652,7 +1663,7 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"\x04sort\x182 \x01(\x0e2(.eolymp.atlas.ListProblemsInput.SortableR\x04sort\x121\n" +
 	"\x05order\x183 \x01(\x0e2\x1b.eolymp.wellknown.DirectionR\x05order\x12\x17\n" +
 	"\x06locale\x18\xe2\b \x01(\tR\x06locale\x128\n" +
-	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.atlas.Problem.Extra.FieldR\x05extra\x1a\xfa\x05\n" +
+	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.atlas.Problem.Extra.FieldR\x05extra\x1a\xc8\x06\n" +
 	"\x06Filter\x12.\n" +
 	"\x02id\x18\x01 \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\x02id\x12\x89\x02\n" +
 	"\btopic_id\x18\x02 \x03(\v2\x1e.eolymp.wellknown.ExpressionIDB\xcd\x01\xa2\xf0\xf0\xe4\x01\xc6\x01topic IDs, obtained from `list_topics`; a topic ID is opaque and a guessed one usually names a real topic of an unrelated subject, which answers with plausible but wrong problems instead of an errorR\atopicId\x12?\n" +
@@ -1666,12 +1677,15 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"difficulty\x128\n" +
 	"\x06status\x18\a \x03(\v2 .eolymp.wellknown.ExpressionEnumR\x06status\x127\n" +
 	"\x05score\x18\t \x03(\v2!.eolymp.wellknown.ExpressionFloatR\x05score\x12E\n" +
-	"\ris_bookmarked\x18\b \x03(\v2 .eolymp.wellknown.ExpressionBoolR\fisBookmarked\"0\n" +
+	"\ris_bookmarked\x18\b \x03(\v2 .eolymp.wellknown.ExpressionBoolR\fisBookmarked\x12L\n" +
+	"\x11difficulty_rating\x18\n" +
+	" \x03(\v2\x1f.eolymp.wellknown.ExpressionIntR\x10difficultyRating\"G\n" +
 	"\bSortable\x12\v\n" +
 	"\aDEFAULT\x10\x00\x12\n" +
 	"\n" +
 	"\x06RECENT\x10\x01\x12\v\n" +
-	"\aPOPULAR\x10\x02\"W\n" +
+	"\aPOPULAR\x10\x02\x12\x15\n" +
+	"\x11DIFFICULTY_RATING\x10\x03\"W\n" +
 	"\x12ListProblemsOutput\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12+\n" +
 	"\x05items\x18\x02 \x03(\v2\x15.eolymp.atlas.ProblemR\x05items\"P\n" +
@@ -1922,38 +1936,39 @@ var file_eolymp_atlas_problem_service_proto_depIdxs = []int32{
 	41, // 23: eolymp.atlas.ListProblemsInput.Filter.status:type_name -> eolymp.wellknown.ExpressionEnum
 	42, // 24: eolymp.atlas.ListProblemsInput.Filter.score:type_name -> eolymp.wellknown.ExpressionFloat
 	39, // 25: eolymp.atlas.ListProblemsInput.Filter.is_bookmarked:type_name -> eolymp.wellknown.ExpressionBool
-	40, // 26: eolymp.atlas.ListVersionsInput.Filter.number:type_name -> eolymp.wellknown.ExpressionInt
-	38, // 27: eolymp.atlas.ListVersionsInput.Filter.created_by:type_name -> eolymp.wellknown.ExpressionID
-	43, // 28: eolymp.atlas.ListVersionsInput.Filter.created_at:type_name -> eolymp.wellknown.ExpressionTimestamp
-	41, // 29: eolymp.atlas.ListVersionsInput.Filter.change_op:type_name -> eolymp.wellknown.ExpressionEnum
-	44, // 30: eolymp.atlas.ListVersionsInput.Filter.change_path:type_name -> eolymp.wellknown.ExpressionString
-	2,  // 31: eolymp.atlas.ProblemService.CreateProblem:input_type -> eolymp.atlas.CreateProblemInput
-	14, // 32: eolymp.atlas.ProblemService.UpdateProblem:input_type -> eolymp.atlas.UpdateProblemInput
-	4,  // 33: eolymp.atlas.ProblemService.DeleteProblem:input_type -> eolymp.atlas.DeleteProblemInput
-	6,  // 34: eolymp.atlas.ProblemService.DescribeProblem:input_type -> eolymp.atlas.DescribeProblemInput
-	8,  // 35: eolymp.atlas.ProblemService.ListProblems:input_type -> eolymp.atlas.ListProblemsInput
-	16, // 36: eolymp.atlas.ProblemService.SyncProblem:input_type -> eolymp.atlas.SyncProblemInput
-	18, // 37: eolymp.atlas.ProblemService.ImportProblem:input_type -> eolymp.atlas.ImportProblemInput
-	22, // 38: eolymp.atlas.ProblemService.RateProblem:input_type -> eolymp.atlas.RateProblemInput
-	20, // 39: eolymp.atlas.ProblemService.ListVersions:input_type -> eolymp.atlas.ListVersionsInput
-	24, // 40: eolymp.atlas.ProblemService.ListRuntimes:input_type -> eolymp.atlas.ListRuntimesInput
-	26, // 41: eolymp.atlas.ProblemService.ExportProblem:input_type -> eolymp.atlas.ExportProblemInput
-	3,  // 42: eolymp.atlas.ProblemService.CreateProblem:output_type -> eolymp.atlas.CreateProblemOutput
-	15, // 43: eolymp.atlas.ProblemService.UpdateProblem:output_type -> eolymp.atlas.UpdateProblemOutput
-	5,  // 44: eolymp.atlas.ProblemService.DeleteProblem:output_type -> eolymp.atlas.DeleteProblemOutput
-	7,  // 45: eolymp.atlas.ProblemService.DescribeProblem:output_type -> eolymp.atlas.DescribeProblemOutput
-	9,  // 46: eolymp.atlas.ProblemService.ListProblems:output_type -> eolymp.atlas.ListProblemsOutput
-	17, // 47: eolymp.atlas.ProblemService.SyncProblem:output_type -> eolymp.atlas.SyncProblemOutput
-	19, // 48: eolymp.atlas.ProblemService.ImportProblem:output_type -> eolymp.atlas.ImportProblemOutput
-	23, // 49: eolymp.atlas.ProblemService.RateProblem:output_type -> eolymp.atlas.RateProblemOutput
-	21, // 50: eolymp.atlas.ProblemService.ListVersions:output_type -> eolymp.atlas.ListVersionsOutput
-	25, // 51: eolymp.atlas.ProblemService.ListRuntimes:output_type -> eolymp.atlas.ListRuntimesOutput
-	27, // 52: eolymp.atlas.ProblemService.ExportProblem:output_type -> eolymp.atlas.ExportProblemOutput
-	42, // [42:53] is the sub-list for method output_type
-	31, // [31:42] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	40, // 26: eolymp.atlas.ListProblemsInput.Filter.difficulty_rating:type_name -> eolymp.wellknown.ExpressionInt
+	40, // 27: eolymp.atlas.ListVersionsInput.Filter.number:type_name -> eolymp.wellknown.ExpressionInt
+	38, // 28: eolymp.atlas.ListVersionsInput.Filter.created_by:type_name -> eolymp.wellknown.ExpressionID
+	43, // 29: eolymp.atlas.ListVersionsInput.Filter.created_at:type_name -> eolymp.wellknown.ExpressionTimestamp
+	41, // 30: eolymp.atlas.ListVersionsInput.Filter.change_op:type_name -> eolymp.wellknown.ExpressionEnum
+	44, // 31: eolymp.atlas.ListVersionsInput.Filter.change_path:type_name -> eolymp.wellknown.ExpressionString
+	2,  // 32: eolymp.atlas.ProblemService.CreateProblem:input_type -> eolymp.atlas.CreateProblemInput
+	14, // 33: eolymp.atlas.ProblemService.UpdateProblem:input_type -> eolymp.atlas.UpdateProblemInput
+	4,  // 34: eolymp.atlas.ProblemService.DeleteProblem:input_type -> eolymp.atlas.DeleteProblemInput
+	6,  // 35: eolymp.atlas.ProblemService.DescribeProblem:input_type -> eolymp.atlas.DescribeProblemInput
+	8,  // 36: eolymp.atlas.ProblemService.ListProblems:input_type -> eolymp.atlas.ListProblemsInput
+	16, // 37: eolymp.atlas.ProblemService.SyncProblem:input_type -> eolymp.atlas.SyncProblemInput
+	18, // 38: eolymp.atlas.ProblemService.ImportProblem:input_type -> eolymp.atlas.ImportProblemInput
+	22, // 39: eolymp.atlas.ProblemService.RateProblem:input_type -> eolymp.atlas.RateProblemInput
+	20, // 40: eolymp.atlas.ProblemService.ListVersions:input_type -> eolymp.atlas.ListVersionsInput
+	24, // 41: eolymp.atlas.ProblemService.ListRuntimes:input_type -> eolymp.atlas.ListRuntimesInput
+	26, // 42: eolymp.atlas.ProblemService.ExportProblem:input_type -> eolymp.atlas.ExportProblemInput
+	3,  // 43: eolymp.atlas.ProblemService.CreateProblem:output_type -> eolymp.atlas.CreateProblemOutput
+	15, // 44: eolymp.atlas.ProblemService.UpdateProblem:output_type -> eolymp.atlas.UpdateProblemOutput
+	5,  // 45: eolymp.atlas.ProblemService.DeleteProblem:output_type -> eolymp.atlas.DeleteProblemOutput
+	7,  // 46: eolymp.atlas.ProblemService.DescribeProblem:output_type -> eolymp.atlas.DescribeProblemOutput
+	9,  // 47: eolymp.atlas.ProblemService.ListProblems:output_type -> eolymp.atlas.ListProblemsOutput
+	17, // 48: eolymp.atlas.ProblemService.SyncProblem:output_type -> eolymp.atlas.SyncProblemOutput
+	19, // 49: eolymp.atlas.ProblemService.ImportProblem:output_type -> eolymp.atlas.ImportProblemOutput
+	23, // 50: eolymp.atlas.ProblemService.RateProblem:output_type -> eolymp.atlas.RateProblemOutput
+	21, // 51: eolymp.atlas.ProblemService.ListVersions:output_type -> eolymp.atlas.ListVersionsOutput
+	25, // 52: eolymp.atlas.ProblemService.ListRuntimes:output_type -> eolymp.atlas.ListRuntimesOutput
+	27, // 53: eolymp.atlas.ProblemService.ExportProblem:output_type -> eolymp.atlas.ExportProblemOutput
+	43, // [43:54] is the sub-list for method output_type
+	32, // [32:43] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_atlas_problem_service_proto_init() }
