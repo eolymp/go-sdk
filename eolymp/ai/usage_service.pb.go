@@ -80,6 +80,7 @@ const (
 	AggregateUsageInput_AGENT             AggregateUsageInput_Dimension = 1 // the `agent` label: copilot, automation, statement-translator etc.
 	AggregateUsageInput_USER_ID           AggregateUsageInput_Dimension = 2 // the `user_id` label
 	AggregateUsageInput_RULE_ID           AggregateUsageInput_Dimension = 3 // the `rule_id` label, an eolymp.automation.Rule id
+	AggregateUsageInput_CREATED_AT        AggregateUsageInput_Dimension = 4 // when the completion was made, in periods sized to the range (as AggregateEvents' OCCURRED_AT); first dimension only, periods without usage come back as zeroes
 )
 
 // Enum value maps for AggregateUsageInput_Dimension.
@@ -89,12 +90,14 @@ var (
 		1: "AGENT",
 		2: "USER_ID",
 		3: "RULE_ID",
+		4: "CREATED_AT",
 	}
 	AggregateUsageInput_Dimension_value = map[string]int32{
 		"UNKNOWN_DIMENSION": 0,
 		"AGENT":             1,
 		"USER_ID":           2,
 		"RULE_ID":           3,
+		"CREATED_AT":        4,
 	}
 )
 
@@ -361,7 +364,7 @@ var File_eolymp_ai_usage_service_proto protoreflect.FileDescriptor
 
 const file_eolymp_ai_usage_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1deolymp/ai/usage_service.proto\x12\teolymp.ai\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x90\x05\n" +
+	"\x1deolymp/ai/usage_service.proto\x12\teolymp.ai\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa0\x05\n" +
 	"\x13AggregateUsageInput\x12=\n" +
 	"\x06metric\x18\x01 \x01(\x0e2%.eolymp.ai.AggregateUsageInput.MetricR\x06metric\x12C\n" +
 	"\bgroup_by\x18\x02 \x03(\x0e2(.eolymp.ai.AggregateUsageInput.DimensionR\agroupBy\x12;\n" +
@@ -376,12 +379,14 @@ const file_eolymp_ai_usage_service_proto_rawDesc = "" +
 	"\x06Metric\x12\x12\n" +
 	"\x0eUNKNOWN_METRIC\x10\x00\x12\x11\n" +
 	"\rBILLED_TOKENS\x10\x01\x12\x0f\n" +
-	"\vCOMPLETIONS\x10\x02\"G\n" +
+	"\vCOMPLETIONS\x10\x02\"W\n" +
 	"\tDimension\x12\x15\n" +
 	"\x11UNKNOWN_DIMENSION\x10\x00\x12\t\n" +
 	"\x05AGENT\x10\x01\x12\v\n" +
 	"\aUSER_ID\x10\x02\x12\v\n" +
-	"\aRULE_ID\x10\x03\"\x98\x01\n" +
+	"\aRULE_ID\x10\x03\x12\x0e\n" +
+	"\n" +
+	"CREATED_AT\x10\x04\"\x98\x01\n" +
 	"\x14AggregateUsageOutput\x12@\n" +
 	"\abuckets\x18\x01 \x03(\v2&.eolymp.ai.AggregateUsageOutput.BucketR\abuckets\x1a>\n" +
 	"\x06Bucket\x12\x1e\n" +
