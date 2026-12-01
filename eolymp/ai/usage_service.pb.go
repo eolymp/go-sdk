@@ -81,6 +81,7 @@ const (
 	AggregateUsageInput_USER_ID           AggregateUsageInput_Dimension = 2 // the `user_id` label
 	AggregateUsageInput_RULE_ID           AggregateUsageInput_Dimension = 3 // the `rule_id` label, an eolymp.automation.Rule id
 	AggregateUsageInput_CREATED_AT        AggregateUsageInput_Dimension = 4 // when the completion was made, in periods sized to the range (as AggregateEvents' OCCURRED_AT); first dimension only, periods without usage come back as zeroes
+	AggregateUsageInput_FEATURE           AggregateUsageInput_Dimension = 5 // the `feature` label: copilot, automation, anticheat, discord, coach; empty for anything else
 )
 
 // Enum value maps for AggregateUsageInput_Dimension.
@@ -91,6 +92,7 @@ var (
 		2: "USER_ID",
 		3: "RULE_ID",
 		4: "CREATED_AT",
+		5: "FEATURE",
 	}
 	AggregateUsageInput_Dimension_value = map[string]int32{
 		"UNKNOWN_DIMENSION": 0,
@@ -98,6 +100,7 @@ var (
 		"USER_ID":           2,
 		"RULE_ID":           3,
 		"CREATED_AT":        4,
+		"FEATURE":           5,
 	}
 )
 
@@ -357,6 +360,7 @@ type AggregateUsageInput_Filter struct {
 	Agent         []*wellknown.ExpressionEnum `protobuf:"bytes,1,rep,name=agent,proto3" json:"agent,omitempty"`
 	UserId        []*wellknown.ExpressionID   `protobuf:"bytes,2,rep,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	RuleId        []*wellknown.ExpressionID   `protobuf:"bytes,3,rep,name=rule_id,json=ruleId,proto3" json:"rule_id,omitempty"`
+	Feature       []*wellknown.ExpressionEnum `protobuf:"bytes,4,rep,name=feature,proto3" json:"feature,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -408,6 +412,13 @@ func (x *AggregateUsageInput_Filter) GetUserId() []*wellknown.ExpressionID {
 func (x *AggregateUsageInput_Filter) GetRuleId() []*wellknown.ExpressionID {
 	if x != nil {
 		return x.RuleId
+	}
+	return nil
+}
+
+func (x *AggregateUsageInput_Filter) GetFeature() []*wellknown.ExpressionEnum {
+	if x != nil {
+		return x.Feature
 	}
 	return nil
 }
@@ -468,29 +479,31 @@ var File_eolymp_ai_usage_service_proto protoreflect.FileDescriptor
 
 const file_eolymp_ai_usage_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1deolymp/ai/usage_service.proto\x12\teolymp.ai\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa0\x05\n" +
+	"\x1deolymp/ai/usage_service.proto\x12\teolymp.ai\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe9\x05\n" +
 	"\x13AggregateUsageInput\x12=\n" +
 	"\x06metric\x18\x01 \x01(\x0e2%.eolymp.ai.AggregateUsageInput.MetricR\x06metric\x12C\n" +
 	"\bgroup_by\x18\x02 \x03(\x0e2(.eolymp.ai.AggregateUsageInput.DimensionR\agroupBy\x12;\n" +
 	"\vrange_start\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"rangeStart\x127\n" +
 	"\trange_end\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\brangeEnd\x12?\n" +
-	"\afilters\x18( \x01(\v2%.eolymp.ai.AggregateUsageInput.FilterR\afilters\x1a\xb2\x01\n" +
+	"\afilters\x18( \x01(\v2%.eolymp.ai.AggregateUsageInput.FilterR\afilters\x1a\xee\x01\n" +
 	"\x06Filter\x126\n" +
 	"\x05agent\x18\x01 \x03(\v2 .eolymp.wellknown.ExpressionEnumR\x05agent\x127\n" +
 	"\auser_id\x18\x02 \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\x06userId\x127\n" +
-	"\arule_id\x18\x03 \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\x06ruleId\"@\n" +
+	"\arule_id\x18\x03 \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\x06ruleId\x12:\n" +
+	"\afeature\x18\x04 \x03(\v2 .eolymp.wellknown.ExpressionEnumR\afeature\"@\n" +
 	"\x06Metric\x12\x12\n" +
 	"\x0eUNKNOWN_METRIC\x10\x00\x12\x11\n" +
 	"\rBILLED_TOKENS\x10\x01\x12\x0f\n" +
-	"\vCOMPLETIONS\x10\x02\"W\n" +
+	"\vCOMPLETIONS\x10\x02\"d\n" +
 	"\tDimension\x12\x15\n" +
 	"\x11UNKNOWN_DIMENSION\x10\x00\x12\t\n" +
 	"\x05AGENT\x10\x01\x12\v\n" +
 	"\aUSER_ID\x10\x02\x12\v\n" +
 	"\aRULE_ID\x10\x03\x12\x0e\n" +
 	"\n" +
-	"CREATED_AT\x10\x04\"\x98\x01\n" +
+	"CREATED_AT\x10\x04\x12\v\n" +
+	"\aFEATURE\x10\x05\"\x98\x01\n" +
 	"\x14AggregateUsageOutput\x12@\n" +
 	"\abuckets\x18\x01 \x03(\v2&.eolymp.ai.AggregateUsageOutput.BucketR\abuckets\x1a>\n" +
 	"\x06Bucket\x12\x1e\n" +
@@ -563,15 +576,16 @@ var file_eolymp_ai_usage_service_proto_depIdxs = []int32{
 	9,  // 8: eolymp.ai.AggregateUsageInput.Filter.agent:type_name -> eolymp.wellknown.ExpressionEnum
 	10, // 9: eolymp.ai.AggregateUsageInput.Filter.user_id:type_name -> eolymp.wellknown.ExpressionID
 	10, // 10: eolymp.ai.AggregateUsageInput.Filter.rule_id:type_name -> eolymp.wellknown.ExpressionID
-	2,  // 11: eolymp.ai.UsageService.AggregateUsage:input_type -> eolymp.ai.AggregateUsageInput
-	4,  // 12: eolymp.ai.UsageService.DescribeTokenUsage:input_type -> eolymp.ai.DescribeTokenUsageInput
-	3,  // 13: eolymp.ai.UsageService.AggregateUsage:output_type -> eolymp.ai.AggregateUsageOutput
-	5,  // 14: eolymp.ai.UsageService.DescribeTokenUsage:output_type -> eolymp.ai.DescribeTokenUsageOutput
-	13, // [13:15] is the sub-list for method output_type
-	11, // [11:13] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	9,  // 11: eolymp.ai.AggregateUsageInput.Filter.feature:type_name -> eolymp.wellknown.ExpressionEnum
+	2,  // 12: eolymp.ai.UsageService.AggregateUsage:input_type -> eolymp.ai.AggregateUsageInput
+	4,  // 13: eolymp.ai.UsageService.DescribeTokenUsage:input_type -> eolymp.ai.DescribeTokenUsageInput
+	3,  // 14: eolymp.ai.UsageService.AggregateUsage:output_type -> eolymp.ai.AggregateUsageOutput
+	5,  // 15: eolymp.ai.UsageService.DescribeTokenUsage:output_type -> eolymp.ai.DescribeTokenUsageOutput
+	14, // [14:16] is the sub-list for method output_type
+	12, // [12:14] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_ai_usage_service_proto_init() }

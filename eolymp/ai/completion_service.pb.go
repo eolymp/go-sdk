@@ -233,9 +233,10 @@ type CompleteInput struct {
 	// JSON schema the answer ending a run has to conform to, empty leaves the answer unconstrained
 	OutputSchema string                    `protobuf:"bytes,15,opt,name=output_schema,json=outputSchema,proto3" json:"output_schema,omitempty"`
 	Compaction   *CompleteInput_Compaction `protobuf:"bytes,16,opt,name=compaction,proto3" json:"compaction,omitempty"`
-	// Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `agent`
-	// is the name of the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule
-	// it ran for. Other keys are kept too, so a new dimension needs no change to how completions are made.
+	// Labels say what the completion was spent on, and are what UsageService groups and filters usage by: `feature`
+	// is the product feature it was spent for (copilot, automation, anticheat, discord, coach), `agent` the name of
+	// the agent which made the call, `user_id` the user it acted for, `rule_id` the automation rule it ran for.
+	// Other keys are kept too, so a new dimension needs no change to how completions are made.
 	Labels        map[string]string `protobuf:"bytes,17,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
