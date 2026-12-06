@@ -19,17 +19,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ProblemService_CreateProblem_FullMethodName   = "/eolymp.atlas.ProblemService/CreateProblem"
-	ProblemService_UpdateProblem_FullMethodName   = "/eolymp.atlas.ProblemService/UpdateProblem"
-	ProblemService_DeleteProblem_FullMethodName   = "/eolymp.atlas.ProblemService/DeleteProblem"
-	ProblemService_DescribeProblem_FullMethodName = "/eolymp.atlas.ProblemService/DescribeProblem"
-	ProblemService_ListProblems_FullMethodName    = "/eolymp.atlas.ProblemService/ListProblems"
-	ProblemService_SyncProblem_FullMethodName     = "/eolymp.atlas.ProblemService/SyncProblem"
-	ProblemService_ImportProblem_FullMethodName   = "/eolymp.atlas.ProblemService/ImportProblem"
-	ProblemService_RateProblem_FullMethodName     = "/eolymp.atlas.ProblemService/RateProblem"
-	ProblemService_ListVersions_FullMethodName    = "/eolymp.atlas.ProblemService/ListVersions"
-	ProblemService_ListRuntimes_FullMethodName    = "/eolymp.atlas.ProblemService/ListRuntimes"
-	ProblemService_ExportProblem_FullMethodName   = "/eolymp.atlas.ProblemService/ExportProblem"
+	ProblemService_CreateProblem_FullMethodName     = "/eolymp.atlas.ProblemService/CreateProblem"
+	ProblemService_UpdateProblem_FullMethodName     = "/eolymp.atlas.ProblemService/UpdateProblem"
+	ProblemService_DeleteProblem_FullMethodName     = "/eolymp.atlas.ProblemService/DeleteProblem"
+	ProblemService_DescribeProblem_FullMethodName   = "/eolymp.atlas.ProblemService/DescribeProblem"
+	ProblemService_ListProblems_FullMethodName      = "/eolymp.atlas.ProblemService/ListProblems"
+	ProblemService_AggregateProblems_FullMethodName = "/eolymp.atlas.ProblemService/AggregateProblems"
+	ProblemService_SyncProblem_FullMethodName       = "/eolymp.atlas.ProblemService/SyncProblem"
+	ProblemService_ImportProblem_FullMethodName     = "/eolymp.atlas.ProblemService/ImportProblem"
+	ProblemService_RateProblem_FullMethodName       = "/eolymp.atlas.ProblemService/RateProblem"
+	ProblemService_ListVersions_FullMethodName      = "/eolymp.atlas.ProblemService/ListVersions"
+	ProblemService_ListRuntimes_FullMethodName      = "/eolymp.atlas.ProblemService/ListRuntimes"
+	ProblemService_ExportProblem_FullMethodName     = "/eolymp.atlas.ProblemService/ExportProblem"
 )
 
 // ProblemServiceClient is the client API for ProblemService service.
@@ -67,6 +68,10 @@ type ProblemServiceClient interface {
 	// of items returned. Statement content is left out unless it is asked for, and the requested locale decides
 	// which statement supplies the title.
 	ListProblems(ctx context.Context, in *ListProblemsInput, opts ...grpc.CallOption) (*ListProblemsOutput, error)
+	// AggregateProblems counts the problems ListProblems would return for the same filters, per group, in one call:
+	// how many problems sit at each difficulty, for example. A problem with no value for a dimension falls into the
+	// group with an empty value.
+	AggregateProblems(ctx context.Context, in *AggregateProblemsInput, opts ...grpc.CallOption) (*AggregateProblemsOutput, error)
 	// SyncProblem pulls an imported problem from its origin again, so it applies only to problems which were
 	// created with an origin. The pulled copy replaces the local one: modifications made to the problem in this
 	// space are overwritten and cannot be recovered afterwards.
@@ -148,6 +153,16 @@ func (c *problemServiceClient) ListProblems(ctx context.Context, in *ListProblem
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListProblemsOutput)
 	err := c.cc.Invoke(ctx, ProblemService_ListProblems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *problemServiceClient) AggregateProblems(ctx context.Context, in *AggregateProblemsInput, opts ...grpc.CallOption) (*AggregateProblemsOutput, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AggregateProblemsOutput)
+	err := c.cc.Invoke(ctx, ProblemService_AggregateProblems_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -249,6 +264,10 @@ type ProblemServiceServer interface {
 	// of items returned. Statement content is left out unless it is asked for, and the requested locale decides
 	// which statement supplies the title.
 	ListProblems(context.Context, *ListProblemsInput) (*ListProblemsOutput, error)
+	// AggregateProblems counts the problems ListProblems would return for the same filters, per group, in one call:
+	// how many problems sit at each difficulty, for example. A problem with no value for a dimension falls into the
+	// group with an empty value.
+	AggregateProblems(context.Context, *AggregateProblemsInput) (*AggregateProblemsOutput, error)
 	// SyncProblem pulls an imported problem from its origin again, so it applies only to problems which were
 	// created with an origin. The pulled copy replaces the local one: modifications made to the problem in this
 	// space are overwritten and cannot be recovered afterwards.
@@ -299,6 +318,9 @@ func (UnimplementedProblemServiceServer) DescribeProblem(context.Context, *Descr
 }
 func (UnimplementedProblemServiceServer) ListProblems(context.Context, *ListProblemsInput) (*ListProblemsOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListProblems not implemented")
+}
+func (UnimplementedProblemServiceServer) AggregateProblems(context.Context, *AggregateProblemsInput) (*AggregateProblemsOutput, error) {
+	return nil, status.Error(codes.Unimplemented, "method AggregateProblems not implemented")
 }
 func (UnimplementedProblemServiceServer) SyncProblem(context.Context, *SyncProblemInput) (*SyncProblemOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method SyncProblem not implemented")
@@ -424,6 +446,24 @@ func _ProblemService_ListProblems_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ProblemServiceServer).ListProblems(ctx, req.(*ListProblemsInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProblemService_AggregateProblems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AggregateProblemsInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProblemServiceServer).AggregateProblems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProblemService_AggregateProblems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProblemServiceServer).AggregateProblems(ctx, req.(*AggregateProblemsInput))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -562,6 +602,10 @@ var ProblemService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListProblems",
 			Handler:    _ProblemService_ListProblems_Handler,
+		},
+		{
+			MethodName: "AggregateProblems",
+			Handler:    _ProblemService_AggregateProblems_Handler,
 		},
 		{
 			MethodName: "SyncProblem",

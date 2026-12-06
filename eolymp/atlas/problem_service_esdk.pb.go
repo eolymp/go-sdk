@@ -170,6 +170,17 @@ func (s *ProblemServiceService) ListProblems(ctx context.Context, in *ListProble
 	return out, nil
 }
 
+func (s *ProblemServiceService) AggregateProblems(ctx context.Context, in *AggregateProblemsInput) (*AggregateProblemsOutput, error) {
+	out := &AggregateProblemsOutput{}
+	path := "/problems:aggregate"
+
+	if err := s.do(ctx, "GET", path, in, out); err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+
 func (s *ProblemServiceService) SyncProblem(ctx context.Context, in *SyncProblemInput) (*SyncProblemOutput, error) {
 	out := &SyncProblemOutput{}
 	path := "/problems/" + url.PathEscape(in.GetProblemId()) + "/sync"

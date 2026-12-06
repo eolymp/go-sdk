@@ -76,6 +76,52 @@ func (ListProblemsInput_Sortable) EnumDescriptor() ([]byte, []int) {
 	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{7, 0}
 }
 
+type AggregateProblemsInput_Dimension int32
+
+const (
+	AggregateProblemsInput_UNKNOWN_DIMENSION AggregateProblemsInput_Dimension = 0
+	AggregateProblemsInput_DIFFICULTY        AggregateProblemsInput_Dimension = 1 // the problem's difficulty, 1 to 5, as the difficulty filter reads it; empty when it is not set
+)
+
+// Enum value maps for AggregateProblemsInput_Dimension.
+var (
+	AggregateProblemsInput_Dimension_name = map[int32]string{
+		0: "UNKNOWN_DIMENSION",
+		1: "DIFFICULTY",
+	}
+	AggregateProblemsInput_Dimension_value = map[string]int32{
+		"UNKNOWN_DIMENSION": 0,
+		"DIFFICULTY":        1,
+	}
+)
+
+func (x AggregateProblemsInput_Dimension) Enum() *AggregateProblemsInput_Dimension {
+	p := new(AggregateProblemsInput_Dimension)
+	*p = x
+	return p
+}
+
+func (x AggregateProblemsInput_Dimension) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AggregateProblemsInput_Dimension) Descriptor() protoreflect.EnumDescriptor {
+	return file_eolymp_atlas_problem_service_proto_enumTypes[1].Descriptor()
+}
+
+func (AggregateProblemsInput_Dimension) Type() protoreflect.EnumType {
+	return &file_eolymp_atlas_problem_service_proto_enumTypes[1]
+}
+
+func (x AggregateProblemsInput_Dimension) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AggregateProblemsInput_Dimension.Descriptor instead.
+func (AggregateProblemsInput_Dimension) EnumDescriptor() ([]byte, []int) {
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{9, 0}
+}
+
 type ProblemChangedEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Before        *Problem               `protobuf:"bytes,1,opt,name=before,proto3" json:"before,omitempty"`
@@ -586,6 +632,102 @@ func (x *ListProblemsOutput) GetNextPageCursor() string {
 	return ""
 }
 
+type AggregateProblemsInput struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	GroupBy       []AggregateProblemsInput_Dimension `protobuf:"varint,1,rep,packed,name=group_by,json=groupBy,proto3,enum=eolymp.atlas.AggregateProblemsInput_Dimension" json:"group_by,omitempty"`
+	Filters       *ListProblemsInput_Filter          `protobuf:"bytes,40,opt,name=filters,proto3" json:"filters,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AggregateProblemsInput) Reset() {
+	*x = AggregateProblemsInput{}
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AggregateProblemsInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AggregateProblemsInput) ProtoMessage() {}
+
+func (x *AggregateProblemsInput) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AggregateProblemsInput.ProtoReflect.Descriptor instead.
+func (*AggregateProblemsInput) Descriptor() ([]byte, []int) {
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AggregateProblemsInput) GetGroupBy() []AggregateProblemsInput_Dimension {
+	if x != nil {
+		return x.GroupBy
+	}
+	return nil
+}
+
+func (x *AggregateProblemsInput) GetFilters() *ListProblemsInput_Filter {
+	if x != nil {
+		return x.Filters
+	}
+	return nil
+}
+
+type AggregateProblemsOutput struct {
+	state         protoimpl.MessageState            `protogen:"open.v1"`
+	Buckets       []*AggregateProblemsOutput_Bucket `protobuf:"bytes,1,rep,name=buckets,proto3" json:"buckets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AggregateProblemsOutput) Reset() {
+	*x = AggregateProblemsOutput{}
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AggregateProblemsOutput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AggregateProblemsOutput) ProtoMessage() {}
+
+func (x *AggregateProblemsOutput) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AggregateProblemsOutput.ProtoReflect.Descriptor instead.
+func (*AggregateProblemsOutput) Descriptor() ([]byte, []int) {
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AggregateProblemsOutput) GetBuckets() []*AggregateProblemsOutput_Bucket {
+	if x != nil {
+		return x.Buckets
+	}
+	return nil
+}
+
 type UpdateVisibilityInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProblemId     string                 `protobuf:"bytes,1,opt,name=problem_id,json=problemId,proto3" json:"problem_id,omitempty"`
@@ -596,7 +738,7 @@ type UpdateVisibilityInput struct {
 
 func (x *UpdateVisibilityInput) Reset() {
 	*x = UpdateVisibilityInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[9]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -608,7 +750,7 @@ func (x *UpdateVisibilityInput) String() string {
 func (*UpdateVisibilityInput) ProtoMessage() {}
 
 func (x *UpdateVisibilityInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[9]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,7 +763,7 @@ func (x *UpdateVisibilityInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateVisibilityInput.ProtoReflect.Descriptor instead.
 func (*UpdateVisibilityInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{9}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateVisibilityInput) GetProblemId() string {
@@ -646,7 +788,7 @@ type UpdateVisibilityOutput struct {
 
 func (x *UpdateVisibilityOutput) Reset() {
 	*x = UpdateVisibilityOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[10]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -658,7 +800,7 @@ func (x *UpdateVisibilityOutput) String() string {
 func (*UpdateVisibilityOutput) ProtoMessage() {}
 
 func (x *UpdateVisibilityOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[10]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -671,7 +813,7 @@ func (x *UpdateVisibilityOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateVisibilityOutput.ProtoReflect.Descriptor instead.
 func (*UpdateVisibilityOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{10}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{12}
 }
 
 type UpdatePrivacyInput struct {
@@ -684,7 +826,7 @@ type UpdatePrivacyInput struct {
 
 func (x *UpdatePrivacyInput) Reset() {
 	*x = UpdatePrivacyInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[11]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -696,7 +838,7 @@ func (x *UpdatePrivacyInput) String() string {
 func (*UpdatePrivacyInput) ProtoMessage() {}
 
 func (x *UpdatePrivacyInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[11]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -709,7 +851,7 @@ func (x *UpdatePrivacyInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePrivacyInput.ProtoReflect.Descriptor instead.
 func (*UpdatePrivacyInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{11}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UpdatePrivacyInput) GetProblemId() string {
@@ -734,7 +876,7 @@ type UpdatePrivacyOutput struct {
 
 func (x *UpdatePrivacyOutput) Reset() {
 	*x = UpdatePrivacyOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[12]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -746,7 +888,7 @@ func (x *UpdatePrivacyOutput) String() string {
 func (*UpdatePrivacyOutput) ProtoMessage() {}
 
 func (x *UpdatePrivacyOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[12]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -759,7 +901,7 @@ func (x *UpdatePrivacyOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePrivacyOutput.ProtoReflect.Descriptor instead.
 func (*UpdatePrivacyOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{12}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{14}
 }
 
 type UpdateProblemInput struct {
@@ -772,7 +914,7 @@ type UpdateProblemInput struct {
 
 func (x *UpdateProblemInput) Reset() {
 	*x = UpdateProblemInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[13]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -784,7 +926,7 @@ func (x *UpdateProblemInput) String() string {
 func (*UpdateProblemInput) ProtoMessage() {}
 
 func (x *UpdateProblemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[13]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -797,7 +939,7 @@ func (x *UpdateProblemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProblemInput.ProtoReflect.Descriptor instead.
 func (*UpdateProblemInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{13}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *UpdateProblemInput) GetProblemId() string {
@@ -822,7 +964,7 @@ type UpdateProblemOutput struct {
 
 func (x *UpdateProblemOutput) Reset() {
 	*x = UpdateProblemOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[14]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -834,7 +976,7 @@ func (x *UpdateProblemOutput) String() string {
 func (*UpdateProblemOutput) ProtoMessage() {}
 
 func (x *UpdateProblemOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[14]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -847,7 +989,7 @@ func (x *UpdateProblemOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProblemOutput.ProtoReflect.Descriptor instead.
 func (*UpdateProblemOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{14}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{16}
 }
 
 type SyncProblemInput struct {
@@ -859,7 +1001,7 @@ type SyncProblemInput struct {
 
 func (x *SyncProblemInput) Reset() {
 	*x = SyncProblemInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[15]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -871,7 +1013,7 @@ func (x *SyncProblemInput) String() string {
 func (*SyncProblemInput) ProtoMessage() {}
 
 func (x *SyncProblemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[15]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -884,7 +1026,7 @@ func (x *SyncProblemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncProblemInput.ProtoReflect.Descriptor instead.
 func (*SyncProblemInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{15}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SyncProblemInput) GetProblemId() string {
@@ -902,7 +1044,7 @@ type SyncProblemOutput struct {
 
 func (x *SyncProblemOutput) Reset() {
 	*x = SyncProblemOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[16]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -914,7 +1056,7 @@ func (x *SyncProblemOutput) String() string {
 func (*SyncProblemOutput) ProtoMessage() {}
 
 func (x *SyncProblemOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[16]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -927,7 +1069,7 @@ func (x *SyncProblemOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncProblemOutput.ProtoReflect.Descriptor instead.
 func (*SyncProblemOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{16}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{18}
 }
 
 type ImportProblemInput struct {
@@ -940,7 +1082,7 @@ type ImportProblemInput struct {
 
 func (x *ImportProblemInput) Reset() {
 	*x = ImportProblemInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[17]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -952,7 +1094,7 @@ func (x *ImportProblemInput) String() string {
 func (*ImportProblemInput) ProtoMessage() {}
 
 func (x *ImportProblemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[17]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -965,7 +1107,7 @@ func (x *ImportProblemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportProblemInput.ProtoReflect.Descriptor instead.
 func (*ImportProblemInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{17}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ImportProblemInput) GetProblemId() string {
@@ -990,7 +1132,7 @@ type ImportProblemOutput struct {
 
 func (x *ImportProblemOutput) Reset() {
 	*x = ImportProblemOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[18]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1002,7 +1144,7 @@ func (x *ImportProblemOutput) String() string {
 func (*ImportProblemOutput) ProtoMessage() {}
 
 func (x *ImportProblemOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[18]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1015,7 +1157,7 @@ func (x *ImportProblemOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportProblemOutput.ProtoReflect.Descriptor instead.
 func (*ImportProblemOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{18}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{20}
 }
 
 type ListVersionsInput struct {
@@ -1033,7 +1175,7 @@ type ListVersionsInput struct {
 
 func (x *ListVersionsInput) Reset() {
 	*x = ListVersionsInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[19]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1045,7 +1187,7 @@ func (x *ListVersionsInput) String() string {
 func (*ListVersionsInput) ProtoMessage() {}
 
 func (x *ListVersionsInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[19]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1058,7 +1200,7 @@ func (x *ListVersionsInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVersionsInput.ProtoReflect.Descriptor instead.
 func (*ListVersionsInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{19}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListVersionsInput) GetProblemId() string {
@@ -1107,7 +1249,7 @@ type ListVersionsOutput struct {
 
 func (x *ListVersionsOutput) Reset() {
 	*x = ListVersionsOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[20]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1119,7 +1261,7 @@ func (x *ListVersionsOutput) String() string {
 func (*ListVersionsOutput) ProtoMessage() {}
 
 func (x *ListVersionsOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[20]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1132,7 +1274,7 @@ func (x *ListVersionsOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVersionsOutput.ProtoReflect.Descriptor instead.
 func (*ListVersionsOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{20}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListVersionsOutput) GetTotal() int32 {
@@ -1167,7 +1309,7 @@ type RateProblemInput struct {
 
 func (x *RateProblemInput) Reset() {
 	*x = RateProblemInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[21]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1179,7 +1321,7 @@ func (x *RateProblemInput) String() string {
 func (*RateProblemInput) ProtoMessage() {}
 
 func (x *RateProblemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[21]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1192,7 +1334,7 @@ func (x *RateProblemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RateProblemInput.ProtoReflect.Descriptor instead.
 func (*RateProblemInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{21}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RateProblemInput) GetProblemId() string {
@@ -1225,7 +1367,7 @@ type RateProblemOutput struct {
 
 func (x *RateProblemOutput) Reset() {
 	*x = RateProblemOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[22]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1237,7 +1379,7 @@ func (x *RateProblemOutput) String() string {
 func (*RateProblemOutput) ProtoMessage() {}
 
 func (x *RateProblemOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[22]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1250,7 +1392,7 @@ func (x *RateProblemOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RateProblemOutput.ProtoReflect.Descriptor instead.
 func (*RateProblemOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{22}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *RateProblemOutput) GetRating() *Problem_Rating {
@@ -1269,7 +1411,7 @@ type ListRuntimesInput struct {
 
 func (x *ListRuntimesInput) Reset() {
 	*x = ListRuntimesInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[23]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +1423,7 @@ func (x *ListRuntimesInput) String() string {
 func (*ListRuntimesInput) ProtoMessage() {}
 
 func (x *ListRuntimesInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[23]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +1436,7 @@ func (x *ListRuntimesInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRuntimesInput.ProtoReflect.Descriptor instead.
 func (*ListRuntimesInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{23}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListRuntimesInput) GetProblemId() string {
@@ -1314,7 +1456,7 @@ type ListRuntimesOutput struct {
 
 func (x *ListRuntimesOutput) Reset() {
 	*x = ListRuntimesOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[24]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1326,7 +1468,7 @@ func (x *ListRuntimesOutput) String() string {
 func (*ListRuntimesOutput) ProtoMessage() {}
 
 func (x *ListRuntimesOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[24]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1339,7 +1481,7 @@ func (x *ListRuntimesOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRuntimesOutput.ProtoReflect.Descriptor instead.
 func (*ListRuntimesOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{24}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListRuntimesOutput) GetTotal() int32 {
@@ -1366,7 +1508,7 @@ type ExportProblemInput struct {
 
 func (x *ExportProblemInput) Reset() {
 	*x = ExportProblemInput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[25]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1378,7 +1520,7 @@ func (x *ExportProblemInput) String() string {
 func (*ExportProblemInput) ProtoMessage() {}
 
 func (x *ExportProblemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[25]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1391,7 +1533,7 @@ func (x *ExportProblemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportProblemInput.ProtoReflect.Descriptor instead.
 func (*ExportProblemInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{25}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ExportProblemInput) GetProblemId() string {
@@ -1417,7 +1559,7 @@ type ExportProblemOutput struct {
 
 func (x *ExportProblemOutput) Reset() {
 	*x = ExportProblemOutput{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[26]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1429,7 +1571,7 @@ func (x *ExportProblemOutput) String() string {
 func (*ExportProblemOutput) ProtoMessage() {}
 
 func (x *ExportProblemOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[26]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1442,7 +1584,7 @@ func (x *ExportProblemOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportProblemOutput.ProtoReflect.Descriptor instead.
 func (*ExportProblemOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{26}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ExportProblemOutput) GetSnapshotUrl() string {
@@ -1470,7 +1612,7 @@ type ListProblemsInput_Filter struct {
 
 func (x *ListProblemsInput_Filter) Reset() {
 	*x = ListProblemsInput_Filter{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[27]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1482,7 +1624,7 @@ func (x *ListProblemsInput_Filter) String() string {
 func (*ListProblemsInput_Filter) ProtoMessage() {}
 
 func (x *ListProblemsInput_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[27]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1568,6 +1710,58 @@ func (x *ListProblemsInput_Filter) GetDifficultyRating() []*wellknown.Expression
 	return nil
 }
 
+type AggregateProblemsOutput_Bucket struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Dimensions    []string               `protobuf:"bytes,2,rep,name=dimensions,proto3" json:"dimensions,omitempty"` // one value per group_by dimension, in the same order
+	ProblemCount  uint32                 `protobuf:"varint,10,opt,name=problem_count,json=problemCount,proto3" json:"problem_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AggregateProblemsOutput_Bucket) Reset() {
+	*x = AggregateProblemsOutput_Bucket{}
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AggregateProblemsOutput_Bucket) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AggregateProblemsOutput_Bucket) ProtoMessage() {}
+
+func (x *AggregateProblemsOutput_Bucket) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AggregateProblemsOutput_Bucket.ProtoReflect.Descriptor instead.
+func (*AggregateProblemsOutput_Bucket) Descriptor() ([]byte, []int) {
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{10, 0}
+}
+
+func (x *AggregateProblemsOutput_Bucket) GetDimensions() []string {
+	if x != nil {
+		return x.Dimensions
+	}
+	return nil
+}
+
+func (x *AggregateProblemsOutput_Bucket) GetProblemCount() uint32 {
+	if x != nil {
+		return x.ProblemCount
+	}
+	return 0
+}
+
 type ListVersionsInput_Filter struct {
 	state         protoimpl.MessageState           `protogen:"open.v1"`
 	Number        []*wellknown.ExpressionInt       `protobuf:"bytes,1,rep,name=number,proto3" json:"number,omitempty"`
@@ -1581,7 +1775,7 @@ type ListVersionsInput_Filter struct {
 
 func (x *ListVersionsInput_Filter) Reset() {
 	*x = ListVersionsInput_Filter{}
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[28]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1593,7 +1787,7 @@ func (x *ListVersionsInput_Filter) String() string {
 func (*ListVersionsInput_Filter) ProtoMessage() {}
 
 func (x *ListVersionsInput_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[28]
+	mi := &file_eolymp_atlas_problem_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1606,7 +1800,7 @@ func (x *ListVersionsInput_Filter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVersionsInput_Filter.ProtoReflect.Descriptor instead.
 func (*ListVersionsInput_Filter) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{19, 0}
+	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{21, 0}
 }
 
 func (x *ListVersionsInput_Filter) GetNumber() []*wellknown.ExpressionInt {
@@ -1707,7 +1901,22 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"\x12ListProblemsOutput\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12+\n" +
 	"\x05items\x18\x02 \x03(\v2\x15.eolymp.atlas.ProblemR\x05items\x12(\n" +
-	"\x10next_page_cursor\x18\x03 \x01(\tR\x0enextPageCursor\"P\n" +
+	"\x10next_page_cursor\x18\x03 \x01(\tR\x0enextPageCursor\"\xd9\x01\n" +
+	"\x16AggregateProblemsInput\x12I\n" +
+	"\bgroup_by\x18\x01 \x03(\x0e2..eolymp.atlas.AggregateProblemsInput.DimensionR\agroupBy\x12@\n" +
+	"\afilters\x18( \x01(\v2&.eolymp.atlas.ListProblemsInput.FilterR\afilters\"2\n" +
+	"\tDimension\x12\x15\n" +
+	"\x11UNKNOWN_DIMENSION\x10\x00\x12\x0e\n" +
+	"\n" +
+	"DIFFICULTY\x10\x01\"\xb0\x01\n" +
+	"\x17AggregateProblemsOutput\x12F\n" +
+	"\abuckets\x18\x01 \x03(\v2,.eolymp.atlas.AggregateProblemsOutput.BucketR\abuckets\x1aM\n" +
+	"\x06Bucket\x12\x1e\n" +
+	"\n" +
+	"dimensions\x18\x02 \x03(\tR\n" +
+	"dimensions\x12#\n" +
+	"\rproblem_count\x18\n" +
+	" \x01(\rR\fproblemCount\"P\n" +
 	"\x15UpdateVisibilityInput\x12\x1d\n" +
 	"\n" +
 	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x18\n" +
@@ -1772,7 +1981,7 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x18\n" +
 	"\aversion\x18d \x01(\rR\aversion\"8\n" +
 	"\x13ExportProblemOutput\x12!\n" +
-	"\fsnapshot_url\x18\x01 \x01(\tR\vsnapshotUrl2\xf8\x0e\n" +
+	"\fsnapshot_url\x18\x01 \x01(\tR\vsnapshotUrl2\xa9\x10\n" +
 	"\x0eProblemService\x12\x99\x01\n" +
 	"\rCreateProblem\x12 .eolymp.atlas.CreateProblemInput\x1a!.eolymp.atlas.CreateProblemOutput\"C\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
@@ -1815,7 +2024,15 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"\x16\x8a\xe3\n" +
 	"\x12atlas:problem:read\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02\v\x12\t/problems\x12\xa5\x01\n" +
+	"\x01\x82\xd3\xe4\x93\x02\v\x12\t/problems\x12\xae\x01\n" +
+	"\x11AggregateProblems\x12$.eolymp.atlas.AggregateProblemsInput\x1a%.eolymp.atlas.AggregateProblemsOutput\"L\xea\xe2\n" +
+	"\v\xf5\xe2\n" +
+	"\x00\x00\xa0A\xf8\xe2\n" +
+	"d\x82\xe3\n" +
+	"\x16\x8a\xe3\n" +
+	"\x12atlas:problem:read\xa2\xe3\n" +
+	"\x04\xa8\xe3\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/problems:aggregate\x12\xa5\x01\n" +
 	"\vSyncProblem\x12\x1e.eolymp.atlas.SyncProblemInput\x1a\x1f.eolymp.atlas.SyncProblemOutput\"U\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\n" +
@@ -1879,115 +2096,124 @@ func file_eolymp_atlas_problem_service_proto_rawDescGZIP() []byte {
 	return file_eolymp_atlas_problem_service_proto_rawDescData
 }
 
-var file_eolymp_atlas_problem_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_eolymp_atlas_problem_service_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_eolymp_atlas_problem_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_eolymp_atlas_problem_service_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_eolymp_atlas_problem_service_proto_goTypes = []any{
-	(ListProblemsInput_Sortable)(0),       // 0: eolymp.atlas.ListProblemsInput.Sortable
-	(*ProblemChangedEvent)(nil),           // 1: eolymp.atlas.ProblemChangedEvent
-	(*CreateProblemInput)(nil),            // 2: eolymp.atlas.CreateProblemInput
-	(*CreateProblemOutput)(nil),           // 3: eolymp.atlas.CreateProblemOutput
-	(*DeleteProblemInput)(nil),            // 4: eolymp.atlas.DeleteProblemInput
-	(*DeleteProblemOutput)(nil),           // 5: eolymp.atlas.DeleteProblemOutput
-	(*DescribeProblemInput)(nil),          // 6: eolymp.atlas.DescribeProblemInput
-	(*DescribeProblemOutput)(nil),         // 7: eolymp.atlas.DescribeProblemOutput
-	(*ListProblemsInput)(nil),             // 8: eolymp.atlas.ListProblemsInput
-	(*ListProblemsOutput)(nil),            // 9: eolymp.atlas.ListProblemsOutput
-	(*UpdateVisibilityInput)(nil),         // 10: eolymp.atlas.UpdateVisibilityInput
-	(*UpdateVisibilityOutput)(nil),        // 11: eolymp.atlas.UpdateVisibilityOutput
-	(*UpdatePrivacyInput)(nil),            // 12: eolymp.atlas.UpdatePrivacyInput
-	(*UpdatePrivacyOutput)(nil),           // 13: eolymp.atlas.UpdatePrivacyOutput
-	(*UpdateProblemInput)(nil),            // 14: eolymp.atlas.UpdateProblemInput
-	(*UpdateProblemOutput)(nil),           // 15: eolymp.atlas.UpdateProblemOutput
-	(*SyncProblemInput)(nil),              // 16: eolymp.atlas.SyncProblemInput
-	(*SyncProblemOutput)(nil),             // 17: eolymp.atlas.SyncProblemOutput
-	(*ImportProblemInput)(nil),            // 18: eolymp.atlas.ImportProblemInput
-	(*ImportProblemOutput)(nil),           // 19: eolymp.atlas.ImportProblemOutput
-	(*ListVersionsInput)(nil),             // 20: eolymp.atlas.ListVersionsInput
-	(*ListVersionsOutput)(nil),            // 21: eolymp.atlas.ListVersionsOutput
-	(*RateProblemInput)(nil),              // 22: eolymp.atlas.RateProblemInput
-	(*RateProblemOutput)(nil),             // 23: eolymp.atlas.RateProblemOutput
-	(*ListRuntimesInput)(nil),             // 24: eolymp.atlas.ListRuntimesInput
-	(*ListRuntimesOutput)(nil),            // 25: eolymp.atlas.ListRuntimesOutput
-	(*ExportProblemInput)(nil),            // 26: eolymp.atlas.ExportProblemInput
-	(*ExportProblemOutput)(nil),           // 27: eolymp.atlas.ExportProblemOutput
-	(*ListProblemsInput_Filter)(nil),      // 28: eolymp.atlas.ListProblemsInput.Filter
-	(*ListVersionsInput_Filter)(nil),      // 29: eolymp.atlas.ListVersionsInput.Filter
-	(*Problem)(nil),                       // 30: eolymp.atlas.Problem
-	(*Version)(nil),                       // 31: eolymp.atlas.Version
-	(*Statement)(nil),                     // 32: eolymp.atlas.Statement
-	(Problem_Extra_Field)(0),              // 33: eolymp.atlas.Problem.Extra.Field
-	(wellknown.Direction)(0),              // 34: eolymp.wellknown.Direction
-	(*Problem_Patch)(nil),                 // 35: eolymp.atlas.Problem.Patch
-	(*Problem_Rating)(nil),                // 36: eolymp.atlas.Problem.Rating
-	(*runtime.Runtime)(nil),               // 37: eolymp.runtime.Runtime
-	(*wellknown.ExpressionID)(nil),        // 38: eolymp.wellknown.ExpressionID
-	(*wellknown.ExpressionBool)(nil),      // 39: eolymp.wellknown.ExpressionBool
-	(*wellknown.ExpressionInt)(nil),       // 40: eolymp.wellknown.ExpressionInt
-	(*wellknown.ExpressionEnum)(nil),      // 41: eolymp.wellknown.ExpressionEnum
-	(*wellknown.ExpressionFloat)(nil),     // 42: eolymp.wellknown.ExpressionFloat
-	(*wellknown.ExpressionTimestamp)(nil), // 43: eolymp.wellknown.ExpressionTimestamp
-	(*wellknown.ExpressionString)(nil),    // 44: eolymp.wellknown.ExpressionString
+	(ListProblemsInput_Sortable)(0),        // 0: eolymp.atlas.ListProblemsInput.Sortable
+	(AggregateProblemsInput_Dimension)(0),  // 1: eolymp.atlas.AggregateProblemsInput.Dimension
+	(*ProblemChangedEvent)(nil),            // 2: eolymp.atlas.ProblemChangedEvent
+	(*CreateProblemInput)(nil),             // 3: eolymp.atlas.CreateProblemInput
+	(*CreateProblemOutput)(nil),            // 4: eolymp.atlas.CreateProblemOutput
+	(*DeleteProblemInput)(nil),             // 5: eolymp.atlas.DeleteProblemInput
+	(*DeleteProblemOutput)(nil),            // 6: eolymp.atlas.DeleteProblemOutput
+	(*DescribeProblemInput)(nil),           // 7: eolymp.atlas.DescribeProblemInput
+	(*DescribeProblemOutput)(nil),          // 8: eolymp.atlas.DescribeProblemOutput
+	(*ListProblemsInput)(nil),              // 9: eolymp.atlas.ListProblemsInput
+	(*ListProblemsOutput)(nil),             // 10: eolymp.atlas.ListProblemsOutput
+	(*AggregateProblemsInput)(nil),         // 11: eolymp.atlas.AggregateProblemsInput
+	(*AggregateProblemsOutput)(nil),        // 12: eolymp.atlas.AggregateProblemsOutput
+	(*UpdateVisibilityInput)(nil),          // 13: eolymp.atlas.UpdateVisibilityInput
+	(*UpdateVisibilityOutput)(nil),         // 14: eolymp.atlas.UpdateVisibilityOutput
+	(*UpdatePrivacyInput)(nil),             // 15: eolymp.atlas.UpdatePrivacyInput
+	(*UpdatePrivacyOutput)(nil),            // 16: eolymp.atlas.UpdatePrivacyOutput
+	(*UpdateProblemInput)(nil),             // 17: eolymp.atlas.UpdateProblemInput
+	(*UpdateProblemOutput)(nil),            // 18: eolymp.atlas.UpdateProblemOutput
+	(*SyncProblemInput)(nil),               // 19: eolymp.atlas.SyncProblemInput
+	(*SyncProblemOutput)(nil),              // 20: eolymp.atlas.SyncProblemOutput
+	(*ImportProblemInput)(nil),             // 21: eolymp.atlas.ImportProblemInput
+	(*ImportProblemOutput)(nil),            // 22: eolymp.atlas.ImportProblemOutput
+	(*ListVersionsInput)(nil),              // 23: eolymp.atlas.ListVersionsInput
+	(*ListVersionsOutput)(nil),             // 24: eolymp.atlas.ListVersionsOutput
+	(*RateProblemInput)(nil),               // 25: eolymp.atlas.RateProblemInput
+	(*RateProblemOutput)(nil),              // 26: eolymp.atlas.RateProblemOutput
+	(*ListRuntimesInput)(nil),              // 27: eolymp.atlas.ListRuntimesInput
+	(*ListRuntimesOutput)(nil),             // 28: eolymp.atlas.ListRuntimesOutput
+	(*ExportProblemInput)(nil),             // 29: eolymp.atlas.ExportProblemInput
+	(*ExportProblemOutput)(nil),            // 30: eolymp.atlas.ExportProblemOutput
+	(*ListProblemsInput_Filter)(nil),       // 31: eolymp.atlas.ListProblemsInput.Filter
+	(*AggregateProblemsOutput_Bucket)(nil), // 32: eolymp.atlas.AggregateProblemsOutput.Bucket
+	(*ListVersionsInput_Filter)(nil),       // 33: eolymp.atlas.ListVersionsInput.Filter
+	(*Problem)(nil),                        // 34: eolymp.atlas.Problem
+	(*Version)(nil),                        // 35: eolymp.atlas.Version
+	(*Statement)(nil),                      // 36: eolymp.atlas.Statement
+	(Problem_Extra_Field)(0),               // 37: eolymp.atlas.Problem.Extra.Field
+	(wellknown.Direction)(0),               // 38: eolymp.wellknown.Direction
+	(*Problem_Patch)(nil),                  // 39: eolymp.atlas.Problem.Patch
+	(*Problem_Rating)(nil),                 // 40: eolymp.atlas.Problem.Rating
+	(*runtime.Runtime)(nil),                // 41: eolymp.runtime.Runtime
+	(*wellknown.ExpressionID)(nil),         // 42: eolymp.wellknown.ExpressionID
+	(*wellknown.ExpressionBool)(nil),       // 43: eolymp.wellknown.ExpressionBool
+	(*wellknown.ExpressionInt)(nil),        // 44: eolymp.wellknown.ExpressionInt
+	(*wellknown.ExpressionEnum)(nil),       // 45: eolymp.wellknown.ExpressionEnum
+	(*wellknown.ExpressionFloat)(nil),      // 46: eolymp.wellknown.ExpressionFloat
+	(*wellknown.ExpressionTimestamp)(nil),  // 47: eolymp.wellknown.ExpressionTimestamp
+	(*wellknown.ExpressionString)(nil),     // 48: eolymp.wellknown.ExpressionString
 }
 var file_eolymp_atlas_problem_service_proto_depIdxs = []int32{
-	30, // 0: eolymp.atlas.ProblemChangedEvent.before:type_name -> eolymp.atlas.Problem
-	30, // 1: eolymp.atlas.ProblemChangedEvent.after:type_name -> eolymp.atlas.Problem
-	31, // 2: eolymp.atlas.ProblemChangedEvent.version:type_name -> eolymp.atlas.Version
-	30, // 3: eolymp.atlas.CreateProblemInput.problem:type_name -> eolymp.atlas.Problem
-	32, // 4: eolymp.atlas.CreateProblemInput.statement:type_name -> eolymp.atlas.Statement
-	33, // 5: eolymp.atlas.DescribeProblemInput.extra:type_name -> eolymp.atlas.Problem.Extra.Field
-	30, // 6: eolymp.atlas.DescribeProblemOutput.problem:type_name -> eolymp.atlas.Problem
-	28, // 7: eolymp.atlas.ListProblemsInput.filters:type_name -> eolymp.atlas.ListProblemsInput.Filter
+	34, // 0: eolymp.atlas.ProblemChangedEvent.before:type_name -> eolymp.atlas.Problem
+	34, // 1: eolymp.atlas.ProblemChangedEvent.after:type_name -> eolymp.atlas.Problem
+	35, // 2: eolymp.atlas.ProblemChangedEvent.version:type_name -> eolymp.atlas.Version
+	34, // 3: eolymp.atlas.CreateProblemInput.problem:type_name -> eolymp.atlas.Problem
+	36, // 4: eolymp.atlas.CreateProblemInput.statement:type_name -> eolymp.atlas.Statement
+	37, // 5: eolymp.atlas.DescribeProblemInput.extra:type_name -> eolymp.atlas.Problem.Extra.Field
+	34, // 6: eolymp.atlas.DescribeProblemOutput.problem:type_name -> eolymp.atlas.Problem
+	31, // 7: eolymp.atlas.ListProblemsInput.filters:type_name -> eolymp.atlas.ListProblemsInput.Filter
 	0,  // 8: eolymp.atlas.ListProblemsInput.sort:type_name -> eolymp.atlas.ListProblemsInput.Sortable
-	34, // 9: eolymp.atlas.ListProblemsInput.order:type_name -> eolymp.wellknown.Direction
-	33, // 10: eolymp.atlas.ListProblemsInput.extra:type_name -> eolymp.atlas.Problem.Extra.Field
-	30, // 11: eolymp.atlas.ListProblemsOutput.items:type_name -> eolymp.atlas.Problem
-	35, // 12: eolymp.atlas.UpdateProblemInput.problem:type_name -> eolymp.atlas.Problem.Patch
-	29, // 13: eolymp.atlas.ListVersionsInput.filters:type_name -> eolymp.atlas.ListVersionsInput.Filter
-	31, // 14: eolymp.atlas.ListVersionsOutput.items:type_name -> eolymp.atlas.Version
-	36, // 15: eolymp.atlas.RateProblemOutput.rating:type_name -> eolymp.atlas.Problem.Rating
-	37, // 16: eolymp.atlas.ListRuntimesOutput.items:type_name -> eolymp.runtime.Runtime
-	38, // 17: eolymp.atlas.ListProblemsInput.Filter.id:type_name -> eolymp.wellknown.ExpressionID
-	38, // 18: eolymp.atlas.ListProblemsInput.Filter.topic_id:type_name -> eolymp.wellknown.ExpressionID
-	39, // 19: eolymp.atlas.ListProblemsInput.Filter.is_visible:type_name -> eolymp.wellknown.ExpressionBool
-	39, // 20: eolymp.atlas.ListProblemsInput.Filter.is_private:type_name -> eolymp.wellknown.ExpressionBool
-	40, // 21: eolymp.atlas.ListProblemsInput.Filter.number:type_name -> eolymp.wellknown.ExpressionInt
-	40, // 22: eolymp.atlas.ListProblemsInput.Filter.difficulty:type_name -> eolymp.wellknown.ExpressionInt
-	41, // 23: eolymp.atlas.ListProblemsInput.Filter.status:type_name -> eolymp.wellknown.ExpressionEnum
-	42, // 24: eolymp.atlas.ListProblemsInput.Filter.score:type_name -> eolymp.wellknown.ExpressionFloat
-	39, // 25: eolymp.atlas.ListProblemsInput.Filter.is_bookmarked:type_name -> eolymp.wellknown.ExpressionBool
-	40, // 26: eolymp.atlas.ListProblemsInput.Filter.difficulty_rating:type_name -> eolymp.wellknown.ExpressionInt
-	40, // 27: eolymp.atlas.ListVersionsInput.Filter.number:type_name -> eolymp.wellknown.ExpressionInt
-	38, // 28: eolymp.atlas.ListVersionsInput.Filter.created_by:type_name -> eolymp.wellknown.ExpressionID
-	43, // 29: eolymp.atlas.ListVersionsInput.Filter.created_at:type_name -> eolymp.wellknown.ExpressionTimestamp
-	41, // 30: eolymp.atlas.ListVersionsInput.Filter.change_op:type_name -> eolymp.wellknown.ExpressionEnum
-	44, // 31: eolymp.atlas.ListVersionsInput.Filter.change_path:type_name -> eolymp.wellknown.ExpressionString
-	2,  // 32: eolymp.atlas.ProblemService.CreateProblem:input_type -> eolymp.atlas.CreateProblemInput
-	14, // 33: eolymp.atlas.ProblemService.UpdateProblem:input_type -> eolymp.atlas.UpdateProblemInput
-	4,  // 34: eolymp.atlas.ProblemService.DeleteProblem:input_type -> eolymp.atlas.DeleteProblemInput
-	6,  // 35: eolymp.atlas.ProblemService.DescribeProblem:input_type -> eolymp.atlas.DescribeProblemInput
-	8,  // 36: eolymp.atlas.ProblemService.ListProblems:input_type -> eolymp.atlas.ListProblemsInput
-	16, // 37: eolymp.atlas.ProblemService.SyncProblem:input_type -> eolymp.atlas.SyncProblemInput
-	18, // 38: eolymp.atlas.ProblemService.ImportProblem:input_type -> eolymp.atlas.ImportProblemInput
-	22, // 39: eolymp.atlas.ProblemService.RateProblem:input_type -> eolymp.atlas.RateProblemInput
-	20, // 40: eolymp.atlas.ProblemService.ListVersions:input_type -> eolymp.atlas.ListVersionsInput
-	24, // 41: eolymp.atlas.ProblemService.ListRuntimes:input_type -> eolymp.atlas.ListRuntimesInput
-	26, // 42: eolymp.atlas.ProblemService.ExportProblem:input_type -> eolymp.atlas.ExportProblemInput
-	3,  // 43: eolymp.atlas.ProblemService.CreateProblem:output_type -> eolymp.atlas.CreateProblemOutput
-	15, // 44: eolymp.atlas.ProblemService.UpdateProblem:output_type -> eolymp.atlas.UpdateProblemOutput
-	5,  // 45: eolymp.atlas.ProblemService.DeleteProblem:output_type -> eolymp.atlas.DeleteProblemOutput
-	7,  // 46: eolymp.atlas.ProblemService.DescribeProblem:output_type -> eolymp.atlas.DescribeProblemOutput
-	9,  // 47: eolymp.atlas.ProblemService.ListProblems:output_type -> eolymp.atlas.ListProblemsOutput
-	17, // 48: eolymp.atlas.ProblemService.SyncProblem:output_type -> eolymp.atlas.SyncProblemOutput
-	19, // 49: eolymp.atlas.ProblemService.ImportProblem:output_type -> eolymp.atlas.ImportProblemOutput
-	23, // 50: eolymp.atlas.ProblemService.RateProblem:output_type -> eolymp.atlas.RateProblemOutput
-	21, // 51: eolymp.atlas.ProblemService.ListVersions:output_type -> eolymp.atlas.ListVersionsOutput
-	25, // 52: eolymp.atlas.ProblemService.ListRuntimes:output_type -> eolymp.atlas.ListRuntimesOutput
-	27, // 53: eolymp.atlas.ProblemService.ExportProblem:output_type -> eolymp.atlas.ExportProblemOutput
-	43, // [43:54] is the sub-list for method output_type
-	32, // [32:43] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	38, // 9: eolymp.atlas.ListProblemsInput.order:type_name -> eolymp.wellknown.Direction
+	37, // 10: eolymp.atlas.ListProblemsInput.extra:type_name -> eolymp.atlas.Problem.Extra.Field
+	34, // 11: eolymp.atlas.ListProblemsOutput.items:type_name -> eolymp.atlas.Problem
+	1,  // 12: eolymp.atlas.AggregateProblemsInput.group_by:type_name -> eolymp.atlas.AggregateProblemsInput.Dimension
+	31, // 13: eolymp.atlas.AggregateProblemsInput.filters:type_name -> eolymp.atlas.ListProblemsInput.Filter
+	32, // 14: eolymp.atlas.AggregateProblemsOutput.buckets:type_name -> eolymp.atlas.AggregateProblemsOutput.Bucket
+	39, // 15: eolymp.atlas.UpdateProblemInput.problem:type_name -> eolymp.atlas.Problem.Patch
+	33, // 16: eolymp.atlas.ListVersionsInput.filters:type_name -> eolymp.atlas.ListVersionsInput.Filter
+	35, // 17: eolymp.atlas.ListVersionsOutput.items:type_name -> eolymp.atlas.Version
+	40, // 18: eolymp.atlas.RateProblemOutput.rating:type_name -> eolymp.atlas.Problem.Rating
+	41, // 19: eolymp.atlas.ListRuntimesOutput.items:type_name -> eolymp.runtime.Runtime
+	42, // 20: eolymp.atlas.ListProblemsInput.Filter.id:type_name -> eolymp.wellknown.ExpressionID
+	42, // 21: eolymp.atlas.ListProblemsInput.Filter.topic_id:type_name -> eolymp.wellknown.ExpressionID
+	43, // 22: eolymp.atlas.ListProblemsInput.Filter.is_visible:type_name -> eolymp.wellknown.ExpressionBool
+	43, // 23: eolymp.atlas.ListProblemsInput.Filter.is_private:type_name -> eolymp.wellknown.ExpressionBool
+	44, // 24: eolymp.atlas.ListProblemsInput.Filter.number:type_name -> eolymp.wellknown.ExpressionInt
+	44, // 25: eolymp.atlas.ListProblemsInput.Filter.difficulty:type_name -> eolymp.wellknown.ExpressionInt
+	45, // 26: eolymp.atlas.ListProblemsInput.Filter.status:type_name -> eolymp.wellknown.ExpressionEnum
+	46, // 27: eolymp.atlas.ListProblemsInput.Filter.score:type_name -> eolymp.wellknown.ExpressionFloat
+	43, // 28: eolymp.atlas.ListProblemsInput.Filter.is_bookmarked:type_name -> eolymp.wellknown.ExpressionBool
+	44, // 29: eolymp.atlas.ListProblemsInput.Filter.difficulty_rating:type_name -> eolymp.wellknown.ExpressionInt
+	44, // 30: eolymp.atlas.ListVersionsInput.Filter.number:type_name -> eolymp.wellknown.ExpressionInt
+	42, // 31: eolymp.atlas.ListVersionsInput.Filter.created_by:type_name -> eolymp.wellknown.ExpressionID
+	47, // 32: eolymp.atlas.ListVersionsInput.Filter.created_at:type_name -> eolymp.wellknown.ExpressionTimestamp
+	45, // 33: eolymp.atlas.ListVersionsInput.Filter.change_op:type_name -> eolymp.wellknown.ExpressionEnum
+	48, // 34: eolymp.atlas.ListVersionsInput.Filter.change_path:type_name -> eolymp.wellknown.ExpressionString
+	3,  // 35: eolymp.atlas.ProblemService.CreateProblem:input_type -> eolymp.atlas.CreateProblemInput
+	17, // 36: eolymp.atlas.ProblemService.UpdateProblem:input_type -> eolymp.atlas.UpdateProblemInput
+	5,  // 37: eolymp.atlas.ProblemService.DeleteProblem:input_type -> eolymp.atlas.DeleteProblemInput
+	7,  // 38: eolymp.atlas.ProblemService.DescribeProblem:input_type -> eolymp.atlas.DescribeProblemInput
+	9,  // 39: eolymp.atlas.ProblemService.ListProblems:input_type -> eolymp.atlas.ListProblemsInput
+	11, // 40: eolymp.atlas.ProblemService.AggregateProblems:input_type -> eolymp.atlas.AggregateProblemsInput
+	19, // 41: eolymp.atlas.ProblemService.SyncProblem:input_type -> eolymp.atlas.SyncProblemInput
+	21, // 42: eolymp.atlas.ProblemService.ImportProblem:input_type -> eolymp.atlas.ImportProblemInput
+	25, // 43: eolymp.atlas.ProblemService.RateProblem:input_type -> eolymp.atlas.RateProblemInput
+	23, // 44: eolymp.atlas.ProblemService.ListVersions:input_type -> eolymp.atlas.ListVersionsInput
+	27, // 45: eolymp.atlas.ProblemService.ListRuntimes:input_type -> eolymp.atlas.ListRuntimesInput
+	29, // 46: eolymp.atlas.ProblemService.ExportProblem:input_type -> eolymp.atlas.ExportProblemInput
+	4,  // 47: eolymp.atlas.ProblemService.CreateProblem:output_type -> eolymp.atlas.CreateProblemOutput
+	18, // 48: eolymp.atlas.ProblemService.UpdateProblem:output_type -> eolymp.atlas.UpdateProblemOutput
+	6,  // 49: eolymp.atlas.ProblemService.DeleteProblem:output_type -> eolymp.atlas.DeleteProblemOutput
+	8,  // 50: eolymp.atlas.ProblemService.DescribeProblem:output_type -> eolymp.atlas.DescribeProblemOutput
+	10, // 51: eolymp.atlas.ProblemService.ListProblems:output_type -> eolymp.atlas.ListProblemsOutput
+	12, // 52: eolymp.atlas.ProblemService.AggregateProblems:output_type -> eolymp.atlas.AggregateProblemsOutput
+	20, // 53: eolymp.atlas.ProblemService.SyncProblem:output_type -> eolymp.atlas.SyncProblemOutput
+	22, // 54: eolymp.atlas.ProblemService.ImportProblem:output_type -> eolymp.atlas.ImportProblemOutput
+	26, // 55: eolymp.atlas.ProblemService.RateProblem:output_type -> eolymp.atlas.RateProblemOutput
+	24, // 56: eolymp.atlas.ProblemService.ListVersions:output_type -> eolymp.atlas.ListVersionsOutput
+	28, // 57: eolymp.atlas.ProblemService.ListRuntimes:output_type -> eolymp.atlas.ListRuntimesOutput
+	30, // 58: eolymp.atlas.ProblemService.ExportProblem:output_type -> eolymp.atlas.ExportProblemOutput
+	47, // [47:59] is the sub-list for method output_type
+	35, // [35:47] is the sub-list for method input_type
+	35, // [35:35] is the sub-list for extension type_name
+	35, // [35:35] is the sub-list for extension extendee
+	0,  // [0:35] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_atlas_problem_service_proto_init() }
@@ -2003,8 +2229,8 @@ func file_eolymp_atlas_problem_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_atlas_problem_service_proto_rawDesc), len(file_eolymp_atlas_problem_service_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   29,
+			NumEnums:      2,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

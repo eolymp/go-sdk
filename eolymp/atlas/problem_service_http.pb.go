@@ -216,6 +216,9 @@ func RegisterProblemServiceHttpHandlers(router *mux.Router, prefix string, cli P
 	router.Handle(prefix+"/problems", _ProblemService_ListProblems_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.atlas.ProblemService.ListProblems")
+	router.Handle(prefix+"/problems:aggregate", _ProblemService_AggregateProblems_Rule0(cli)).
+		Methods("GET").
+		Name("eolymp.atlas.ProblemService.AggregateProblems")
 	router.Handle(prefix+"/problems/{problem_id}/sync", _ProblemService_SyncProblem_Rule0(cli)).
 		Methods("POST").
 		Name("eolymp.atlas.ProblemService.SyncProblem")
@@ -350,6 +353,27 @@ func _ProblemService_ListProblems_Rule0(cli ProblemServiceClient) http.Handler {
 		var header, trailer metadata.MD
 
 		out, err := cli.ListProblems(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
+		if err != nil {
+			_ProblemService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		_ProblemService_HTTPWriteResponse(w, out, header, trailer)
+	})
+}
+
+func _ProblemService_AggregateProblems_Rule0(cli ProblemServiceClient) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		in := &AggregateProblemsInput{}
+
+		if err := _ProblemService_HTTPReadQueryString(r, in, 131072); err != nil {
+			_ProblemService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		var header, trailer metadata.MD
+
+		out, err := cli.AggregateProblems(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
 		if err != nil {
 			_ProblemService_HTTPWriteErrorResponse(w, err)
 			return
