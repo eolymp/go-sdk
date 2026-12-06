@@ -740,8 +740,9 @@ func (x *DescribeContestOutput) GetContest() *Contest {
 type ListContestsInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// pagination
-	Offset int32 `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
-	Size   int32 `protobuf:"varint,11,opt,name=size,proto3" json:"size,omitempty"`
+	After  string `protobuf:"bytes,12,opt,name=after,proto3" json:"after,omitempty"`
+	Offset int32  `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
+	Size   int32  `protobuf:"varint,11,opt,name=size,proto3" json:"size,omitempty"`
 	// data filters
 	Search        string                     `protobuf:"bytes,20,opt,name=search,proto3" json:"search,omitempty"`
 	Filters       *ListContestsInput_Filter  `protobuf:"bytes,40,opt,name=filters,proto3" json:"filters,omitempty"`
@@ -780,6 +781,13 @@ func (x *ListContestsInput) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ListContestsInput.ProtoReflect.Descriptor instead.
 func (*ListContestsInput) Descriptor() ([]byte, []int) {
 	return file_eolymp_judge_contest_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListContestsInput) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
 }
 
 func (x *ListContestsInput) GetOffset() int32 {
@@ -832,11 +840,12 @@ func (x *ListContestsInput) GetExtra() []Contest_Extra_Field {
 }
 
 type ListContestsOutput struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*Contest             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	Total         int32                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Items          []*Contest             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total          int32                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	NextPageCursor string                 `protobuf:"bytes,3,opt,name=next_page_cursor,json=nextPageCursor,proto3" json:"next_page_cursor,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListContestsOutput) Reset() {
@@ -881,6 +890,13 @@ func (x *ListContestsOutput) GetTotal() int32 {
 		return x.Total
 	}
 	return 0
+}
+
+func (x *ListContestsOutput) GetNextPageCursor() string {
+	if x != nil {
+		return x.NextPageCursor
+	}
+	return ""
 }
 
 type OpenContestInput struct {
@@ -1999,8 +2015,9 @@ const file_eolymp_judge_contest_service_proto_rawDesc = "" +
 	"contest_id\x18\x01 \x01(\tR\tcontestId\x128\n" +
 	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.judge.Contest.Extra.FieldR\x05extra\"H\n" +
 	"\x15DescribeContestOutput\x12/\n" +
-	"\acontest\x18\x01 \x01(\v2\x15.eolymp.judge.ContestR\acontest\"\xe3\x0e\n" +
-	"\x11ListContestsInput\x12\x16\n" +
+	"\acontest\x18\x01 \x01(\v2\x15.eolymp.judge.ContestR\acontest\"\xf9\x0e\n" +
+	"\x11ListContestsInput\x12\x14\n" +
+	"\x05after\x18\f \x01(\tR\x05after\x12\x16\n" +
 	"\x06offset\x18\n" +
 	" \x01(\x05R\x06offset\x12\x12\n" +
 	"\x04size\x18\v \x01(\x05R\x04size\x12\x16\n" +
@@ -2037,10 +2054,11 @@ const file_eolymp_judge_contest_service_proto_rawDesc = "" +
 	"\tSTARTS_AT\x10\x01\x12\x0e\n" +
 	"\n" +
 	"CREATED_AT\x10\x02\x12\b\n" +
-	"\x04NAME\x10\x03\"W\n" +
+	"\x04NAME\x10\x03\"\x81\x01\n" +
 	"\x12ListContestsOutput\x12+\n" +
 	"\x05items\x18\x01 \x03(\v2\x15.eolymp.judge.ContestR\x05items\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x05R\x05total\"1\n" +
+	"\x05total\x18\x02 \x01(\x05R\x05total\x12(\n" +
+	"\x10next_page_cursor\x18\x03 \x01(\tR\x0enextPageCursor\"1\n" +
 	"\x10OpenContestInput\x12\x1d\n" +
 	"\n" +
 	"contest_id\x18\x01 \x01(\tR\tcontestId\"\x13\n" +
