@@ -419,8 +419,9 @@ func (x *DescribeProblemOutput) GetProblem() *Problem {
 type ListProblemsInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// pagination
-	Offset int32 `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
-	Size   int32 `protobuf:"varint,11,opt,name=size,proto3" json:"size,omitempty"`
+	After  string `protobuf:"bytes,12,opt,name=after,proto3" json:"after,omitempty"`
+	Offset int32  `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
+	Size   int32  `protobuf:"varint,11,opt,name=size,proto3" json:"size,omitempty"`
 	// data filters
 	Search        string                     `protobuf:"bytes,20,opt,name=search,proto3" json:"search,omitempty"`
 	Filters       *ListProblemsInput_Filter  `protobuf:"bytes,40,opt,name=filters,proto3" json:"filters,omitempty"`
@@ -460,6 +461,13 @@ func (x *ListProblemsInput) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ListProblemsInput.ProtoReflect.Descriptor instead.
 func (*ListProblemsInput) Descriptor() ([]byte, []int) {
 	return file_eolymp_atlas_problem_service_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListProblemsInput) GetAfter() string {
+	if x != nil {
+		return x.After
+	}
+	return ""
 }
 
 func (x *ListProblemsInput) GetOffset() int32 {
@@ -519,11 +527,12 @@ func (x *ListProblemsInput) GetExtra() []Problem_Extra_Field {
 }
 
 type ListProblemsOutput struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         int32                  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Items         []*Problem             `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Total          int32                  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	Items          []*Problem             `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	NextPageCursor string                 `protobuf:"bytes,3,opt,name=next_page_cursor,json=nextPageCursor,proto3" json:"next_page_cursor,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListProblemsOutput) Reset() {
@@ -568,6 +577,13 @@ func (x *ListProblemsOutput) GetItems() []*Problem {
 		return x.Items
 	}
 	return nil
+}
+
+func (x *ListProblemsOutput) GetNextPageCursor() string {
+	if x != nil {
+		return x.NextPageCursor
+	}
+	return ""
 }
 
 type UpdateVisibilityInput struct {
@@ -1653,8 +1669,10 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"\x06locale\x18\xe2\b \x01(\tR\x06locale\x128\n" +
 	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.atlas.Problem.Extra.FieldR\x05extra\"H\n" +
 	"\x15DescribeProblemOutput\x12/\n" +
-	"\aproblem\x18\x01 \x01(\v2\x15.eolymp.atlas.ProblemR\aproblem\"\xf1\t\n" +
-	"\x11ListProblemsInput\x12\x16\n" +
+	"\aproblem\x18\x01 \x01(\v2\x15.eolymp.atlas.ProblemR\aproblem\"\x87\n" +
+	"\n" +
+	"\x11ListProblemsInput\x12\x14\n" +
+	"\x05after\x18\f \x01(\tR\x05after\x12\x16\n" +
 	"\x06offset\x18\n" +
 	" \x01(\x05R\x06offset\x12\x12\n" +
 	"\x04size\x18\v \x01(\x05R\x04size\x12\x16\n" +
@@ -1685,10 +1703,11 @@ const file_eolymp_atlas_problem_service_proto_rawDesc = "" +
 	"\n" +
 	"\x06RECENT\x10\x01\x12\v\n" +
 	"\aPOPULAR\x10\x02\x12\x15\n" +
-	"\x11DIFFICULTY_RATING\x10\x03\"W\n" +
+	"\x11DIFFICULTY_RATING\x10\x03\"\x81\x01\n" +
 	"\x12ListProblemsOutput\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12+\n" +
-	"\x05items\x18\x02 \x03(\v2\x15.eolymp.atlas.ProblemR\x05items\"P\n" +
+	"\x05items\x18\x02 \x03(\v2\x15.eolymp.atlas.ProblemR\x05items\x12(\n" +
+	"\x10next_page_cursor\x18\x03 \x01(\tR\x0enextPageCursor\"P\n" +
 	"\x15UpdateVisibilityInput\x12\x1d\n" +
 	"\n" +
 	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x18\n" +
