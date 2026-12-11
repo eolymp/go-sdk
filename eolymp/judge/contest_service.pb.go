@@ -82,10 +82,11 @@ func (CopyContestInput_Scope) EnumDescriptor() ([]byte, []int) {
 type ListContestsInput_Sortable int32
 
 const (
-	ListContestsInput_DEFAULT    ListContestsInput_Sortable = 0
-	ListContestsInput_STARTS_AT  ListContestsInput_Sortable = 1
-	ListContestsInput_CREATED_AT ListContestsInput_Sortable = 2
-	ListContestsInput_NAME       ListContestsInput_Sortable = 3
+	ListContestsInput_DEFAULT           ListContestsInput_Sortable = 0
+	ListContestsInput_STARTS_AT         ListContestsInput_Sortable = 1
+	ListContestsInput_CREATED_AT        ListContestsInput_Sortable = 2
+	ListContestsInput_NAME              ListContestsInput_Sortable = 3
+	ListContestsInput_DIFFICULTY_RATING ListContestsInput_Sortable = 4
 )
 
 // Enum value maps for ListContestsInput_Sortable.
@@ -95,12 +96,14 @@ var (
 		1: "STARTS_AT",
 		2: "CREATED_AT",
 		3: "NAME",
+		4: "DIFFICULTY_RATING",
 	}
 	ListContestsInput_Sortable_value = map[string]int32{
-		"DEFAULT":    0,
-		"STARTS_AT":  1,
-		"CREATED_AT": 2,
-		"NAME":       3,
+		"DEFAULT":           0,
+		"STARTS_AT":         1,
+		"CREATED_AT":        2,
+		"NAME":              3,
+		"DIFFICULTY_RATING": 4,
 	}
 )
 
@@ -1802,21 +1805,22 @@ type ListContestsInput_Filter struct {
 	StartsAt []*wellknown.ExpressionTimestamp `protobuf:"bytes,4,rep,name=starts_at,json=startsAt,proto3" json:"starts_at,omitempty"`
 	EndsAt   []*wellknown.ExpressionTimestamp `protobuf:"bytes,5,rep,name=ends_at,json=endsAt,proto3" json:"ends_at,omitempty"`
 	// Deprecated: Marked as deprecated in eolymp/judge/contest_service.proto.
-	Public        []*wellknown.ExpressionBool   `protobuf:"bytes,6,rep,name=public,proto3" json:"public,omitempty"`         // deprecated, same as visibility=PUBLIC
-	Visibility    []*wellknown.ExpressionEnum   `protobuf:"bytes,7,rep,name=visibility,proto3" json:"visibility,omitempty"` // PUBLIC, UNLISTED, PRIVATE
-	Format        []*wellknown.ExpressionEnum   `protobuf:"bytes,8,rep,name=format,proto3" json:"format,omitempty"`         // IOI, ICPC
-	Status        []*wellknown.ExpressionEnum   `protobuf:"bytes,10,rep,name=status,proto3" json:"status,omitempty"`        // SCHEDULED, OPEN, ACTIVE, COMPLETE, UPSOLVE
-	Featured      []*wellknown.ExpressionBool   `protobuf:"bytes,11,rep,name=featured,proto3" json:"featured,omitempty"`
-	Year          []*wellknown.ExpressionInt    `protobuf:"bytes,100,rep,name=year,proto3" json:"year,omitempty"`
-	Scale         []*wellknown.ExpressionEnum   `protobuf:"bytes,101,rep,name=scale,proto3" json:"scale,omitempty"`
-	Series        []*wellknown.ExpressionEnum   `protobuf:"bytes,102,rep,name=series,proto3" json:"series,omitempty"`
-	Difficulty    []*wellknown.ExpressionInt    `protobuf:"bytes,103,rep,name=difficulty,proto3" json:"difficulty,omitempty"` // 1 to 5
-	Country       []*wellknown.ExpressionEnum   `protobuf:"bytes,104,rep,name=country,proto3" json:"country,omitempty"`
-	Region        []*wellknown.ExpressionEnum   `protobuf:"bytes,105,rep,name=region,proto3" json:"region,omitempty"`
-	City          []*wellknown.ExpressionString `protobuf:"bytes,106,rep,name=city,proto3" json:"city,omitempty"`
-	MemberId      []*wellknown.ExpressionID     `protobuf:"bytes,107,rep,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Public           []*wellknown.ExpressionBool   `protobuf:"bytes,6,rep,name=public,proto3" json:"public,omitempty"`         // deprecated, same as visibility=PUBLIC
+	Visibility       []*wellknown.ExpressionEnum   `protobuf:"bytes,7,rep,name=visibility,proto3" json:"visibility,omitempty"` // PUBLIC, UNLISTED, PRIVATE
+	Format           []*wellknown.ExpressionEnum   `protobuf:"bytes,8,rep,name=format,proto3" json:"format,omitempty"`         // IOI, ICPC
+	Status           []*wellknown.ExpressionEnum   `protobuf:"bytes,10,rep,name=status,proto3" json:"status,omitempty"`        // SCHEDULED, OPEN, ACTIVE, COMPLETE, UPSOLVE
+	Featured         []*wellknown.ExpressionBool   `protobuf:"bytes,11,rep,name=featured,proto3" json:"featured,omitempty"`
+	Year             []*wellknown.ExpressionInt    `protobuf:"bytes,100,rep,name=year,proto3" json:"year,omitempty"`
+	Scale            []*wellknown.ExpressionEnum   `protobuf:"bytes,101,rep,name=scale,proto3" json:"scale,omitempty"`
+	Series           []*wellknown.ExpressionEnum   `protobuf:"bytes,102,rep,name=series,proto3" json:"series,omitempty"`
+	Difficulty       []*wellknown.ExpressionInt    `protobuf:"bytes,103,rep,name=difficulty,proto3" json:"difficulty,omitempty"` // 1 to 5
+	Country          []*wellknown.ExpressionEnum   `protobuf:"bytes,104,rep,name=country,proto3" json:"country,omitempty"`
+	Region           []*wellknown.ExpressionEnum   `protobuf:"bytes,105,rep,name=region,proto3" json:"region,omitempty"`
+	City             []*wellknown.ExpressionString `protobuf:"bytes,106,rep,name=city,proto3" json:"city,omitempty"`
+	MemberId         []*wellknown.ExpressionID     `protobuf:"bytes,107,rep,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	DifficultyRating []*wellknown.ExpressionInt    `protobuf:"bytes,108,rep,name=difficulty_rating,json=difficultyRating,proto3" json:"difficulty_rating,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ListContestsInput_Filter) Reset() {
@@ -1969,6 +1973,13 @@ func (x *ListContestsInput_Filter) GetMemberId() []*wellknown.ExpressionID {
 	return nil
 }
 
+func (x *ListContestsInput_Filter) GetDifficultyRating() []*wellknown.ExpressionInt {
+	if x != nil {
+		return x.DifficultyRating
+	}
+	return nil
+}
+
 var File_eolymp_judge_contest_service_proto protoreflect.FileDescriptor
 
 const file_eolymp_judge_contest_service_proto_rawDesc = "" +
@@ -2015,7 +2026,7 @@ const file_eolymp_judge_contest_service_proto_rawDesc = "" +
 	"contest_id\x18\x01 \x01(\tR\tcontestId\x128\n" +
 	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.judge.Contest.Extra.FieldR\x05extra\"H\n" +
 	"\x15DescribeContestOutput\x12/\n" +
-	"\acontest\x18\x01 \x01(\v2\x15.eolymp.judge.ContestR\acontest\"\xf9\x0e\n" +
+	"\acontest\x18\x01 \x01(\v2\x15.eolymp.judge.ContestR\acontest\"\xde\x0f\n" +
 	"\x11ListContestsInput\x12\x14\n" +
 	"\x05after\x18\f \x01(\tR\x05after\x12\x16\n" +
 	"\x06offset\x18\n" +
@@ -2025,7 +2036,7 @@ const file_eolymp_judge_contest_service_proto_rawDesc = "" +
 	"\afilters\x18( \x01(\v2&.eolymp.judge.ListContestsInput.FilterR\afilters\x12<\n" +
 	"\x04sort\x182 \x01(\x0e2(.eolymp.judge.ListContestsInput.SortableR\x04sort\x121\n" +
 	"\x05order\x183 \x01(\x0e2\x1b.eolymp.wellknown.DirectionR\x05order\x128\n" +
-	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.judge.Contest.Extra.FieldR\x05extra\x1a\xda\v\n" +
+	"\x05extra\x18\xe3\b \x03(\x0e2!.eolymp.judge.Contest.Extra.FieldR\x05extra\x1a\xa8\f\n" +
 	"\x06Filter\x12.\n" +
 	"\x02id\x18\x01 \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\x02id\x126\n" +
 	"\x04name\x18\x03 \x03(\v2\".eolymp.wellknown.ExpressionStringR\x04name\x12B\n" +
@@ -2048,13 +2059,15 @@ const file_eolymp_judge_contest_service_proto_rawDesc = "" +
 	"\acountry\x18h \x03(\v2 .eolymp.wellknown.ExpressionEnumR\acountry\x128\n" +
 	"\x06region\x18i \x03(\v2 .eolymp.wellknown.ExpressionEnumR\x06region\x126\n" +
 	"\x04city\x18j \x03(\v2\".eolymp.wellknown.ExpressionStringR\x04city\x12;\n" +
-	"\tmember_id\x18k \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\bmemberId\"@\n" +
+	"\tmember_id\x18k \x03(\v2\x1e.eolymp.wellknown.ExpressionIDR\bmemberId\x12L\n" +
+	"\x11difficulty_rating\x18l \x03(\v2\x1f.eolymp.wellknown.ExpressionIntR\x10difficultyRating\"W\n" +
 	"\bSortable\x12\v\n" +
 	"\aDEFAULT\x10\x00\x12\r\n" +
 	"\tSTARTS_AT\x10\x01\x12\x0e\n" +
 	"\n" +
 	"CREATED_AT\x10\x02\x12\b\n" +
-	"\x04NAME\x10\x03\"\x81\x01\n" +
+	"\x04NAME\x10\x03\x12\x15\n" +
+	"\x11DIFFICULTY_RATING\x10\x04\"\x81\x01\n" +
 	"\x12ListContestsOutput\x12+\n" +
 	"\x05items\x18\x01 \x03(\v2\x15.eolymp.judge.ContestR\x05items\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x05R\x05total\x12(\n" +
@@ -2344,43 +2357,44 @@ var file_eolymp_judge_contest_service_proto_depIdxs = []int32{
 	50, // 35: eolymp.judge.ListContestsInput.Filter.region:type_name -> eolymp.wellknown.ExpressionEnum
 	47, // 36: eolymp.judge.ListContestsInput.Filter.city:type_name -> eolymp.wellknown.ExpressionString
 	46, // 37: eolymp.judge.ListContestsInput.Filter.member_id:type_name -> eolymp.wellknown.ExpressionID
-	5,  // 38: eolymp.judge.ContestService.CreateContest:input_type -> eolymp.judge.CreateContestInput
-	7,  // 39: eolymp.judge.ContestService.DeleteContest:input_type -> eolymp.judge.DeleteContestInput
-	9,  // 40: eolymp.judge.ContestService.UpdateContest:input_type -> eolymp.judge.UpdateContestInput
-	11, // 41: eolymp.judge.ContestService.CopyContest:input_type -> eolymp.judge.CopyContestInput
-	13, // 42: eolymp.judge.ContestService.DescribeContest:input_type -> eolymp.judge.DescribeContestInput
-	15, // 43: eolymp.judge.ContestService.ListContests:input_type -> eolymp.judge.ListContestsInput
-	17, // 44: eolymp.judge.ContestService.OpenContest:input_type -> eolymp.judge.OpenContestInput
-	19, // 45: eolymp.judge.ContestService.CloseContest:input_type -> eolymp.judge.CloseContestInput
-	21, // 46: eolymp.judge.ContestService.SuspendContest:input_type -> eolymp.judge.SuspendContestInput
-	23, // 47: eolymp.judge.ContestService.FreezeContest:input_type -> eolymp.judge.FreezeContestInput
-	25, // 48: eolymp.judge.ContestService.FinalizeContest:input_type -> eolymp.judge.FinalizeContestInput
-	27, // 49: eolymp.judge.ContestService.ResumeContest:input_type -> eolymp.judge.ResumeContestInput
-	29, // 50: eolymp.judge.ContestService.AnalyzeContest:input_type -> eolymp.judge.AnalyzeContestInput
-	31, // 51: eolymp.judge.ContestService.WatchContest:input_type -> eolymp.judge.WatchContestInput
-	33, // 52: eolymp.judge.ContestService.ListActivities:input_type -> eolymp.judge.ListActivitiesInput
-	35, // 53: eolymp.judge.ContestService.DescribeContestUsage:input_type -> eolymp.judge.DescribeContestUsageInput
-	6,  // 54: eolymp.judge.ContestService.CreateContest:output_type -> eolymp.judge.CreateContestOutput
-	8,  // 55: eolymp.judge.ContestService.DeleteContest:output_type -> eolymp.judge.DeleteContestOutput
-	10, // 56: eolymp.judge.ContestService.UpdateContest:output_type -> eolymp.judge.UpdateContestOutput
-	12, // 57: eolymp.judge.ContestService.CopyContest:output_type -> eolymp.judge.CopyContestOutput
-	14, // 58: eolymp.judge.ContestService.DescribeContest:output_type -> eolymp.judge.DescribeContestOutput
-	16, // 59: eolymp.judge.ContestService.ListContests:output_type -> eolymp.judge.ListContestsOutput
-	18, // 60: eolymp.judge.ContestService.OpenContest:output_type -> eolymp.judge.OpenContestOutput
-	20, // 61: eolymp.judge.ContestService.CloseContest:output_type -> eolymp.judge.CloseContestOutput
-	22, // 62: eolymp.judge.ContestService.SuspendContest:output_type -> eolymp.judge.SuspendContestOutput
-	24, // 63: eolymp.judge.ContestService.FreezeContest:output_type -> eolymp.judge.FreezeContestOutput
-	26, // 64: eolymp.judge.ContestService.FinalizeContest:output_type -> eolymp.judge.FinalizeContestOutput
-	28, // 65: eolymp.judge.ContestService.ResumeContest:output_type -> eolymp.judge.ResumeContestOutput
-	30, // 66: eolymp.judge.ContestService.AnalyzeContest:output_type -> eolymp.judge.AnalyzeContestOutput
-	32, // 67: eolymp.judge.ContestService.WatchContest:output_type -> eolymp.judge.WatchContestOutput
-	34, // 68: eolymp.judge.ContestService.ListActivities:output_type -> eolymp.judge.ListActivitiesOutput
-	36, // 69: eolymp.judge.ContestService.DescribeContestUsage:output_type -> eolymp.judge.DescribeContestUsageOutput
-	54, // [54:70] is the sub-list for method output_type
-	38, // [38:54] is the sub-list for method input_type
-	38, // [38:38] is the sub-list for extension type_name
-	38, // [38:38] is the sub-list for extension extendee
-	0,  // [0:38] is the sub-list for field type_name
+	51, // 38: eolymp.judge.ListContestsInput.Filter.difficulty_rating:type_name -> eolymp.wellknown.ExpressionInt
+	5,  // 39: eolymp.judge.ContestService.CreateContest:input_type -> eolymp.judge.CreateContestInput
+	7,  // 40: eolymp.judge.ContestService.DeleteContest:input_type -> eolymp.judge.DeleteContestInput
+	9,  // 41: eolymp.judge.ContestService.UpdateContest:input_type -> eolymp.judge.UpdateContestInput
+	11, // 42: eolymp.judge.ContestService.CopyContest:input_type -> eolymp.judge.CopyContestInput
+	13, // 43: eolymp.judge.ContestService.DescribeContest:input_type -> eolymp.judge.DescribeContestInput
+	15, // 44: eolymp.judge.ContestService.ListContests:input_type -> eolymp.judge.ListContestsInput
+	17, // 45: eolymp.judge.ContestService.OpenContest:input_type -> eolymp.judge.OpenContestInput
+	19, // 46: eolymp.judge.ContestService.CloseContest:input_type -> eolymp.judge.CloseContestInput
+	21, // 47: eolymp.judge.ContestService.SuspendContest:input_type -> eolymp.judge.SuspendContestInput
+	23, // 48: eolymp.judge.ContestService.FreezeContest:input_type -> eolymp.judge.FreezeContestInput
+	25, // 49: eolymp.judge.ContestService.FinalizeContest:input_type -> eolymp.judge.FinalizeContestInput
+	27, // 50: eolymp.judge.ContestService.ResumeContest:input_type -> eolymp.judge.ResumeContestInput
+	29, // 51: eolymp.judge.ContestService.AnalyzeContest:input_type -> eolymp.judge.AnalyzeContestInput
+	31, // 52: eolymp.judge.ContestService.WatchContest:input_type -> eolymp.judge.WatchContestInput
+	33, // 53: eolymp.judge.ContestService.ListActivities:input_type -> eolymp.judge.ListActivitiesInput
+	35, // 54: eolymp.judge.ContestService.DescribeContestUsage:input_type -> eolymp.judge.DescribeContestUsageInput
+	6,  // 55: eolymp.judge.ContestService.CreateContest:output_type -> eolymp.judge.CreateContestOutput
+	8,  // 56: eolymp.judge.ContestService.DeleteContest:output_type -> eolymp.judge.DeleteContestOutput
+	10, // 57: eolymp.judge.ContestService.UpdateContest:output_type -> eolymp.judge.UpdateContestOutput
+	12, // 58: eolymp.judge.ContestService.CopyContest:output_type -> eolymp.judge.CopyContestOutput
+	14, // 59: eolymp.judge.ContestService.DescribeContest:output_type -> eolymp.judge.DescribeContestOutput
+	16, // 60: eolymp.judge.ContestService.ListContests:output_type -> eolymp.judge.ListContestsOutput
+	18, // 61: eolymp.judge.ContestService.OpenContest:output_type -> eolymp.judge.OpenContestOutput
+	20, // 62: eolymp.judge.ContestService.CloseContest:output_type -> eolymp.judge.CloseContestOutput
+	22, // 63: eolymp.judge.ContestService.SuspendContest:output_type -> eolymp.judge.SuspendContestOutput
+	24, // 64: eolymp.judge.ContestService.FreezeContest:output_type -> eolymp.judge.FreezeContestOutput
+	26, // 65: eolymp.judge.ContestService.FinalizeContest:output_type -> eolymp.judge.FinalizeContestOutput
+	28, // 66: eolymp.judge.ContestService.ResumeContest:output_type -> eolymp.judge.ResumeContestOutput
+	30, // 67: eolymp.judge.ContestService.AnalyzeContest:output_type -> eolymp.judge.AnalyzeContestOutput
+	32, // 68: eolymp.judge.ContestService.WatchContest:output_type -> eolymp.judge.WatchContestOutput
+	34, // 69: eolymp.judge.ContestService.ListActivities:output_type -> eolymp.judge.ListActivitiesOutput
+	36, // 70: eolymp.judge.ContestService.DescribeContestUsage:output_type -> eolymp.judge.DescribeContestUsageOutput
+	55, // [55:71] is the sub-list for method output_type
+	39, // [39:55] is the sub-list for method input_type
+	39, // [39:39] is the sub-list for extension type_name
+	39, // [39:39] is the sub-list for extension extendee
+	0,  // [0:39] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_judge_contest_service_proto_init() }

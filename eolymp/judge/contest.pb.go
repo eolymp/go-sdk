@@ -616,6 +616,12 @@ type Contest struct {
 	// Number of participants in the contest.
 	ParticipantCount       uint32 `protobuf:"varint,62,opt,name=participant_count,json=participantCount,proto3" json:"participant_count,omitempty"`
 	ParticipantCountHidden bool   `protobuf:"varint,63,opt,name=participant_count_hidden,json=participantCountHidden,proto3" json:"participant_count_hidden,omitempty"`
+	// Difficulty on the contest rating scale: a contestant with this rating is expected to solve half of the problems.
+	// 0 when the contest is not finished, or too few of its problems are rated from results. Once it is set,
+	// `classification.difficulty` follows it and can't be changed.
+	DifficultyRating uint32 `protobuf:"varint,64,opt,name=difficulty_rating,json=difficultyRating,proto3" json:"difficulty_rating,omitempty"`
+	// Some of the contest's problems don't have a rating measured from contest results.
+	DifficultyRatingEstimated bool `protobuf:"varint,65,opt,name=difficulty_rating_estimated,json=difficultyRatingEstimated,proto3" json:"difficulty_rating_estimated,omitempty"`
 	// Date and time until contest is displayed in Featured contests
 	FeaturedUntil *timestamppb.Timestamp `protobuf:"bytes,50,opt,name=featured_until,json=featuredUntil,proto3" json:"featured_until,omitempty"`
 	// Printer used to print submissions
@@ -893,6 +899,20 @@ func (x *Contest) GetParticipantCount() uint32 {
 func (x *Contest) GetParticipantCountHidden() bool {
 	if x != nil {
 		return x.ParticipantCountHidden
+	}
+	return false
+}
+
+func (x *Contest) GetDifficultyRating() uint32 {
+	if x != nil {
+		return x.DifficultyRating
+	}
+	return 0
+}
+
+func (x *Contest) GetDifficultyRatingEstimated() bool {
+	if x != nil {
+		return x.DifficultyRatingEstimated
 	}
 	return false
 }
@@ -1808,7 +1828,7 @@ var File_eolymp_judge_contest_proto protoreflect.FileDescriptor
 
 const file_eolymp_judge_contest_proto_rawDesc = "" +
 	"\n" +
-	"\x1aeolymp/judge/contest.proto\x12\feolymp.judge\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1ceolymp/runtime/runtime.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xad;\n" +
+	"\x1aeolymp/judge/contest.proto\x12\feolymp.judge\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1ceolymp/runtime/runtime.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaa<\n" +
 	"\aContest\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12\x18\n" +
 	"\x03url\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x03url\x12,\n" +
@@ -1847,7 +1867,9 @@ const file_eolymp_judge_contest_proto_rawDesc = "" +
 	"\rproblem_count\x18< \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\fproblemCount\x128\n" +
 	"\x14problem_count_hidden\x18= \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x12problemCountHidden\x123\n" +
 	"\x11participant_count\x18> \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\x10participantCount\x12@\n" +
-	"\x18participant_count_hidden\x18? \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x16participantCountHidden\x12A\n" +
+	"\x18participant_count_hidden\x18? \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x16participantCountHidden\x123\n" +
+	"\x11difficulty_rating\x18@ \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\x10difficultyRating\x12F\n" +
+	"\x1bdifficulty_rating_estimated\x18A \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x19difficultyRatingEstimated\x12A\n" +
 	"\x0efeatured_until\x182 \x01(\v2\x1a.google.protobuf.TimestampR\rfeaturedUntil\x12%\n" +
 	"\n" +
 	"printer_id\x18G \x01(\tB\x06\xb0\xf0\xf0\xe4\x01\x01R\tprinterId\x12@\n" +
