@@ -48,6 +48,7 @@ const (
 	Rule_POST_CHANGED                 Rule_Trigger = 19 // a post has been created or updated
 	Rule_FRAGMENT_CHANGED             Rule_Trigger = 20 // a page (content fragment) has been created or updated
 	Rule_EDITORIAL_CHANGED            Rule_Trigger = 21 // a problem editorial has been created or updated
+	Rule_ORDER_CHANGED                Rule_Trigger = 22 // a store order has been placed or updated, eg. paid, shipped or refunded
 )
 
 // Enum value maps for Rule_Trigger.
@@ -75,6 +76,7 @@ var (
 		19: "POST_CHANGED",
 		20: "FRAGMENT_CHANGED",
 		21: "EDITORIAL_CHANGED",
+		22: "ORDER_CHANGED",
 	}
 	Rule_Trigger_value = map[string]int32{
 		"UNKNOWN_TRIGGER":              0,
@@ -99,6 +101,7 @@ var (
 		"POST_CHANGED":                 19,
 		"FRAGMENT_CHANGED":             20,
 		"EDITORIAL_CHANGED":            21,
+		"ORDER_CHANGED":                22,
 	}
 )
 
@@ -427,7 +430,7 @@ var File_eolymp_automation_rule_proto protoreflect.FileDescriptor
 
 const file_eolymp_automation_rule_proto_rawDesc = "" +
 	"\n" +
-	"\x1ceolymp/automation/rule.proto\x12\x11eolymp.automation\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1eeolymp/automation/action.proto\x1a!eolymp/automation/condition.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc0\r\n" +
+	"\x1ceolymp/automation/rule.proto\x12\x11eolymp.automation\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1eeolymp/automation/action.proto\x1a!eolymp/automation/condition.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd3\r\n" +
 	"\x04Rule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x129\n" +
@@ -467,7 +470,7 @@ const file_eolymp_automation_rule_proto_rawDesc = "" +
 	"\n" +
 	"\b_dry_runB\b\n" +
 	"\x06_labelB\v\n" +
-	"\t_schedule\"\xf4\x03\n" +
+	"\t_schedule\"\x87\x04\n" +
 	"\aTrigger\x12\x13\n" +
 	"\x0fUNKNOWN_TRIGGER\x10\x00\x12\x18\n" +
 	"\x14SUBMISSION_COMPLETED\x10\x01\x12\x11\n" +
@@ -491,7 +494,8 @@ const file_eolymp_automation_rule_proto_rawDesc = "" +
 	"\x0ePROBLEM_ACTION\x10\x12\x12\x10\n" +
 	"\fPOST_CHANGED\x10\x13\x12\x14\n" +
 	"\x10FRAGMENT_CHANGED\x10\x14\x12\x15\n" +
-	"\x11EDITORIAL_CHANGED\x10\x15\"7\n" +
+	"\x11EDITORIAL_CHANGED\x10\x15\x12\x11\n" +
+	"\rORDER_CHANGED\x10\x16\"7\n" +
 	"\bSchedule\x12\x14\n" +
 	"\x10UNKNOWN_SCHEDULE\x10\x00\x12\n" +
 	"\n" +
