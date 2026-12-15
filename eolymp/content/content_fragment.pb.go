@@ -131,6 +131,7 @@ const (
 	Fragment_Extra_UNKNOWN_EXTRA  Fragment_Extra_Field = 0
 	Fragment_Extra_CONTENT_RENDER Fragment_Extra_Field = 1
 	Fragment_Extra_CONTENT_VALUE  Fragment_Extra_Field = 2
+	Fragment_Extra_INTRO          Fragment_Extra_Field = 3 // include the opening paragraph of the content in ECM
 )
 
 // Enum value maps for Fragment_Extra_Field.
@@ -139,11 +140,13 @@ var (
 		0: "UNKNOWN_EXTRA",
 		1: "CONTENT_RENDER",
 		2: "CONTENT_VALUE",
+		3: "INTRO",
 	}
 	Fragment_Extra_Field_value = map[string]int32{
 		"UNKNOWN_EXTRA":  0,
 		"CONTENT_RENDER": 1,
 		"CONTENT_VALUE":  2,
+		"INTRO":          3,
 	}
 )
 
@@ -201,6 +204,7 @@ type Fragment struct {
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,60,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,61,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	Labels        []string               `protobuf:"bytes,100,rep,name=labels,proto3" json:"labels,omitempty"`
+	Intro         *ecm.Node              `protobuf:"bytes,110,opt,name=intro,proto3" json:"intro,omitempty"` // the opening paragraph, generated automatically from the content
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -396,6 +400,13 @@ func (x *Fragment) GetUpdatedAt() *timestamppb.Timestamp {
 func (x *Fragment) GetLabels() []string {
 	if x != nil {
 		return x.Labels
+	}
+	return nil
+}
+
+func (x *Fragment) GetIntro() *ecm.Node {
+	if x != nil {
+		return x.Intro
 	}
 	return nil
 }
@@ -690,7 +701,7 @@ var File_eolymp_content_content_fragment_proto protoreflect.FileDescriptor
 
 const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"\n" +
-	"%eolymp/content/content_fragment.proto\x12\x0eeolymp.content\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbe\x17\n" +
+	"%eolymp/content/content_fragment.proto\x12\x0eeolymp.content\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x15eolymp/ecm/node.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf9\x17\n" +
 	"\bFragment\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12,\n" +
 	"\rresource_link\x18\xe9\a \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\fresourceLink\x12&\n" +
@@ -721,14 +732,16 @@ const file_eolymp_content_content_fragment_proto_rawDesc = "" +
 	"created_at\x18< \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\tcreatedAt\x12A\n" +
 	"\n" +
 	"updated_at\x18= \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\tupdatedAt\x12\x16\n" +
-	"\x06labels\x18d \x03(\tR\x06labels\x1ad\n" +
+	"\x06labels\x18d \x03(\tR\x06labels\x12.\n" +
+	"\x05intro\x18n \x01(\v2\x10.eolymp.ecm.NodeB\x06\xa8\xf0\xf0\xe4\x01\x01R\x05intro\x1ad\n" +
 	"\x04Link\x12\\\n" +
-	"\x03url\x18\x01 \x01(\tBJ\xa2\xf0\xf0\xe4\x01Dwhere the reader is sent, an absolute url or a path on the same siteR\x03url\x1aJ\n" +
-	"\x05Extra\"A\n" +
+	"\x03url\x18\x01 \x01(\tBJ\xa2\xf0\xf0\xe4\x01Dwhere the reader is sent, an absolute url or a path on the same siteR\x03url\x1aU\n" +
+	"\x05Extra\"L\n" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x12\x12\n" +
 	"\x0eCONTENT_RENDER\x10\x01\x12\x11\n" +
-	"\rCONTENT_VALUE\x10\x02\x1a\x82\x06\n" +
+	"\rCONTENT_VALUE\x10\x02\x12\t\n" +
+	"\x05INTRO\x10\x03\x1a\x82\x06\n" +
 	"\x05Patch\x12\x17\n" +
 	"\x04path\x18\n" +
 	" \x01(\tH\x01R\x04path\x88\x01\x01\x12 \n" +
@@ -803,6 +816,7 @@ var file_eolymp_content_content_fragment_proto_goTypes = []any{
 	(*Fragment_Patch)(nil),        // 6: eolymp.content.Fragment.Patch
 	(*ecm.Content)(nil),           // 7: eolymp.ecm.Content
 	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
+	(*ecm.Node)(nil),              // 9: eolymp.ecm.Node
 }
 var file_eolymp_content_content_fragment_proto_depIdxs = []int32{
 	0,  // 0: eolymp.content.Fragment.visibility:type_name -> eolymp.content.Fragment.Visibility
@@ -811,15 +825,16 @@ var file_eolymp_content_content_fragment_proto_depIdxs = []int32{
 	4,  // 3: eolymp.content.Fragment.link:type_name -> eolymp.content.Fragment.Link
 	8,  // 4: eolymp.content.Fragment.created_at:type_name -> google.protobuf.Timestamp
 	8,  // 5: eolymp.content.Fragment.updated_at:type_name -> google.protobuf.Timestamp
-	0,  // 6: eolymp.content.Fragment.Patch.visibility:type_name -> eolymp.content.Fragment.Visibility
-	1,  // 7: eolymp.content.Fragment.Patch.variant:type_name -> eolymp.content.Fragment.Variant
-	7,  // 8: eolymp.content.Fragment.Patch.content:type_name -> eolymp.ecm.Content
-	4,  // 9: eolymp.content.Fragment.Patch.link:type_name -> eolymp.content.Fragment.Link
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	9,  // 6: eolymp.content.Fragment.intro:type_name -> eolymp.ecm.Node
+	0,  // 7: eolymp.content.Fragment.Patch.visibility:type_name -> eolymp.content.Fragment.Visibility
+	1,  // 8: eolymp.content.Fragment.Patch.variant:type_name -> eolymp.content.Fragment.Variant
+	7,  // 9: eolymp.content.Fragment.Patch.content:type_name -> eolymp.ecm.Content
+	4,  // 10: eolymp.content.Fragment.Patch.link:type_name -> eolymp.content.Fragment.Link
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_content_content_fragment_proto_init() }
