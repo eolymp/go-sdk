@@ -463,6 +463,7 @@ type Post_Image struct {
 	Width         int32                  `protobuf:"varint,2,opt,name=width,proto3" json:"width,omitempty"`
 	Height        int32                  `protobuf:"varint,3,opt,name=height,proto3" json:"height,omitempty"`
 	Class         []string               `protobuf:"bytes,4,rep,name=class,proto3" json:"class,omitempty"`
+	SrcDark       string                 `protobuf:"bytes,5,opt,name=src_dark,json=srcDark,proto3" json:"src_dark,omitempty"` // version of the picture for the dark theme, empty when there is none
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -523,6 +524,13 @@ func (x *Post_Image) GetClass() []string {
 		return x.Class
 	}
 	return nil
+}
+
+func (x *Post_Image) GetSrcDark() string {
+	if x != nil {
+		return x.SrcDark
+	}
+	return ""
 }
 
 type Post_Preview struct {
@@ -589,7 +597,7 @@ var File_eolymp_content_post_proto protoreflect.FileDescriptor
 
 const file_eolymp_content_post_proto_rawDesc = "" +
 	"\n" +
-	"\x19eolymp/content/post.proto\x12\x0eeolymp.content\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x15eolymp/ecm/node.proto\x1a\x1beolymp/wellknown/link.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9f\r\n" +
+	"\x19eolymp/content/post.proto\x12\x0eeolymp.content\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x15eolymp/ecm/node.proto\x1a\x1beolymp/wellknown/link.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xba\r\n" +
 	"\x04Post\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12\x18\n" +
 	"\x03url\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x03url\x12,\n" +
@@ -640,12 +648,13 @@ const file_eolymp_content_post_proto_rawDesc = "" +
 	"\a_pinnedB\f\n" +
 	"\n" +
 	"_automaticB\x0f\n" +
-	"\r_unset_labels\x1a]\n" +
+	"\r_unset_labels\x1ax\n" +
 	"\x05Image\x12\x10\n" +
 	"\x03src\x18\x01 \x01(\tR\x03src\x12\x14\n" +
 	"\x05width\x18\x02 \x01(\x05R\x05width\x12\x16\n" +
 	"\x06height\x18\x03 \x01(\x05R\x06height\x12\x14\n" +
-	"\x05class\x18\x04 \x03(\tR\x05class\x1a}\n" +
+	"\x05class\x18\x04 \x03(\tR\x05class\x12\x19\n" +
+	"\bsrc_dark\x18\x05 \x01(\tR\asrcDark\x1a}\n" +
 	"\aPreview\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x120\n" +
 	"\x05image\x18\x02 \x01(\v2\x1a.eolymp.content.Post.ImageR\x05image\x12*\n" +
