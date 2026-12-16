@@ -512,6 +512,7 @@ type Product_Variant struct {
 	Values            map[string]string      `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	Images            []string               `protobuf:"bytes,10,rep,name=images,proto3" json:"images,omitempty"`
 	OutOfStock        bool                   `protobuf:"varint,30,opt,name=out_of_stock,json=outOfStock,proto3" json:"out_of_stock,omitempty"`                    // read-only, true if the variant is not available for order
+	Backorder         bool                   `protobuf:"varint,35,opt,name=backorder,proto3" json:"backorder,omitempty"`                                          // read-only, true if the variant has no stock left and ships once it is restocked
 	MaxQuantity       int32                  `protobuf:"varint,34,opt,name=max_quantity,json=maxQuantity,proto3" json:"max_quantity,omitempty"`                   // read-only, maximum quantity allowed in shopping cart
 	AvailableQuantity int32                  `protobuf:"varint,33,opt,name=available_quantity,json=availableQuantity,proto3" json:"available_quantity,omitempty"` // available quantity
 	unknownFields     protoimpl.UnknownFields
@@ -593,6 +594,13 @@ func (x *Product_Variant) GetImages() []string {
 func (x *Product_Variant) GetOutOfStock() bool {
 	if x != nil {
 		return x.OutOfStock
+	}
+	return false
+}
+
+func (x *Product_Variant) GetBackorder() bool {
+	if x != nil {
+		return x.Backorder
 	}
 	return false
 }
@@ -783,7 +791,7 @@ var File_eolymp_commerce_product_proto protoreflect.FileDescriptor
 
 const file_eolymp_commerce_product_proto_rawDesc = "" +
 	"\n" +
-	"\x1deolymp/commerce/product.proto\x12\x0feolymp.commerce\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\"\x83\x14\n" +
+	"\x1deolymp/commerce/product.proto\x12\x0feolymp.commerce\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\"\xa1\x14\n" +
 	"\aProduct\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12,\n" +
 	"\rresource_link\x18\xe9\a \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\fresourceLink\x12&\n" +
@@ -846,7 +854,7 @@ const file_eolymp_commerce_product_proto_rawDesc = "" +
 	"_backorder\x1a3\n" +
 	"\tAttribute\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05label\x18\x02 \x01(\tR\x05label\x1a\xf2\x05\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x1a\x90\x06\n" +
 	"\aVariant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -857,7 +865,8 @@ const file_eolymp_commerce_product_proto_rawDesc = "" +
 	"\x06images\x18\n" +
 	" \x03(\tR\x06images\x12 \n" +
 	"\fout_of_stock\x18\x1e \x01(\bR\n" +
-	"outOfStock\x12!\n" +
+	"outOfStock\x12\x1c\n" +
+	"\tbackorder\x18# \x01(\bR\tbackorder\x12!\n" +
 	"\fmax_quantity\x18\" \x01(\x05R\vmaxQuantity\x12-\n" +
 	"\x12available_quantity\x18! \x01(\x05R\x11availableQuantity\x1a\xfa\x02\n" +
 	"\x05Patch\x12\x17\n" +
