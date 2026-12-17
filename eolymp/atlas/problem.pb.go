@@ -11,6 +11,7 @@ import (
 	ecm "github.com/eolymp/go-sdk/eolymp/ecm"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -184,10 +185,12 @@ type Problem struct {
 	// 0 when the problem has neither.
 	DifficultyRating uint32 `protobuf:"varint,24,opt,name=difficulty_rating,json=difficultyRating,proto3" json:"difficulty_rating,omitempty"`
 	// The difficulty rating is estimated from `difficulty`, not measured from contest results.
-	DifficultyRatingEstimated bool               `protobuf:"varint,25,opt,name=difficulty_rating_estimated,json=difficultyRatingEstimated,proto3" json:"difficulty_rating_estimated,omitempty"`
-	Examples                  []*Problem_Example `protobuf:"bytes,60,rep,name=examples,proto3" json:"examples,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	DifficultyRatingEstimated bool `protobuf:"varint,25,opt,name=difficulty_rating_estimated,json=difficultyRatingEstimated,proto3" json:"difficulty_rating_estimated,omitempty"`
+	// Day, as midnight UTC, on which this is the space's problem of the day. A day takes one problem.
+	FeaturedOn    *timestamppb.Timestamp `protobuf:"bytes,26,opt,name=featured_on,json=featuredOn,proto3" json:"featured_on,omitempty"`
+	Examples      []*Problem_Example     `protobuf:"bytes,60,rep,name=examples,proto3" json:"examples,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Problem) Reset() {
@@ -402,6 +405,13 @@ func (x *Problem) GetDifficultyRatingEstimated() bool {
 	return false
 }
 
+func (x *Problem) GetFeaturedOn() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FeaturedOn
+	}
+	return nil
+}
+
 func (x *Problem) GetExamples() []*Problem_Example {
 	if x != nil {
 		return x.Examples
@@ -456,6 +466,7 @@ type Problem_Patch struct {
 	Type                      *Problem_Type          `protobuf:"varint,23,opt,name=type,proto3,enum=eolymp.atlas.Problem_Type,oneof" json:"type,omitempty"`
 	DifficultyRating          *uint32                `protobuf:"varint,24,opt,name=difficulty_rating,json=difficultyRating,proto3,oneof" json:"difficulty_rating,omitempty"`                              // measured unless difficulty_rating_estimated says otherwise
 	DifficultyRatingEstimated *bool                  `protobuf:"varint,25,opt,name=difficulty_rating_estimated,json=difficultyRatingEstimated,proto3,oneof" json:"difficulty_rating_estimated,omitempty"` // marks difficulty_rating as an estimate rather than a measurement
+	FeaturedOn                *timestamppb.Timestamp `protobuf:"bytes,26,opt,name=featured_on,json=featuredOn,proto3" json:"featured_on,omitempty"`                                                       // zero clears the day
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
@@ -551,6 +562,13 @@ func (x *Problem_Patch) GetDifficultyRatingEstimated() bool {
 		return *x.DifficultyRatingEstimated
 	}
 	return false
+}
+
+func (x *Problem_Patch) GetFeaturedOn() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FeaturedOn
+	}
+	return nil
 }
 
 type Problem_Constraints struct {
@@ -774,7 +792,7 @@ var File_eolymp_atlas_problem_proto protoreflect.FileDescriptor
 
 const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\n" +
-	"\x1aeolymp/atlas/problem.proto\x12\feolymp.atlas\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\"\xb6\x1a\n" +
+	"\x1aeolymp/atlas/problem.proto\x12\feolymp.atlas\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb0\x1b\n" +
 	"\aProblem\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12\x19\n" +
 	"\x03url\x18\xaa\x05 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x03url\x12,\n" +
@@ -805,14 +823,16 @@ const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"difficulty\x18\x15 \x01(\rR\n" +
 	"difficulty\x123\n" +
 	"\x11difficulty_rating\x18\x18 \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\x10difficultyRating\x12F\n" +
-	"\x1bdifficulty_rating_estimated\x18\x19 \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x19difficultyRatingEstimated\x12A\n" +
+	"\x1bdifficulty_rating_estimated\x18\x19 \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x19difficultyRatingEstimated\x12;\n" +
+	"\vfeatured_on\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"featuredOn\x12A\n" +
 	"\bexamples\x18< \x03(\v2\x1d.eolymp.atlas.Problem.ExampleB\x06\xa8\xf0\xf0\xe4\x01\x01R\bexamples\x1a\xc5\x01\n" +
 	"\x05Extra\"\xbb\x01\n" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x122\n" +
 	"\rCONTENT_VALUE\x10\x03\x1a\x1f\x9a\xf0\xf0\xe4\x01\x19include problem statement\x12\x1a\n" +
 	"\x0eCONTENT_RENDER\x10\x04\x1a\x06\xb8\xf0\xf0\xe4\x01\x01\x12O\n" +
-	"\fRATING_VALUE\x10\x05\x1a=\x9a\xf0\xf0\xe4\x017include the calling member's own rating in rating.value\x1a\xf2\x03\n" +
+	"\fRATING_VALUE\x10\x05\x1a=\x9a\xf0\xf0\xe4\x017include the calling member's own rating in rating.value\x1a\xaf\x04\n" +
 	"\x05Patch\x12\x1b\n" +
 	"\x06number\x18\n" +
 	" \x01(\x05H\x00R\x06number\x88\x01\x01\x12\x1d\n" +
@@ -825,7 +845,9 @@ const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\funset_topics\x18\x16 \x01(\bH\x04R\vunsetTopics\x88\x01\x01\x123\n" +
 	"\x04type\x18\x17 \x01(\x0e2\x1a.eolymp.atlas.Problem.TypeH\x05R\x04type\x88\x01\x01\x120\n" +
 	"\x11difficulty_rating\x18\x18 \x01(\rH\x06R\x10difficultyRating\x88\x01\x01\x12C\n" +
-	"\x1bdifficulty_rating_estimated\x18\x19 \x01(\bH\aR\x19difficultyRatingEstimated\x88\x01\x01B\t\n" +
+	"\x1bdifficulty_rating_estimated\x18\x19 \x01(\bH\aR\x19difficultyRatingEstimated\x88\x01\x01\x12;\n" +
+	"\vfeatured_on\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"featuredOnB\t\n" +
 	"\a_numberB\n" +
 	"\n" +
 	"\b_visibleB\t\n" +
@@ -882,30 +904,33 @@ func file_eolymp_atlas_problem_proto_rawDescGZIP() []byte {
 var file_eolymp_atlas_problem_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_eolymp_atlas_problem_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_eolymp_atlas_problem_proto_goTypes = []any{
-	(Problem_Type)(0),           // 0: eolymp.atlas.Problem.Type
-	(Problem_Extra_Field)(0),    // 1: eolymp.atlas.Problem.Extra.Field
-	(*Problem)(nil),             // 2: eolymp.atlas.Problem
-	(*Problem_Extra)(nil),       // 3: eolymp.atlas.Problem.Extra
-	(*Problem_Patch)(nil),       // 4: eolymp.atlas.Problem.Patch
-	(*Problem_Constraints)(nil), // 5: eolymp.atlas.Problem.Constraints
-	(*Problem_Rating)(nil),      // 6: eolymp.atlas.Problem.Rating
-	(*Problem_Example)(nil),     // 7: eolymp.atlas.Problem.Example
-	nil,                         // 8: eolymp.atlas.Problem.Rating.DistributionEntry
-	(*ecm.Content)(nil),         // 9: eolymp.ecm.Content
+	(Problem_Type)(0),             // 0: eolymp.atlas.Problem.Type
+	(Problem_Extra_Field)(0),      // 1: eolymp.atlas.Problem.Extra.Field
+	(*Problem)(nil),               // 2: eolymp.atlas.Problem
+	(*Problem_Extra)(nil),         // 3: eolymp.atlas.Problem.Extra
+	(*Problem_Patch)(nil),         // 4: eolymp.atlas.Problem.Patch
+	(*Problem_Constraints)(nil),   // 5: eolymp.atlas.Problem.Constraints
+	(*Problem_Rating)(nil),        // 6: eolymp.atlas.Problem.Rating
+	(*Problem_Example)(nil),       // 7: eolymp.atlas.Problem.Example
+	nil,                           // 8: eolymp.atlas.Problem.Rating.DistributionEntry
+	(*ecm.Content)(nil),           // 9: eolymp.ecm.Content
+	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
 }
 var file_eolymp_atlas_problem_proto_depIdxs = []int32{
-	0, // 0: eolymp.atlas.Problem.type:type_name -> eolymp.atlas.Problem.Type
-	9, // 1: eolymp.atlas.Problem.content:type_name -> eolymp.ecm.Content
-	5, // 2: eolymp.atlas.Problem.constraints:type_name -> eolymp.atlas.Problem.Constraints
-	6, // 3: eolymp.atlas.Problem.rating:type_name -> eolymp.atlas.Problem.Rating
-	7, // 4: eolymp.atlas.Problem.examples:type_name -> eolymp.atlas.Problem.Example
-	0, // 5: eolymp.atlas.Problem.Patch.type:type_name -> eolymp.atlas.Problem.Type
-	8, // 6: eolymp.atlas.Problem.Rating.distribution:type_name -> eolymp.atlas.Problem.Rating.DistributionEntry
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	0,  // 0: eolymp.atlas.Problem.type:type_name -> eolymp.atlas.Problem.Type
+	9,  // 1: eolymp.atlas.Problem.content:type_name -> eolymp.ecm.Content
+	5,  // 2: eolymp.atlas.Problem.constraints:type_name -> eolymp.atlas.Problem.Constraints
+	6,  // 3: eolymp.atlas.Problem.rating:type_name -> eolymp.atlas.Problem.Rating
+	10, // 4: eolymp.atlas.Problem.featured_on:type_name -> google.protobuf.Timestamp
+	7,  // 5: eolymp.atlas.Problem.examples:type_name -> eolymp.atlas.Problem.Example
+	0,  // 6: eolymp.atlas.Problem.Patch.type:type_name -> eolymp.atlas.Problem.Type
+	10, // 7: eolymp.atlas.Problem.Patch.featured_on:type_name -> google.protobuf.Timestamp
+	8,  // 8: eolymp.atlas.Problem.Rating.distribution:type_name -> eolymp.atlas.Problem.Rating.DistributionEntry
+	9,  // [9:9] is the sub-list for method output_type
+	9,  // [9:9] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_atlas_problem_proto_init() }
