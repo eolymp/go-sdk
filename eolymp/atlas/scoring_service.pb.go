@@ -90,6 +90,66 @@ func (x *ScoreChangedEvent) GetAfter() *Score {
 	return nil
 }
 
+type StreakChangedEvent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MemberId      string                 `protobuf:"bytes,3,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	Before        *Streak                `protobuf:"bytes,1,opt,name=before,proto3" json:"before,omitempty"`
+	After         *Streak                `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StreakChangedEvent) Reset() {
+	*x = StreakChangedEvent{}
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreakChangedEvent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreakChangedEvent) ProtoMessage() {}
+
+func (x *StreakChangedEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreakChangedEvent.ProtoReflect.Descriptor instead.
+func (*StreakChangedEvent) Descriptor() ([]byte, []int) {
+	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *StreakChangedEvent) GetMemberId() string {
+	if x != nil {
+		return x.MemberId
+	}
+	return ""
+}
+
+func (x *StreakChangedEvent) GetBefore() *Streak {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+func (x *StreakChangedEvent) GetAfter() *Streak {
+	if x != nil {
+		return x.After
+	}
+	return nil
+}
+
 type DescribeScoreInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProblemId     string                 `protobuf:"bytes,1,opt,name=problem_id,json=problemId,proto3" json:"problem_id,omitempty"`
@@ -100,7 +160,7 @@ type DescribeScoreInput struct {
 
 func (x *DescribeScoreInput) Reset() {
 	*x = DescribeScoreInput{}
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[1]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -112,7 +172,7 @@ func (x *DescribeScoreInput) String() string {
 func (*DescribeScoreInput) ProtoMessage() {}
 
 func (x *DescribeScoreInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[1]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -125,7 +185,7 @@ func (x *DescribeScoreInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeScoreInput.ProtoReflect.Descriptor instead.
 func (*DescribeScoreInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{1}
+	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *DescribeScoreInput) GetProblemId() string {
@@ -151,7 +211,7 @@ type DescribeScoreOutput struct {
 
 func (x *DescribeScoreOutput) Reset() {
 	*x = DescribeScoreOutput{}
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[2]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -163,7 +223,7 @@ func (x *DescribeScoreOutput) String() string {
 func (*DescribeScoreOutput) ProtoMessage() {}
 
 func (x *DescribeScoreOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[2]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -176,7 +236,7 @@ func (x *DescribeScoreOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeScoreOutput.ProtoReflect.Descriptor instead.
 func (*DescribeScoreOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{2}
+	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *DescribeScoreOutput) GetScore() *Score {
@@ -195,7 +255,7 @@ type DescribeProblemGradingInput struct {
 
 func (x *DescribeProblemGradingInput) Reset() {
 	*x = DescribeProblemGradingInput{}
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[3]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -207,7 +267,7 @@ func (x *DescribeProblemGradingInput) String() string {
 func (*DescribeProblemGradingInput) ProtoMessage() {}
 
 func (x *DescribeProblemGradingInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[3]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -220,7 +280,7 @@ func (x *DescribeProblemGradingInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeProblemGradingInput.ProtoReflect.Descriptor instead.
 func (*DescribeProblemGradingInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{3}
+	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *DescribeProblemGradingInput) GetProblemId() string {
@@ -248,7 +308,7 @@ type DescribeProblemGradingOutput struct {
 
 func (x *DescribeProblemGradingOutput) Reset() {
 	*x = DescribeProblemGradingOutput{}
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[4]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -260,7 +320,7 @@ func (x *DescribeProblemGradingOutput) String() string {
 func (*DescribeProblemGradingOutput) ProtoMessage() {}
 
 func (x *DescribeProblemGradingOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[4]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -273,7 +333,7 @@ func (x *DescribeProblemGradingOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeProblemGradingOutput.ProtoReflect.Descriptor instead.
 func (*DescribeProblemGradingOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{4}
+	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DescribeProblemGradingOutput) GetRanges() []*DescribeProblemGradingOutput_Range {
@@ -293,7 +353,7 @@ type DescribeProblemGradingOutput_Range struct {
 
 func (x *DescribeProblemGradingOutput_Range) Reset() {
 	*x = DescribeProblemGradingOutput_Range{}
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[5]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -305,7 +365,7 @@ func (x *DescribeProblemGradingOutput_Range) String() string {
 func (*DescribeProblemGradingOutput_Range) ProtoMessage() {}
 
 func (x *DescribeProblemGradingOutput_Range) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[5]
+	mi := &file_eolymp_atlas_scoring_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -318,7 +378,7 @@ func (x *DescribeProblemGradingOutput_Range) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DescribeProblemGradingOutput_Range.ProtoReflect.Descriptor instead.
 func (*DescribeProblemGradingOutput_Range) Descriptor() ([]byte, []int) {
-	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{4, 0}
+	return file_eolymp_atlas_scoring_service_proto_rawDescGZIP(), []int{5, 0}
 }
 
 func (x *DescribeProblemGradingOutput_Range) GetGrade() uint32 {
@@ -339,13 +399,17 @@ var File_eolymp_atlas_scoring_service_proto protoreflect.FileDescriptor
 
 const file_eolymp_atlas_scoring_service_proto_rawDesc = "" +
 	"\n" +
-	"\"eolymp/atlas/scoring_service.proto\x12\feolymp.atlas\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a eolymp/atlas/scoring_score.proto\"\xa7\x01\n" +
+	"\"eolymp/atlas/scoring_service.proto\x12\feolymp.atlas\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a eolymp/atlas/scoring_score.proto\x1a!eolymp/atlas/scoring_streak.proto\"\xa7\x01\n" +
 	"\x11ScoreChangedEvent\x12\x1d\n" +
 	"\n" +
 	"problem_id\x18\x03 \x01(\tR\tproblemId\x12\x1b\n" +
 	"\tmember_id\x18\x04 \x01(\tR\bmemberId\x12+\n" +
 	"\x06before\x18\x01 \x01(\v2\x13.eolymp.atlas.ScoreR\x06before\x12)\n" +
-	"\x05after\x18\x02 \x01(\v2\x13.eolymp.atlas.ScoreR\x05after\"P\n" +
+	"\x05after\x18\x02 \x01(\v2\x13.eolymp.atlas.ScoreR\x05after\"\x8b\x01\n" +
+	"\x12StreakChangedEvent\x12\x1b\n" +
+	"\tmember_id\x18\x03 \x01(\tR\bmemberId\x12,\n" +
+	"\x06before\x18\x01 \x01(\v2\x14.eolymp.atlas.StreakR\x06before\x12*\n" +
+	"\x05after\x18\x02 \x01(\v2\x14.eolymp.atlas.StreakR\x05after\"P\n" +
 	"\x12DescribeScoreInput\x12\x1d\n" +
 	"\n" +
 	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x1b\n" +
@@ -391,30 +455,34 @@ func file_eolymp_atlas_scoring_service_proto_rawDescGZIP() []byte {
 	return file_eolymp_atlas_scoring_service_proto_rawDescData
 }
 
-var file_eolymp_atlas_scoring_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_eolymp_atlas_scoring_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_eolymp_atlas_scoring_service_proto_goTypes = []any{
 	(*ScoreChangedEvent)(nil),                  // 0: eolymp.atlas.ScoreChangedEvent
-	(*DescribeScoreInput)(nil),                 // 1: eolymp.atlas.DescribeScoreInput
-	(*DescribeScoreOutput)(nil),                // 2: eolymp.atlas.DescribeScoreOutput
-	(*DescribeProblemGradingInput)(nil),        // 3: eolymp.atlas.DescribeProblemGradingInput
-	(*DescribeProblemGradingOutput)(nil),       // 4: eolymp.atlas.DescribeProblemGradingOutput
-	(*DescribeProblemGradingOutput_Range)(nil), // 5: eolymp.atlas.DescribeProblemGradingOutput.Range
-	(*Score)(nil),                              // 6: eolymp.atlas.Score
+	(*StreakChangedEvent)(nil),                 // 1: eolymp.atlas.StreakChangedEvent
+	(*DescribeScoreInput)(nil),                 // 2: eolymp.atlas.DescribeScoreInput
+	(*DescribeScoreOutput)(nil),                // 3: eolymp.atlas.DescribeScoreOutput
+	(*DescribeProblemGradingInput)(nil),        // 4: eolymp.atlas.DescribeProblemGradingInput
+	(*DescribeProblemGradingOutput)(nil),       // 5: eolymp.atlas.DescribeProblemGradingOutput
+	(*DescribeProblemGradingOutput_Range)(nil), // 6: eolymp.atlas.DescribeProblemGradingOutput.Range
+	(*Score)(nil),                              // 7: eolymp.atlas.Score
+	(*Streak)(nil),                             // 8: eolymp.atlas.Streak
 }
 var file_eolymp_atlas_scoring_service_proto_depIdxs = []int32{
-	6, // 0: eolymp.atlas.ScoreChangedEvent.before:type_name -> eolymp.atlas.Score
-	6, // 1: eolymp.atlas.ScoreChangedEvent.after:type_name -> eolymp.atlas.Score
-	6, // 2: eolymp.atlas.DescribeScoreOutput.score:type_name -> eolymp.atlas.Score
-	5, // 3: eolymp.atlas.DescribeProblemGradingOutput.ranges:type_name -> eolymp.atlas.DescribeProblemGradingOutput.Range
-	1, // 4: eolymp.atlas.ScoringService.DescribeScore:input_type -> eolymp.atlas.DescribeScoreInput
-	3, // 5: eolymp.atlas.ScoringService.DescribeProblemGrading:input_type -> eolymp.atlas.DescribeProblemGradingInput
-	2, // 6: eolymp.atlas.ScoringService.DescribeScore:output_type -> eolymp.atlas.DescribeScoreOutput
-	4, // 7: eolymp.atlas.ScoringService.DescribeProblemGrading:output_type -> eolymp.atlas.DescribeProblemGradingOutput
-	6, // [6:8] is the sub-list for method output_type
-	4, // [4:6] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	7, // 0: eolymp.atlas.ScoreChangedEvent.before:type_name -> eolymp.atlas.Score
+	7, // 1: eolymp.atlas.ScoreChangedEvent.after:type_name -> eolymp.atlas.Score
+	8, // 2: eolymp.atlas.StreakChangedEvent.before:type_name -> eolymp.atlas.Streak
+	8, // 3: eolymp.atlas.StreakChangedEvent.after:type_name -> eolymp.atlas.Streak
+	7, // 4: eolymp.atlas.DescribeScoreOutput.score:type_name -> eolymp.atlas.Score
+	6, // 5: eolymp.atlas.DescribeProblemGradingOutput.ranges:type_name -> eolymp.atlas.DescribeProblemGradingOutput.Range
+	2, // 6: eolymp.atlas.ScoringService.DescribeScore:input_type -> eolymp.atlas.DescribeScoreInput
+	4, // 7: eolymp.atlas.ScoringService.DescribeProblemGrading:input_type -> eolymp.atlas.DescribeProblemGradingInput
+	3, // 8: eolymp.atlas.ScoringService.DescribeScore:output_type -> eolymp.atlas.DescribeScoreOutput
+	5, // 9: eolymp.atlas.ScoringService.DescribeProblemGrading:output_type -> eolymp.atlas.DescribeProblemGradingOutput
+	8, // [8:10] is the sub-list for method output_type
+	6, // [6:8] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_atlas_scoring_service_proto_init() }
@@ -423,13 +491,14 @@ func file_eolymp_atlas_scoring_service_proto_init() {
 		return
 	}
 	file_eolymp_atlas_scoring_score_proto_init()
+	file_eolymp_atlas_scoring_streak_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_atlas_scoring_service_proto_rawDesc), len(file_eolymp_atlas_scoring_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

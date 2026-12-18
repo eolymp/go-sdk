@@ -675,7 +675,8 @@ func (*Member_Patch_Ghost) isMember_Patch_Account() {}
 
 type Member_Stats struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
-	Streak              int32                  `protobuf:"varint,10,opt,name=streak,proto3" json:"streak,omitempty"`                                                      // how many days in a row member solved a problem
+	Streak              int32                  `protobuf:"varint,10,opt,name=streak,proto3" json:"streak,omitempty"`                                                      // how many problems of the day in a row member solved on their day
+	BestStreak          int32                  `protobuf:"varint,11,opt,name=best_streak,json=bestStreak,proto3" json:"best_streak,omitempty"`                            // longest streak member ever had
 	ProblemsSolved      int32                  `protobuf:"varint,20,opt,name=problems_solved,json=problemsSolved,proto3" json:"problems_solved,omitempty"`                // how many problems has been solved ever
 	SubmissionsAccepted int32                  `protobuf:"varint,30,opt,name=submissions_accepted,json=submissionsAccepted,proto3" json:"submissions_accepted,omitempty"` // how many submissions have been accepted
 	SubmissionsTotal    int32                  `protobuf:"varint,41,opt,name=submissions_total,json=submissionsTotal,proto3" json:"submissions_total,omitempty"`          // how many submissions where made
@@ -720,6 +721,13 @@ func (x *Member_Stats) GetStreak() int32 {
 	return 0
 }
 
+func (x *Member_Stats) GetBestStreak() int32 {
+	if x != nil {
+		return x.BestStreak
+	}
+	return 0
+}
+
 func (x *Member_Stats) GetProblemsSolved() int32 {
 	if x != nil {
 		return x.ProblemsSolved
@@ -745,7 +753,7 @@ var File_eolymp_community_member_proto protoreflect.FileDescriptor
 
 const file_eolymp_community_member_proto_rawDesc = "" +
 	"\n" +
-	"\x1deolymp/community/member.proto\x12\x10eolymp.community\x1a\x1ceolymp/annotations/mcp.proto\x1a eolymp/community/attribute.proto\x1a#eolymp/community/member_ghost.proto\x1a\"eolymp/community/member_team.proto\x1a\"eolymp/community/member_user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xed\x12\n" +
+	"\x1deolymp/community/member.proto\x12\x10eolymp.community\x1a\x1ceolymp/annotations/mcp.proto\x1a eolymp/community/attribute.proto\x1a#eolymp/community/member_ghost.proto\x1a\"eolymp/community/member_team.proto\x1a\"eolymp/community/member_user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8e\x13\n" +
 	"\x06Member\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12\x18\n" +
 	"\x03url\x18\x03 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x03url\x12,\n" +
@@ -823,10 +831,12 @@ const file_eolymp_community_member_proto_rawDesc = "" +
 	"\aaccountB\v\n" +
 	"\t_inactiveB\r\n" +
 	"\v_unofficialB\x0f\n" +
-	"\r_unset_groups\x1a\xa8\x01\n" +
+	"\r_unset_groups\x1a\xc9\x01\n" +
 	"\x05Stats\x12\x16\n" +
 	"\x06streak\x18\n" +
-	" \x01(\x05R\x06streak\x12'\n" +
+	" \x01(\x05R\x06streak\x12\x1f\n" +
+	"\vbest_streak\x18\v \x01(\x05R\n" +
+	"bestStreak\x12'\n" +
 	"\x0fproblems_solved\x18\x14 \x01(\x05R\x0eproblemsSolved\x121\n" +
 	"\x14submissions_accepted\x18\x1e \x01(\x05R\x13submissionsAccepted\x12+\n" +
 	"\x11submissions_total\x18) \x01(\x05R\x10submissionsTotal\x1a;\n" +
