@@ -216,6 +216,9 @@ func RegisterProblemServiceHttpHandlers(router *mux.Router, prefix string, cli P
 	router.Handle(prefix+"/problems", _ProblemService_ListProblems_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.atlas.ProblemService.ListProblems")
+	router.Handle(prefix+"/featured-days/{day}", _ProblemService_DescribeFeaturedDay_Rule0(cli)).
+		Methods("GET").
+		Name("eolymp.atlas.ProblemService.DescribeFeaturedDay")
 	router.Handle(prefix+"/problems:aggregate", _ProblemService_AggregateProblems_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.atlas.ProblemService.AggregateProblems")
@@ -353,6 +356,30 @@ func _ProblemService_ListProblems_Rule0(cli ProblemServiceClient) http.Handler {
 		var header, trailer metadata.MD
 
 		out, err := cli.ListProblems(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
+		if err != nil {
+			_ProblemService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		_ProblemService_HTTPWriteResponse(w, out, header, trailer)
+	})
+}
+
+func _ProblemService_DescribeFeaturedDay_Rule0(cli ProblemServiceClient) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		in := &DescribeFeaturedDayInput{}
+
+		if err := _ProblemService_HTTPReadQueryString(r, in, 131072); err != nil {
+			_ProblemService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		vars := mux.Vars(r)
+		in.Day = vars["day"]
+
+		var header, trailer metadata.MD
+
+		out, err := cli.DescribeFeaturedDay(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
 		if err != nil {
 			_ProblemService_HTTPWriteErrorResponse(w, err)
 			return

@@ -170,6 +170,22 @@ func (s *ProblemServiceService) ListProblems(ctx context.Context, in *ListProble
 	return out, nil
 }
 
+func (s *ProblemServiceService) DescribeFeaturedDay(ctx context.Context, in *DescribeFeaturedDayInput) (*DescribeFeaturedDayOutput, error) {
+	out := &DescribeFeaturedDayOutput{}
+	path := "/featured-days/" + url.PathEscape(in.GetDay())
+
+	// Cleanup URL parameters to avoid any ambiguity
+	if in != nil {
+		in.Day = ""
+	}
+
+	if err := s.do(ctx, "GET", path, in, out); err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+
 func (s *ProblemServiceService) AggregateProblems(ctx context.Context, in *AggregateProblemsInput) (*AggregateProblemsOutput, error) {
 	out := &AggregateProblemsOutput{}
 	path := "/problems:aggregate"
