@@ -24,7 +24,6 @@ const (
 	ConnectionService_CreateConnection_FullMethodName    = "/eolymp.discord.ConnectionService/CreateConnection"
 	ConnectionService_DeleteConnection_FullMethodName    = "/eolymp.discord.ConnectionService/DeleteConnection"
 	ConnectionService_ListChannels_FullMethodName        = "/eolymp.discord.ConnectionService/ListChannels"
-	ConnectionService_PostMessage_FullMethodName         = "/eolymp.discord.ConnectionService/PostMessage"
 )
 
 // ConnectionServiceClient is the client API for ConnectionService service.
@@ -38,8 +37,6 @@ type ConnectionServiceClient interface {
 	CreateConnection(ctx context.Context, in *CreateConnectionInput, opts ...grpc.CallOption) (*CreateConnectionOutput, error)
 	DeleteConnection(ctx context.Context, in *DeleteConnectionInput, opts ...grpc.CallOption) (*DeleteConnectionOutput, error)
 	ListChannels(ctx context.Context, in *ListChannelsInput, opts ...grpc.CallOption) (*ListChannelsOutput, error)
-	// internal
-	PostMessage(ctx context.Context, in *PostMessageInput, opts ...grpc.CallOption) (*PostMessageOutput, error)
 }
 
 type connectionServiceClient struct {
@@ -100,16 +97,6 @@ func (c *connectionServiceClient) ListChannels(ctx context.Context, in *ListChan
 	return out, nil
 }
 
-func (c *connectionServiceClient) PostMessage(ctx context.Context, in *PostMessageInput, opts ...grpc.CallOption) (*PostMessageOutput, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PostMessageOutput)
-	err := c.cc.Invoke(ctx, ConnectionService_PostMessage_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // ConnectionServiceServer is the server API for ConnectionService service.
 // All implementations should embed UnimplementedConnectionServiceServer
 // for forward compatibility.
@@ -121,8 +108,6 @@ type ConnectionServiceServer interface {
 	CreateConnection(context.Context, *CreateConnectionInput) (*CreateConnectionOutput, error)
 	DeleteConnection(context.Context, *DeleteConnectionInput) (*DeleteConnectionOutput, error)
 	ListChannels(context.Context, *ListChannelsInput) (*ListChannelsOutput, error)
-	// internal
-	PostMessage(context.Context, *PostMessageInput) (*PostMessageOutput, error)
 }
 
 // UnimplementedConnectionServiceServer should be embedded to have
@@ -146,9 +131,6 @@ func (UnimplementedConnectionServiceServer) DeleteConnection(context.Context, *D
 }
 func (UnimplementedConnectionServiceServer) ListChannels(context.Context, *ListChannelsInput) (*ListChannelsOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListChannels not implemented")
-}
-func (UnimplementedConnectionServiceServer) PostMessage(context.Context, *PostMessageInput) (*PostMessageOutput, error) {
-	return nil, status.Error(codes.Unimplemented, "method PostMessage not implemented")
 }
 func (UnimplementedConnectionServiceServer) testEmbeddedByValue() {}
 
@@ -260,24 +242,6 @@ func _ConnectionService_ListChannels_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ConnectionService_PostMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PostMessageInput)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ConnectionServiceServer).PostMessage(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ConnectionService_PostMessage_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ConnectionServiceServer).PostMessage(ctx, req.(*PostMessageInput))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // ConnectionService_ServiceDesc is the grpc.ServiceDesc for ConnectionService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -304,10 +268,6 @@ var ConnectionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListChannels",
 			Handler:    _ConnectionService_ListChannels_Handler,
-		},
-		{
-			MethodName: "PostMessage",
-			Handler:    _ConnectionService_PostMessage_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
