@@ -101,6 +101,7 @@ const (
 	Problem_Extra_CONTENT_VALUE  Problem_Extra_Field = 3
 	Problem_Extra_CONTENT_RENDER Problem_Extra_Field = 4
 	Problem_Extra_RATING_VALUE   Problem_Extra_Field = 5
+	Problem_Extra_BOOKMARK       Problem_Extra_Field = 6
 )
 
 // Enum value maps for Problem_Extra_Field.
@@ -110,12 +111,14 @@ var (
 		3: "CONTENT_VALUE",
 		4: "CONTENT_RENDER",
 		5: "RATING_VALUE",
+		6: "BOOKMARK",
 	}
 	Problem_Extra_Field_value = map[string]int32{
 		"UNKNOWN_EXTRA":  0,
 		"CONTENT_VALUE":  3,
 		"CONTENT_RENDER": 4,
 		"RATING_VALUE":   5,
+		"BOOKMARK":       6,
 	}
 )
 
@@ -178,6 +181,9 @@ type Problem struct {
 	SubmissionsAccepted uint32  `protobuf:"varint,43,opt,name=submissions_accepted,json=submissionsAccepted,proto3" json:"submissions_accepted,omitempty"`
 	// How members rated the problem.
 	Rating *Problem_Rating `protobuf:"bytes,52,opt,name=rating,proto3" json:"rating,omitempty"`
+	// The calling member bookmarked the problem, see BookmarkService. Only filled in when requested with the
+	// BOOKMARK extra.
+	Bookmark bool `protobuf:"varint,53,opt,name=bookmark,proto3" json:"bookmark,omitempty"`
 	// Difficulty from 0 (very easy) to 5 (very hard)
 	Difficulty uint32 `protobuf:"varint,21,opt,name=difficulty,proto3" json:"difficulty,omitempty"`
 	// Difficulty on the contest rating scale: a contestant with this rating solves the problem about half the
@@ -382,6 +388,13 @@ func (x *Problem) GetRating() *Problem_Rating {
 		return x.Rating
 	}
 	return nil
+}
+
+func (x *Problem) GetBookmark() bool {
+	if x != nil {
+		return x.Bookmark
+	}
+	return false
 }
 
 func (x *Problem) GetDifficulty() uint32 {
@@ -792,7 +805,7 @@ var File_eolymp_atlas_problem_proto protoreflect.FileDescriptor
 
 const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\n" +
-	"\x1aeolymp/atlas/problem.proto\x12\feolymp.atlas\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb0\x1b\n" +
+	"\x1aeolymp/atlas/problem.proto\x12\feolymp.atlas\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaf\x1c\n" +
 	"\aProblem\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12\x19\n" +
 	"\x03url\x18\xaa\x05 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x03url\x12,\n" +
@@ -818,7 +831,8 @@ const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\x0facceptance_rate\x18( \x01(\x02B\x06\xa8\xf0\xf0\xe4\x01\x01R\x0eacceptanceRate\x123\n" +
 	"\x11submissions_count\x18* \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\x10submissionsCount\x129\n" +
 	"\x14submissions_accepted\x18+ \x01(\rB\x06\xa8\xf0\xf0\xe4\x01\x01R\x13submissionsAccepted\x12<\n" +
-	"\x06rating\x184 \x01(\v2\x1c.eolymp.atlas.Problem.RatingB\x06\xa8\xf0\xf0\xe4\x01\x01R\x06rating\x12\x1e\n" +
+	"\x06rating\x184 \x01(\v2\x1c.eolymp.atlas.Problem.RatingB\x06\xa8\xf0\xf0\xe4\x01\x01R\x06rating\x12\"\n" +
+	"\bbookmark\x185 \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\bbookmark\x12\x1e\n" +
 	"\n" +
 	"difficulty\x18\x15 \x01(\rR\n" +
 	"difficulty\x123\n" +
@@ -826,13 +840,14 @@ const file_eolymp_atlas_problem_proto_rawDesc = "" +
 	"\x1bdifficulty_rating_estimated\x18\x19 \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\x19difficultyRatingEstimated\x12;\n" +
 	"\vfeatured_on\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"featuredOn\x12A\n" +
-	"\bexamples\x18< \x03(\v2\x1d.eolymp.atlas.Problem.ExampleB\x06\xa8\xf0\xf0\xe4\x01\x01R\bexamples\x1a\xc5\x01\n" +
-	"\x05Extra\"\xbb\x01\n" +
+	"\bexamples\x18< \x03(\v2\x1d.eolymp.atlas.Problem.ExampleB\x06\xa8\xf0\xf0\xe4\x01\x01R\bexamples\x1a\xa0\x02\n" +
+	"\x05Extra\"\x96\x02\n" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x122\n" +
 	"\rCONTENT_VALUE\x10\x03\x1a\x1f\x9a\xf0\xf0\xe4\x01\x19include problem statement\x12\x1a\n" +
 	"\x0eCONTENT_RENDER\x10\x04\x1a\x06\xb8\xf0\xf0\xe4\x01\x01\x12O\n" +
-	"\fRATING_VALUE\x10\x05\x1a=\x9a\xf0\xf0\xe4\x017include the calling member's own rating in rating.value\x1a\xaf\x04\n" +
+	"\fRATING_VALUE\x10\x05\x1a=\x9a\xf0\xf0\xe4\x017include the calling member's own rating in rating.value\x12Y\n" +
+	"\bBOOKMARK\x10\x06\x1aK\x9a\xf0\xf0\xe4\x01Einclude whether the calling member bookmarked the problem in bookmark\x1a\xaf\x04\n" +
 	"\x05Patch\x12\x1b\n" +
 	"\x06number\x18\n" +
 	" \x01(\x05H\x00R\x06number\x88\x01\x01\x12\x1d\n" +
