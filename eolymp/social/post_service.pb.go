@@ -11,6 +11,7 @@ import (
 	wellknown "github.com/eolymp/go-sdk/eolymp/wellknown"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -571,6 +572,7 @@ func (x *ListPostsOutput) GetItems() []*Post {
 type PublishPostInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PostId        string                 `protobuf:"bytes,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	ScheduledAt   *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=scheduled_at,json=scheduledAt,proto3" json:"scheduled_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -610,6 +612,13 @@ func (x *PublishPostInput) GetPostId() string {
 		return x.PostId
 	}
 	return ""
+}
+
+func (x *PublishPostInput) GetScheduledAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ScheduledAt
+	}
+	return nil
 }
 
 type PublishPostOutput struct {
@@ -800,7 +809,7 @@ var File_eolymp_social_post_service_proto protoreflect.FileDescriptor
 
 const file_eolymp_social_post_service_proto_rawDesc = "" +
 	"\n" +
-	" eolymp/social/post_service.proto\x12\reolymp.social\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\x1ceolymp/annotations/mcp.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a\x18eolymp/social/post.proto\x1a eolymp/wellknown/direction.proto\x1a!eolymp/wellknown/expression.proto\":\n" +
+	" eolymp/social/post_service.proto\x12\reolymp.social\x1a\x1eeolymp/annotations/audit.proto\x1a\x1deolymp/annotations/http.proto\x1a\x1ceolymp/annotations/mcp.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1eeolymp/annotations/scope.proto\x1a\x18eolymp/social/post.proto\x1a eolymp/wellknown/direction.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\":\n" +
 	"\x0fCreatePostInput\x12'\n" +
 	"\x04post\x18\x01 \x01(\v2\x13.eolymp.social.PostR\x04post\"+\n" +
 	"\x10CreatePostOutput\x12\x17\n" +
@@ -839,13 +848,14 @@ const file_eolymp_social_post_service_proto_rawDesc = "" +
 	"\fSCHEDULED_AT\x10\x02\"R\n" +
 	"\x0fListPostsOutput\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12)\n" +
-	"\x05items\x18\x02 \x03(\v2\x13.eolymp.social.PostR\x05items\"+\n" +
+	"\x05items\x18\x02 \x03(\v2\x13.eolymp.social.PostR\x05items\"\xaa\x01\n" +
 	"\x10PublishPostInput\x12\x17\n" +
-	"\apost_id\x18\x01 \x01(\tR\x06postId\"\x13\n" +
+	"\apost_id\x18\x01 \x01(\tR\x06postId\x12}\n" +
+	"\fscheduled_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB>\xa2\xf0\xf0\xe4\x018when to post it, in the future; empty to post right awayR\vscheduledAt\"\x13\n" +
 	"\x11PublishPostOutput\"-\n" +
 	"\x12UnpublishPostInput\x12\x17\n" +
 	"\apost_id\x18\x01 \x01(\tR\x06postId\"\x15\n" +
-	"\x13UnpublishPostOutput2\x8c\v\n" +
+	"\x13UnpublishPostOutput2\xcf\v\n" +
 	"\vPostService\x12\x94\x01\n" +
 	"\n" +
 	"CreatePost\x12\x1e.eolymp.social.CreatePostInput\x1a\x1f.eolymp.social.CreatePostOutput\"E\xea\xe2\n" +
@@ -889,23 +899,23 @@ const file_eolymp_social_post_service_proto_rawDesc = "" +
 	"\x14\x8a\xe3\n" +
 	"\x10social:post:read\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02\x0f\x12\r/social/posts\x12\xc0\x02\n" +
-	"\vPublishPost\x12\x1f.eolymp.social.PublishPostInput\x1a .eolymp.social.PublishPostOutput\"\xed\x01\xea\xe2\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x0f\x12\r/social/posts\x12\xec\x02\n" +
+	"\vPublishPost\x12\x1f.eolymp.social.PublishPostInput\x1a .eolymp.social.PublishPostOutput\"\x99\x02\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\x80?\xf8\xe2\n" +
 	"\x05\x82\xe3\n" +
 	"\x15\x8a\xe3\n" +
 	"\x11social:post:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x02\xa2\xf0\xf0\xe4\x01\x8f\x01Publish a post to its channels: right away, or at `scheduled_at` when it is set. While published, edits to the post are synced to its channels.\x82\xd3\xe4\x93\x02!\"\x1f/social/posts/{post_id}/publish\x12\x8a\x02\n" +
-	"\rUnpublishPost\x12!.eolymp.social.UnpublishPostInput\x1a\".eolymp.social.UnpublishPostOutput\"\xb1\x01\xea\xe2\n" +
+	"\x02\xa2\xf0\xf0\xe4\x01\xbb\x01Publish a post to its channels right away, or schedule it by setting `scheduled_at`; publishing again replaces the schedule. While published, edits to the post are synced to its channels.\x82\xd3\xe4\x93\x02!\"\x1f/social/posts/{post_id}/publish\x12\xa1\x02\n" +
+	"\rUnpublishPost\x12!.eolymp.social.UnpublishPostInput\x1a\".eolymp.social.UnpublishPostOutput\"\xc8\x01\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\x80?\xf8\xe2\n" +
 	"\x05\x82\xe3\n" +
 	"\x15\x8a\xe3\n" +
 	"\x11social:post:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x02\xa2\xf0\xf0\xe4\x01RUnpublish a post: delete its messages from the channels and make it a draft again.\x82\xd3\xe4\x93\x02#\"!/social/posts/{post_id}/unpublish\x1a\x1b\x82\xf0\xf0\xe4\x01\x15eolymp.universe.SpaceB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3"
+	"\x02\xa2\xf0\xf0\xe4\x01iUnpublish a post or cancel its schedule: delete its messages from the channels and make it a draft again.\x82\xd3\xe4\x93\x02#\"!/social/posts/{post_id}/unpublish\x1a\x1b\x82\xf0\xf0\xe4\x01\x15eolymp.universe.SpaceB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3"
 
 var (
 	file_eolymp_social_post_service_proto_rawDescOnce sync.Once
@@ -942,8 +952,9 @@ var file_eolymp_social_post_service_proto_goTypes = []any{
 	(*Post_Patch)(nil),               // 17: eolymp.social.Post.Patch
 	(Post_Extra_Field)(0),            // 18: eolymp.social.Post.Extra.Field
 	(wellknown.Direction)(0),         // 19: eolymp.wellknown.Direction
-	(*wellknown.ExpressionID)(nil),   // 20: eolymp.wellknown.ExpressionID
-	(*wellknown.ExpressionEnum)(nil), // 21: eolymp.wellknown.ExpressionEnum
+	(*timestamppb.Timestamp)(nil),    // 20: google.protobuf.Timestamp
+	(*wellknown.ExpressionID)(nil),   // 21: eolymp.wellknown.ExpressionID
+	(*wellknown.ExpressionEnum)(nil), // 22: eolymp.wellknown.ExpressionEnum
 }
 var file_eolymp_social_post_service_proto_depIdxs = []int32{
 	16, // 0: eolymp.social.CreatePostInput.post:type_name -> eolymp.social.Post
@@ -955,29 +966,30 @@ var file_eolymp_social_post_service_proto_depIdxs = []int32{
 	19, // 6: eolymp.social.ListPostsInput.order:type_name -> eolymp.wellknown.Direction
 	18, // 7: eolymp.social.ListPostsInput.extra:type_name -> eolymp.social.Post.Extra.Field
 	16, // 8: eolymp.social.ListPostsOutput.items:type_name -> eolymp.social.Post
-	20, // 9: eolymp.social.ListPostsInput.Filter.id:type_name -> eolymp.wellknown.ExpressionID
-	21, // 10: eolymp.social.ListPostsInput.Filter.status:type_name -> eolymp.wellknown.ExpressionEnum
-	20, // 11: eolymp.social.ListPostsInput.Filter.reference:type_name -> eolymp.wellknown.ExpressionID
-	20, // 12: eolymp.social.ListPostsInput.Filter.channel_id:type_name -> eolymp.wellknown.ExpressionID
-	1,  // 13: eolymp.social.PostService.CreatePost:input_type -> eolymp.social.CreatePostInput
-	3,  // 14: eolymp.social.PostService.UpdatePost:input_type -> eolymp.social.UpdatePostInput
-	5,  // 15: eolymp.social.PostService.DeletePost:input_type -> eolymp.social.DeletePostInput
-	7,  // 16: eolymp.social.PostService.DescribePost:input_type -> eolymp.social.DescribePostInput
-	9,  // 17: eolymp.social.PostService.ListPosts:input_type -> eolymp.social.ListPostsInput
-	11, // 18: eolymp.social.PostService.PublishPost:input_type -> eolymp.social.PublishPostInput
-	13, // 19: eolymp.social.PostService.UnpublishPost:input_type -> eolymp.social.UnpublishPostInput
-	2,  // 20: eolymp.social.PostService.CreatePost:output_type -> eolymp.social.CreatePostOutput
-	4,  // 21: eolymp.social.PostService.UpdatePost:output_type -> eolymp.social.UpdatePostOutput
-	6,  // 22: eolymp.social.PostService.DeletePost:output_type -> eolymp.social.DeletePostOutput
-	8,  // 23: eolymp.social.PostService.DescribePost:output_type -> eolymp.social.DescribePostOutput
-	10, // 24: eolymp.social.PostService.ListPosts:output_type -> eolymp.social.ListPostsOutput
-	12, // 25: eolymp.social.PostService.PublishPost:output_type -> eolymp.social.PublishPostOutput
-	14, // 26: eolymp.social.PostService.UnpublishPost:output_type -> eolymp.social.UnpublishPostOutput
-	20, // [20:27] is the sub-list for method output_type
-	13, // [13:20] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	20, // 9: eolymp.social.PublishPostInput.scheduled_at:type_name -> google.protobuf.Timestamp
+	21, // 10: eolymp.social.ListPostsInput.Filter.id:type_name -> eolymp.wellknown.ExpressionID
+	22, // 11: eolymp.social.ListPostsInput.Filter.status:type_name -> eolymp.wellknown.ExpressionEnum
+	21, // 12: eolymp.social.ListPostsInput.Filter.reference:type_name -> eolymp.wellknown.ExpressionID
+	21, // 13: eolymp.social.ListPostsInput.Filter.channel_id:type_name -> eolymp.wellknown.ExpressionID
+	1,  // 14: eolymp.social.PostService.CreatePost:input_type -> eolymp.social.CreatePostInput
+	3,  // 15: eolymp.social.PostService.UpdatePost:input_type -> eolymp.social.UpdatePostInput
+	5,  // 16: eolymp.social.PostService.DeletePost:input_type -> eolymp.social.DeletePostInput
+	7,  // 17: eolymp.social.PostService.DescribePost:input_type -> eolymp.social.DescribePostInput
+	9,  // 18: eolymp.social.PostService.ListPosts:input_type -> eolymp.social.ListPostsInput
+	11, // 19: eolymp.social.PostService.PublishPost:input_type -> eolymp.social.PublishPostInput
+	13, // 20: eolymp.social.PostService.UnpublishPost:input_type -> eolymp.social.UnpublishPostInput
+	2,  // 21: eolymp.social.PostService.CreatePost:output_type -> eolymp.social.CreatePostOutput
+	4,  // 22: eolymp.social.PostService.UpdatePost:output_type -> eolymp.social.UpdatePostOutput
+	6,  // 23: eolymp.social.PostService.DeletePost:output_type -> eolymp.social.DeletePostOutput
+	8,  // 24: eolymp.social.PostService.DescribePost:output_type -> eolymp.social.DescribePostOutput
+	10, // 25: eolymp.social.PostService.ListPosts:output_type -> eolymp.social.ListPostsOutput
+	12, // 26: eolymp.social.PostService.PublishPost:output_type -> eolymp.social.PublishPostOutput
+	14, // 27: eolymp.social.PostService.UnpublishPost:output_type -> eolymp.social.UnpublishPostOutput
+	21, // [21:28] is the sub-list for method output_type
+	14, // [14:21] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_social_post_service_proto_init() }

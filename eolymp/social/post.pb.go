@@ -125,6 +125,52 @@ func (Post_Extra_Field) EnumDescriptor() ([]byte, []int) {
 	return file_eolymp_social_post_proto_rawDescGZIP(), []int{0, 0, 0}
 }
 
+type Post_Publication_Kind int32
+
+const (
+	Post_Publication_UNKNOWN_KIND Post_Publication_Kind = 0
+	Post_Publication_DISCORD      Post_Publication_Kind = 1
+)
+
+// Enum value maps for Post_Publication_Kind.
+var (
+	Post_Publication_Kind_name = map[int32]string{
+		0: "UNKNOWN_KIND",
+		1: "DISCORD",
+	}
+	Post_Publication_Kind_value = map[string]int32{
+		"UNKNOWN_KIND": 0,
+		"DISCORD":      1,
+	}
+)
+
+func (x Post_Publication_Kind) Enum() *Post_Publication_Kind {
+	p := new(Post_Publication_Kind)
+	*p = x
+	return p
+}
+
+func (x Post_Publication_Kind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Post_Publication_Kind) Descriptor() protoreflect.EnumDescriptor {
+	return file_eolymp_social_post_proto_enumTypes[2].Descriptor()
+}
+
+func (Post_Publication_Kind) Type() protoreflect.EnumType {
+	return &file_eolymp_social_post_proto_enumTypes[2]
+}
+
+func (x Post_Publication_Kind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Post_Publication_Kind.Descriptor instead.
+func (Post_Publication_Kind) EnumDescriptor() ([]byte, []int) {
+	return file_eolymp_social_post_proto_rawDescGZIP(), []int{0, 1, 0}
+}
+
 type Post_Publication_Status int32
 
 const (
@@ -161,11 +207,11 @@ func (x Post_Publication_Status) String() string {
 }
 
 func (Post_Publication_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_eolymp_social_post_proto_enumTypes[2].Descriptor()
+	return file_eolymp_social_post_proto_enumTypes[3].Descriptor()
 }
 
 func (Post_Publication_Status) Type() protoreflect.EnumType {
-	return &file_eolymp_social_post_proto_enumTypes[2]
+	return &file_eolymp_social_post_proto_enumTypes[3]
 }
 
 func (x Post_Publication_Status) Number() protoreflect.EnumNumber {
@@ -174,7 +220,7 @@ func (x Post_Publication_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Post_Publication_Status.Descriptor instead.
 func (Post_Publication_Status) EnumDescriptor() ([]byte, []int) {
-	return file_eolymp_social_post_proto_rawDescGZIP(), []int{0, 1, 0}
+	return file_eolymp_social_post_proto_rawDescGZIP(), []int{0, 1, 1}
 }
 
 // Post is written once and published to channels. While published, every channel is kept in sync with it.
@@ -339,6 +385,7 @@ type Post_Publication struct {
 	Error         string                  `protobuf:"bytes,4,opt,name=error,proto3" json:"error,omitempty"`
 	Url           string                  `protobuf:"bytes,5,opt,name=url,proto3" json:"url,omitempty"` // link to the message in the channel
 	SyncedAt      *timestamppb.Timestamp  `protobuf:"bytes,6,opt,name=synced_at,json=syncedAt,proto3" json:"synced_at,omitempty"`
+	Kind          Post_Publication_Kind   `protobuf:"varint,7,opt,name=kind,proto3,enum=eolymp.social.Post_Publication_Kind" json:"kind,omitempty"` // type of the channel, e.g. DISCORD
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -415,17 +462,22 @@ func (x *Post_Publication) GetSyncedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Post_Publication) GetKind() Post_Publication_Kind {
+	if x != nil {
+		return x.Kind
+	}
+	return Post_Publication_UNKNOWN_KIND
+}
+
 type Post_Patch struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Title            *string                `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Content          *ecm.Content           `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
-	ChannelIds       []string               `protobuf:"bytes,4,rep,name=channel_ids,json=channelIds,proto3" json:"channel_ids,omitempty"`
-	UnsetChannelIds  *bool                  `protobuf:"varint,8,opt,name=unset_channel_ids,json=unsetChannelIds,proto3,oneof" json:"unset_channel_ids,omitempty"` // clears channel_ids, which an empty list cannot express
-	ScheduledAt      *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=scheduled_at,json=scheduledAt,proto3" json:"scheduled_at,omitempty"`
-	UnsetScheduledAt *bool                  `protobuf:"varint,6,opt,name=unset_scheduled_at,json=unsetScheduledAt,proto3,oneof" json:"unset_scheduled_at,omitempty"` // clears scheduled_at, which a nil timestamp cannot express
-	Reference        *string                `protobuf:"bytes,7,opt,name=reference,proto3,oneof" json:"reference,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Title           *string                `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	Content         *ecm.Content           `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	ChannelIds      []string               `protobuf:"bytes,4,rep,name=channel_ids,json=channelIds,proto3" json:"channel_ids,omitempty"`
+	UnsetChannelIds *bool                  `protobuf:"varint,8,opt,name=unset_channel_ids,json=unsetChannelIds,proto3,oneof" json:"unset_channel_ids,omitempty"` // clears channel_ids, which an empty list cannot express
+	Reference       *string                `protobuf:"bytes,7,opt,name=reference,proto3,oneof" json:"reference,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Post_Patch) Reset() {
@@ -486,20 +538,6 @@ func (x *Post_Patch) GetUnsetChannelIds() bool {
 	return false
 }
 
-func (x *Post_Patch) GetScheduledAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ScheduledAt
-	}
-	return nil
-}
-
-func (x *Post_Patch) GetUnsetScheduledAt() bool {
-	if x != nil && x.UnsetScheduledAt != nil {
-		return *x.UnsetScheduledAt
-	}
-	return false
-}
-
 func (x *Post_Patch) GetReference() string {
 	if x != nil && x.Reference != nil {
 		return *x.Reference
@@ -511,7 +549,7 @@ var File_eolymp_social_post_proto protoreflect.FileDescriptor
 
 const file_eolymp_social_post_proto_rawDesc = "" +
 	"\n" +
-	"\x18eolymp/social/post.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8a\x0f\n" +
+	"\x18eolymp/social/post.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xee\x0e\n" +
 	"\x04Post\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12J\n" +
 	"\x05title\x18\x02 \x01(\tB4\xa2\xf0\xf0\xe4\x01.short headline, shown as the title of the postR\x05title\x12n\n" +
@@ -522,14 +560,14 @@ const file_eolymp_social_post_proto_rawDesc = "" +
 	"\fpublications\x18\x06 \x03(\v2\x1f.eolymp.social.Post.PublicationB\x06\xa8\xf0\xf0\xe4\x01\x01R\fpublications\x12\xb2\x01\n" +
 	"\treference\x18\a \x01(\tB\x93\x01\xa2\xf0\xf0\xe4\x01\x8c\x01free-form key of what the post is about, e.g. the contest url; list posts by it before creating one to avoid announcing the same thing twiceR\treference\x12A\n" +
 	"\n" +
-	"created_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\tcreatedAt\x12}\n" +
-	"\fscheduled_at\x18\x15 \x01(\v2\x1a.google.protobuf.TimestampB>\xa2\xf0\xf0\xe4\x018when to post it once published, empty to post right awayR\vscheduledAt\x12E\n" +
+	"created_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\tcreatedAt\x12\x88\x01\n" +
+	"\fscheduled_at\x18\x15 \x01(\v2\x1a.google.protobuf.TimestampBI\xa2\xf0\xf0\xe4\x01=when a scheduled post is posted, set by `publish_social_post`\xa8\xf0\xf0\xe4\x01\x01R\vscheduledAt\x12E\n" +
 	"\fpublished_at\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\vpublishedAt\x1aJ\n" +
 	"\x05Extra\"A\n" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x12\x11\n" +
 	"\rCONTENT_VALUE\x10\x01\x12\x12\n" +
-	"\x0eCONTENT_RENDER\x10\x02\x1a\xb3\x02\n" +
+	"\x0eCONTENT_RENDER\x10\x02\x1a\x94\x03\n" +
 	"\vPublication\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x01 \x01(\tR\tchannelId\x12!\n" +
@@ -537,26 +575,27 @@ const file_eolymp_social_post_proto_rawDesc = "" +
 	"\x06status\x18\x03 \x01(\x0e2&.eolymp.social.Post.Publication.StatusR\x06status\x12\x14\n" +
 	"\x05error\x18\x04 \x01(\tR\x05error\x12\x10\n" +
 	"\x03url\x18\x05 \x01(\tR\x03url\x127\n" +
-	"\tsynced_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\bsyncedAt\"A\n" +
+	"\tsynced_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\bsyncedAt\x128\n" +
+	"\x04kind\x18\a \x01(\x0e2$.eolymp.social.Post.Publication.KindR\x04kind\"%\n" +
+	"\x04Kind\x12\x10\n" +
+	"\fUNKNOWN_KIND\x10\x00\x12\v\n" +
+	"\aDISCORD\x10\x01\"A\n" +
 	"\x06Status\x12\x12\n" +
 	"\x0eUNKNOWN_STATUS\x10\x00\x12\v\n" +
 	"\aPENDING\x10\x01\x12\n" +
 	"\n" +
 	"\x06SYNCED\x10\x02\x12\n" +
 	"\n" +
-	"\x06FAILED\x10\x03\x1a\xfd\x02\n" +
+	"\x06FAILED\x10\x03\x1a\xf4\x01\n" +
 	"\x05Patch\x12\x19\n" +
 	"\x05title\x18\x02 \x01(\tH\x00R\x05title\x88\x01\x01\x12-\n" +
 	"\acontent\x18\x03 \x01(\v2\x13.eolymp.ecm.ContentR\acontent\x12\x1f\n" +
 	"\vchannel_ids\x18\x04 \x03(\tR\n" +
 	"channelIds\x12/\n" +
-	"\x11unset_channel_ids\x18\b \x01(\bH\x01R\x0funsetChannelIds\x88\x01\x01\x12=\n" +
-	"\fscheduled_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vscheduledAt\x121\n" +
-	"\x12unset_scheduled_at\x18\x06 \x01(\bH\x02R\x10unsetScheduledAt\x88\x01\x01\x12!\n" +
-	"\treference\x18\a \x01(\tH\x03R\treference\x88\x01\x01B\b\n" +
+	"\x11unset_channel_ids\x18\b \x01(\bH\x01R\x0funsetChannelIds\x88\x01\x01\x12!\n" +
+	"\treference\x18\a \x01(\tH\x02R\treference\x88\x01\x01B\b\n" +
 	"\x06_titleB\x14\n" +
-	"\x12_unset_channel_idsB\x15\n" +
-	"\x13_unset_scheduled_atB\f\n" +
+	"\x12_unset_channel_idsB\f\n" +
 	"\n" +
 	"_reference\"\x84\x02\n" +
 	"\x06Status\x12\x12\n" +
@@ -577,30 +616,31 @@ func file_eolymp_social_post_proto_rawDescGZIP() []byte {
 	return file_eolymp_social_post_proto_rawDescData
 }
 
-var file_eolymp_social_post_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_eolymp_social_post_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
 var file_eolymp_social_post_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_eolymp_social_post_proto_goTypes = []any{
 	(Post_Status)(0),              // 0: eolymp.social.Post.Status
 	(Post_Extra_Field)(0),         // 1: eolymp.social.Post.Extra.Field
-	(Post_Publication_Status)(0),  // 2: eolymp.social.Post.Publication.Status
-	(*Post)(nil),                  // 3: eolymp.social.Post
-	(*Post_Extra)(nil),            // 4: eolymp.social.Post.Extra
-	(*Post_Publication)(nil),      // 5: eolymp.social.Post.Publication
-	(*Post_Patch)(nil),            // 6: eolymp.social.Post.Patch
-	(*ecm.Content)(nil),           // 7: eolymp.ecm.Content
-	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
+	(Post_Publication_Kind)(0),    // 2: eolymp.social.Post.Publication.Kind
+	(Post_Publication_Status)(0),  // 3: eolymp.social.Post.Publication.Status
+	(*Post)(nil),                  // 4: eolymp.social.Post
+	(*Post_Extra)(nil),            // 5: eolymp.social.Post.Extra
+	(*Post_Publication)(nil),      // 6: eolymp.social.Post.Publication
+	(*Post_Patch)(nil),            // 7: eolymp.social.Post.Patch
+	(*ecm.Content)(nil),           // 8: eolymp.ecm.Content
+	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
 }
 var file_eolymp_social_post_proto_depIdxs = []int32{
-	7,  // 0: eolymp.social.Post.content:type_name -> eolymp.ecm.Content
+	8,  // 0: eolymp.social.Post.content:type_name -> eolymp.ecm.Content
 	0,  // 1: eolymp.social.Post.status:type_name -> eolymp.social.Post.Status
-	5,  // 2: eolymp.social.Post.publications:type_name -> eolymp.social.Post.Publication
-	8,  // 3: eolymp.social.Post.created_at:type_name -> google.protobuf.Timestamp
-	8,  // 4: eolymp.social.Post.scheduled_at:type_name -> google.protobuf.Timestamp
-	8,  // 5: eolymp.social.Post.published_at:type_name -> google.protobuf.Timestamp
-	2,  // 6: eolymp.social.Post.Publication.status:type_name -> eolymp.social.Post.Publication.Status
-	8,  // 7: eolymp.social.Post.Publication.synced_at:type_name -> google.protobuf.Timestamp
-	7,  // 8: eolymp.social.Post.Patch.content:type_name -> eolymp.ecm.Content
-	8,  // 9: eolymp.social.Post.Patch.scheduled_at:type_name -> google.protobuf.Timestamp
+	6,  // 2: eolymp.social.Post.publications:type_name -> eolymp.social.Post.Publication
+	9,  // 3: eolymp.social.Post.created_at:type_name -> google.protobuf.Timestamp
+	9,  // 4: eolymp.social.Post.scheduled_at:type_name -> google.protobuf.Timestamp
+	9,  // 5: eolymp.social.Post.published_at:type_name -> google.protobuf.Timestamp
+	3,  // 6: eolymp.social.Post.Publication.status:type_name -> eolymp.social.Post.Publication.Status
+	9,  // 7: eolymp.social.Post.Publication.synced_at:type_name -> google.protobuf.Timestamp
+	2,  // 8: eolymp.social.Post.Publication.kind:type_name -> eolymp.social.Post.Publication.Kind
+	8,  // 9: eolymp.social.Post.Patch.content:type_name -> eolymp.ecm.Content
 	10, // [10:10] is the sub-list for method output_type
 	10, // [10:10] is the sub-list for method input_type
 	10, // [10:10] is the sub-list for extension type_name
@@ -619,7 +659,7 @@ func file_eolymp_social_post_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_social_post_proto_rawDesc), len(file_eolymp_social_post_proto_rawDesc)),
-			NumEnums:      3,
+			NumEnums:      4,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
