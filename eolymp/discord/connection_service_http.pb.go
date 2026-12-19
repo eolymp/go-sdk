@@ -204,9 +204,12 @@ func RegisterConnectionServiceHttpHandlers(router *mux.Router, prefix string, cl
 	router.Handle(prefix+"/discord/connection", _ConnectionService_DescribeConnection_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.discord.ConnectionService.DescribeConnection")
-	router.Handle(prefix+"/discord/connection", _ConnectionService_UpdateConnection_Rule0(cli)).
-		Methods("PUT").
-		Name("eolymp.discord.ConnectionService.UpdateConnection")
+	router.Handle(prefix+"/discord/connection/authorize", _ConnectionService_AuthorizeConnection_Rule0(cli)).
+		Methods("POST").
+		Name("eolymp.discord.ConnectionService.AuthorizeConnection")
+	router.Handle(prefix+"/discord/connection", _ConnectionService_CreateConnection_Rule0(cli)).
+		Methods("POST").
+		Name("eolymp.discord.ConnectionService.CreateConnection")
 	router.Handle(prefix+"/discord/connection", _ConnectionService_DeleteConnection_Rule0(cli)).
 		Methods("DELETE").
 		Name("eolymp.discord.ConnectionService.DeleteConnection")
@@ -241,9 +244,9 @@ func _ConnectionService_DescribeConnection_Rule0(cli ConnectionServiceClient) ht
 	})
 }
 
-func _ConnectionService_UpdateConnection_Rule0(cli ConnectionServiceClient) http.Handler {
+func _ConnectionService_AuthorizeConnection_Rule0(cli ConnectionServiceClient) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		in := &UpdateConnectionInput{}
+		in := &AuthorizeConnectionInput{}
 
 		if err := _ConnectionService_HTTPReadRequestBody(r, in, 1048576); err != nil {
 			_ConnectionService_HTTPWriteErrorResponse(w, err)
@@ -252,7 +255,28 @@ func _ConnectionService_UpdateConnection_Rule0(cli ConnectionServiceClient) http
 
 		var header, trailer metadata.MD
 
-		out, err := cli.UpdateConnection(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
+		out, err := cli.AuthorizeConnection(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
+		if err != nil {
+			_ConnectionService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		_ConnectionService_HTTPWriteResponse(w, out, header, trailer)
+	})
+}
+
+func _ConnectionService_CreateConnection_Rule0(cli ConnectionServiceClient) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		in := &CreateConnectionInput{}
+
+		if err := _ConnectionService_HTTPReadRequestBody(r, in, 1048576); err != nil {
+			_ConnectionService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		var header, trailer metadata.MD
+
+		out, err := cli.CreateConnection(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
 		if err != nil {
 			_ConnectionService_HTTPWriteErrorResponse(w, err)
 			return

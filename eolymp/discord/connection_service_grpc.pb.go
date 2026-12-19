@@ -19,11 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConnectionService_DescribeConnection_FullMethodName = "/eolymp.discord.ConnectionService/DescribeConnection"
-	ConnectionService_UpdateConnection_FullMethodName   = "/eolymp.discord.ConnectionService/UpdateConnection"
-	ConnectionService_DeleteConnection_FullMethodName   = "/eolymp.discord.ConnectionService/DeleteConnection"
-	ConnectionService_ListChannels_FullMethodName       = "/eolymp.discord.ConnectionService/ListChannels"
-	ConnectionService_PostMessage_FullMethodName        = "/eolymp.discord.ConnectionService/PostMessage"
+	ConnectionService_DescribeConnection_FullMethodName  = "/eolymp.discord.ConnectionService/DescribeConnection"
+	ConnectionService_AuthorizeConnection_FullMethodName = "/eolymp.discord.ConnectionService/AuthorizeConnection"
+	ConnectionService_CreateConnection_FullMethodName    = "/eolymp.discord.ConnectionService/CreateConnection"
+	ConnectionService_DeleteConnection_FullMethodName    = "/eolymp.discord.ConnectionService/DeleteConnection"
+	ConnectionService_ListChannels_FullMethodName        = "/eolymp.discord.ConnectionService/ListChannels"
+	ConnectionService_PostMessage_FullMethodName         = "/eolymp.discord.ConnectionService/PostMessage"
 )
 
 // ConnectionServiceClient is the client API for ConnectionService service.
@@ -31,7 +32,10 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ConnectionServiceClient interface {
 	DescribeConnection(ctx context.Context, in *DescribeConnectionInput, opts ...grpc.CallOption) (*DescribeConnectionOutput, error)
-	UpdateConnection(ctx context.Context, in *UpdateConnectionInput, opts ...grpc.CallOption) (*UpdateConnectionOutput, error)
+	// AuthorizeConnection returns the Discord page where an admin adds the Eolymp bot to a server.
+	// Discord sends the admin back to the console with a code and the state, which go to CreateConnection.
+	AuthorizeConnection(ctx context.Context, in *AuthorizeConnectionInput, opts ...grpc.CallOption) (*AuthorizeConnectionOutput, error)
+	CreateConnection(ctx context.Context, in *CreateConnectionInput, opts ...grpc.CallOption) (*CreateConnectionOutput, error)
 	DeleteConnection(ctx context.Context, in *DeleteConnectionInput, opts ...grpc.CallOption) (*DeleteConnectionOutput, error)
 	ListChannels(ctx context.Context, in *ListChannelsInput, opts ...grpc.CallOption) (*ListChannelsOutput, error)
 	// internal
@@ -56,10 +60,20 @@ func (c *connectionServiceClient) DescribeConnection(ctx context.Context, in *De
 	return out, nil
 }
 
-func (c *connectionServiceClient) UpdateConnection(ctx context.Context, in *UpdateConnectionInput, opts ...grpc.CallOption) (*UpdateConnectionOutput, error) {
+func (c *connectionServiceClient) AuthorizeConnection(ctx context.Context, in *AuthorizeConnectionInput, opts ...grpc.CallOption) (*AuthorizeConnectionOutput, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UpdateConnectionOutput)
-	err := c.cc.Invoke(ctx, ConnectionService_UpdateConnection_FullMethodName, in, out, cOpts...)
+	out := new(AuthorizeConnectionOutput)
+	err := c.cc.Invoke(ctx, ConnectionService_AuthorizeConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *connectionServiceClient) CreateConnection(ctx context.Context, in *CreateConnectionInput, opts ...grpc.CallOption) (*CreateConnectionOutput, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateConnectionOutput)
+	err := c.cc.Invoke(ctx, ConnectionService_CreateConnection_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -101,7 +115,10 @@ func (c *connectionServiceClient) PostMessage(ctx context.Context, in *PostMessa
 // for forward compatibility.
 type ConnectionServiceServer interface {
 	DescribeConnection(context.Context, *DescribeConnectionInput) (*DescribeConnectionOutput, error)
-	UpdateConnection(context.Context, *UpdateConnectionInput) (*UpdateConnectionOutput, error)
+	// AuthorizeConnection returns the Discord page where an admin adds the Eolymp bot to a server.
+	// Discord sends the admin back to the console with a code and the state, which go to CreateConnection.
+	AuthorizeConnection(context.Context, *AuthorizeConnectionInput) (*AuthorizeConnectionOutput, error)
+	CreateConnection(context.Context, *CreateConnectionInput) (*CreateConnectionOutput, error)
 	DeleteConnection(context.Context, *DeleteConnectionInput) (*DeleteConnectionOutput, error)
 	ListChannels(context.Context, *ListChannelsInput) (*ListChannelsOutput, error)
 	// internal
@@ -118,8 +135,11 @@ type UnimplementedConnectionServiceServer struct{}
 func (UnimplementedConnectionServiceServer) DescribeConnection(context.Context, *DescribeConnectionInput) (*DescribeConnectionOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeConnection not implemented")
 }
-func (UnimplementedConnectionServiceServer) UpdateConnection(context.Context, *UpdateConnectionInput) (*UpdateConnectionOutput, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateConnection not implemented")
+func (UnimplementedConnectionServiceServer) AuthorizeConnection(context.Context, *AuthorizeConnectionInput) (*AuthorizeConnectionOutput, error) {
+	return nil, status.Error(codes.Unimplemented, "method AuthorizeConnection not implemented")
+}
+func (UnimplementedConnectionServiceServer) CreateConnection(context.Context, *CreateConnectionInput) (*CreateConnectionOutput, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateConnection not implemented")
 }
 func (UnimplementedConnectionServiceServer) DeleteConnection(context.Context, *DeleteConnectionInput) (*DeleteConnectionOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteConnection not implemented")
@@ -168,20 +188,38 @@ func _ConnectionService_DescribeConnection_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ConnectionService_UpdateConnection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateConnectionInput)
+func _ConnectionService_AuthorizeConnection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AuthorizeConnectionInput)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ConnectionServiceServer).UpdateConnection(ctx, in)
+		return srv.(ConnectionServiceServer).AuthorizeConnection(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ConnectionService_UpdateConnection_FullMethodName,
+		FullMethod: ConnectionService_AuthorizeConnection_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ConnectionServiceServer).UpdateConnection(ctx, req.(*UpdateConnectionInput))
+		return srv.(ConnectionServiceServer).AuthorizeConnection(ctx, req.(*AuthorizeConnectionInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ConnectionService_CreateConnection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateConnectionInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ConnectionServiceServer).CreateConnection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ConnectionService_CreateConnection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ConnectionServiceServer).CreateConnection(ctx, req.(*CreateConnectionInput))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -252,8 +290,12 @@ var ConnectionService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ConnectionService_DescribeConnection_Handler,
 		},
 		{
-			MethodName: "UpdateConnection",
-			Handler:    _ConnectionService_UpdateConnection_Handler,
+			MethodName: "AuthorizeConnection",
+			Handler:    _ConnectionService_AuthorizeConnection_Handler,
+		},
+		{
+			MethodName: "CreateConnection",
+			Handler:    _ConnectionService_CreateConnection_Handler,
 		},
 		{
 			MethodName: "DeleteConnection",

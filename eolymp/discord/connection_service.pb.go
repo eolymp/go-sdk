@@ -103,27 +103,26 @@ func (x *DescribeConnectionOutput) GetConnection() *Connection {
 	return nil
 }
 
-type UpdateConnectionInput struct {
+type AuthorizeConnectionInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Connection    *Connection_Patch      `protobuf:"bytes,1,opt,name=connection,proto3" json:"connection,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateConnectionInput) Reset() {
-	*x = UpdateConnectionInput{}
+func (x *AuthorizeConnectionInput) Reset() {
+	*x = AuthorizeConnectionInput{}
 	mi := &file_eolymp_discord_connection_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UpdateConnectionInput) String() string {
+func (x *AuthorizeConnectionInput) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UpdateConnectionInput) ProtoMessage() {}
+func (*AuthorizeConnectionInput) ProtoMessage() {}
 
-func (x *UpdateConnectionInput) ProtoReflect() protoreflect.Message {
+func (x *AuthorizeConnectionInput) ProtoReflect() protoreflect.Message {
 	mi := &file_eolymp_discord_connection_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -135,38 +134,32 @@ func (x *UpdateConnectionInput) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UpdateConnectionInput.ProtoReflect.Descriptor instead.
-func (*UpdateConnectionInput) Descriptor() ([]byte, []int) {
+// Deprecated: Use AuthorizeConnectionInput.ProtoReflect.Descriptor instead.
+func (*AuthorizeConnectionInput) Descriptor() ([]byte, []int) {
 	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *UpdateConnectionInput) GetConnection() *Connection_Patch {
-	if x != nil {
-		return x.Connection
-	}
-	return nil
-}
-
-type UpdateConnectionOutput struct {
+type AuthorizeConnectionOutput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateConnectionOutput) Reset() {
-	*x = UpdateConnectionOutput{}
+func (x *AuthorizeConnectionOutput) Reset() {
+	*x = AuthorizeConnectionOutput{}
 	mi := &file_eolymp_discord_connection_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UpdateConnectionOutput) String() string {
+func (x *AuthorizeConnectionOutput) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UpdateConnectionOutput) ProtoMessage() {}
+func (*AuthorizeConnectionOutput) ProtoMessage() {}
 
-func (x *UpdateConnectionOutput) ProtoReflect() protoreflect.Message {
+func (x *AuthorizeConnectionOutput) ProtoReflect() protoreflect.Message {
 	mi := &file_eolymp_discord_connection_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -178,9 +171,104 @@ func (x *UpdateConnectionOutput) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UpdateConnectionOutput.ProtoReflect.Descriptor instead.
-func (*UpdateConnectionOutput) Descriptor() ([]byte, []int) {
+// Deprecated: Use AuthorizeConnectionOutput.ProtoReflect.Descriptor instead.
+func (*AuthorizeConnectionOutput) Descriptor() ([]byte, []int) {
 	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AuthorizeConnectionOutput) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+type CreateConnectionInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateConnectionInput) Reset() {
+	*x = CreateConnectionInput{}
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateConnectionInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateConnectionInput) ProtoMessage() {}
+
+func (x *CreateConnectionInput) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateConnectionInput.ProtoReflect.Descriptor instead.
+func (*CreateConnectionInput) Descriptor() ([]byte, []int) {
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateConnectionInput) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *CreateConnectionInput) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+type CreateConnectionOutput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateConnectionOutput) Reset() {
+	*x = CreateConnectionOutput{}
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateConnectionOutput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateConnectionOutput) ProtoMessage() {}
+
+func (x *CreateConnectionOutput) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateConnectionOutput.ProtoReflect.Descriptor instead.
+func (*CreateConnectionOutput) Descriptor() ([]byte, []int) {
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{5}
 }
 
 type DeleteConnectionInput struct {
@@ -191,7 +279,7 @@ type DeleteConnectionInput struct {
 
 func (x *DeleteConnectionInput) Reset() {
 	*x = DeleteConnectionInput{}
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[4]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -203,7 +291,7 @@ func (x *DeleteConnectionInput) String() string {
 func (*DeleteConnectionInput) ProtoMessage() {}
 
 func (x *DeleteConnectionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[4]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -216,7 +304,7 @@ func (x *DeleteConnectionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectionInput.ProtoReflect.Descriptor instead.
 func (*DeleteConnectionInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{4}
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{6}
 }
 
 type DeleteConnectionOutput struct {
@@ -227,7 +315,7 @@ type DeleteConnectionOutput struct {
 
 func (x *DeleteConnectionOutput) Reset() {
 	*x = DeleteConnectionOutput{}
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[5]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -239,7 +327,7 @@ func (x *DeleteConnectionOutput) String() string {
 func (*DeleteConnectionOutput) ProtoMessage() {}
 
 func (x *DeleteConnectionOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[5]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -252,7 +340,7 @@ func (x *DeleteConnectionOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteConnectionOutput.ProtoReflect.Descriptor instead.
 func (*DeleteConnectionOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{5}
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{7}
 }
 
 type ListChannelsInput struct {
@@ -263,7 +351,7 @@ type ListChannelsInput struct {
 
 func (x *ListChannelsInput) Reset() {
 	*x = ListChannelsInput{}
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[6]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -275,7 +363,7 @@ func (x *ListChannelsInput) String() string {
 func (*ListChannelsInput) ProtoMessage() {}
 
 func (x *ListChannelsInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[6]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -288,7 +376,7 @@ func (x *ListChannelsInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChannelsInput.ProtoReflect.Descriptor instead.
 func (*ListChannelsInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{6}
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{8}
 }
 
 type ListChannelsOutput struct {
@@ -301,7 +389,7 @@ type ListChannelsOutput struct {
 
 func (x *ListChannelsOutput) Reset() {
 	*x = ListChannelsOutput{}
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[7]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -313,7 +401,7 @@ func (x *ListChannelsOutput) String() string {
 func (*ListChannelsOutput) ProtoMessage() {}
 
 func (x *ListChannelsOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[7]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -326,7 +414,7 @@ func (x *ListChannelsOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListChannelsOutput.ProtoReflect.Descriptor instead.
 func (*ListChannelsOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{7}
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListChannelsOutput) GetTotal() int32 {
@@ -355,7 +443,7 @@ type PostMessageInput struct {
 
 func (x *PostMessageInput) Reset() {
 	*x = PostMessageInput{}
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[8]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -367,7 +455,7 @@ func (x *PostMessageInput) String() string {
 func (*PostMessageInput) ProtoMessage() {}
 
 func (x *PostMessageInput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[8]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -380,7 +468,7 @@ func (x *PostMessageInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostMessageInput.ProtoReflect.Descriptor instead.
 func (*PostMessageInput) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{8}
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PostMessageInput) GetChannelId() string {
@@ -421,7 +509,7 @@ type PostMessageOutput struct {
 
 func (x *PostMessageOutput) Reset() {
 	*x = PostMessageOutput{}
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[9]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -433,7 +521,7 @@ func (x *PostMessageOutput) String() string {
 func (*PostMessageOutput) ProtoMessage() {}
 
 func (x *PostMessageOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_service_proto_msgTypes[9]
+	mi := &file_eolymp_discord_connection_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -446,7 +534,7 @@ func (x *PostMessageOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostMessageOutput.ProtoReflect.Descriptor instead.
 func (*PostMessageOutput) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{9}
+	return file_eolymp_discord_connection_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PostMessageOutput) GetMessageId() string {
@@ -472,12 +560,14 @@ const file_eolymp_discord_connection_service_proto_rawDesc = "" +
 	"\x18DescribeConnectionOutput\x12:\n" +
 	"\n" +
 	"connection\x18\x01 \x01(\v2\x1a.eolymp.discord.ConnectionR\n" +
-	"connection\"Y\n" +
-	"\x15UpdateConnectionInput\x12@\n" +
-	"\n" +
-	"connection\x18\x01 \x01(\v2 .eolymp.discord.Connection.PatchR\n" +
-	"connection\"\x18\n" +
-	"\x16UpdateConnectionOutput\"\x17\n" +
+	"connection\"\x1a\n" +
+	"\x18AuthorizeConnectionInput\"-\n" +
+	"\x19AuthorizeConnectionOutput\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\"A\n" +
+	"\x15CreateConnectionInput\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\"\x18\n" +
+	"\x16CreateConnectionOutput\"\x17\n" +
 	"\x15DeleteConnectionInput\"\x18\n" +
 	"\x16DeleteConnectionOutput\"\x13\n" +
 	"\x11ListChannelsInput\"Y\n" +
@@ -493,7 +583,7 @@ const file_eolymp_discord_connection_service_proto_rawDesc = "" +
 	"\x11PostMessageOutput\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x10\n" +
-	"\x03url\x18\x02 \x01(\tR\x03url2\xf3\x06\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url2\xbe\b\n" +
 	"\x11ConnectionService\x12\xba\x01\n" +
 	"\x12DescribeConnection\x12'.eolymp.discord.DescribeConnectionInput\x1a(.eolymp.discord.DescribeConnectionOutput\"Q\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
@@ -502,15 +592,23 @@ const file_eolymp_discord_connection_service_proto_rawDesc = "" +
 	"\x1b\x8a\xe3\n" +
 	"\x17discord:connection:read\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/discord/connection\x12\xb5\x01\n" +
-	"\x10UpdateConnection\x12%.eolymp.discord.UpdateConnectionInput\x1a&.eolymp.discord.UpdateConnectionOutput\"R\xea\xe2\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/discord/connection\x12\xc8\x01\n" +
+	"\x13AuthorizeConnection\x12(.eolymp.discord.AuthorizeConnectionInput\x1a).eolymp.discord.AuthorizeConnectionOutput\"\\\xea\xe2\n" +
+	"\v\xf5\xe2\n" +
+	"\x00\x00\xa0@\xf8\xe2\n" +
+	"\x14\x82\xe3\n" +
+	"\x1c\x8a\xe3\n" +
+	"\x18discord:connection:write\xa2\xe3\n" +
+	"\x04\xa8\xe3\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x1f\"\x1d/discord/connection/authorize\x12\xb5\x01\n" +
+	"\x10CreateConnection\x12%.eolymp.discord.CreateConnectionInput\x1a&.eolymp.discord.CreateConnectionOutput\"R\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\x80?\xf8\xe2\n" +
 	"\x05\x82\xe3\n" +
 	"\x1c\x8a\xe3\n" +
 	"\x18discord:connection:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x02\x82\xd3\xe4\x93\x02\x15\x1a\x13/discord/connection\x12\xb5\x01\n" +
+	"\x02\x82\xd3\xe4\x93\x02\x15\"\x13/discord/connection\x12\xb5\x01\n" +
 	"\x10DeleteConnection\x12%.eolymp.discord.DeleteConnectionInput\x1a&.eolymp.discord.DeleteConnectionOutput\"R\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\x80?\xf8\xe2\n" +
@@ -546,43 +644,45 @@ func file_eolymp_discord_connection_service_proto_rawDescGZIP() []byte {
 	return file_eolymp_discord_connection_service_proto_rawDescData
 }
 
-var file_eolymp_discord_connection_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_eolymp_discord_connection_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_eolymp_discord_connection_service_proto_goTypes = []any{
-	(*DescribeConnectionInput)(nil),  // 0: eolymp.discord.DescribeConnectionInput
-	(*DescribeConnectionOutput)(nil), // 1: eolymp.discord.DescribeConnectionOutput
-	(*UpdateConnectionInput)(nil),    // 2: eolymp.discord.UpdateConnectionInput
-	(*UpdateConnectionOutput)(nil),   // 3: eolymp.discord.UpdateConnectionOutput
-	(*DeleteConnectionInput)(nil),    // 4: eolymp.discord.DeleteConnectionInput
-	(*DeleteConnectionOutput)(nil),   // 5: eolymp.discord.DeleteConnectionOutput
-	(*ListChannelsInput)(nil),        // 6: eolymp.discord.ListChannelsInput
-	(*ListChannelsOutput)(nil),       // 7: eolymp.discord.ListChannelsOutput
-	(*PostMessageInput)(nil),         // 8: eolymp.discord.PostMessageInput
-	(*PostMessageOutput)(nil),        // 9: eolymp.discord.PostMessageOutput
-	(*Connection)(nil),               // 10: eolymp.discord.Connection
-	(*Connection_Patch)(nil),         // 11: eolymp.discord.Connection.Patch
-	(*Channel)(nil),                  // 12: eolymp.discord.Channel
-	(*ecm.Content)(nil),              // 13: eolymp.ecm.Content
+	(*DescribeConnectionInput)(nil),   // 0: eolymp.discord.DescribeConnectionInput
+	(*DescribeConnectionOutput)(nil),  // 1: eolymp.discord.DescribeConnectionOutput
+	(*AuthorizeConnectionInput)(nil),  // 2: eolymp.discord.AuthorizeConnectionInput
+	(*AuthorizeConnectionOutput)(nil), // 3: eolymp.discord.AuthorizeConnectionOutput
+	(*CreateConnectionInput)(nil),     // 4: eolymp.discord.CreateConnectionInput
+	(*CreateConnectionOutput)(nil),    // 5: eolymp.discord.CreateConnectionOutput
+	(*DeleteConnectionInput)(nil),     // 6: eolymp.discord.DeleteConnectionInput
+	(*DeleteConnectionOutput)(nil),    // 7: eolymp.discord.DeleteConnectionOutput
+	(*ListChannelsInput)(nil),         // 8: eolymp.discord.ListChannelsInput
+	(*ListChannelsOutput)(nil),        // 9: eolymp.discord.ListChannelsOutput
+	(*PostMessageInput)(nil),          // 10: eolymp.discord.PostMessageInput
+	(*PostMessageOutput)(nil),         // 11: eolymp.discord.PostMessageOutput
+	(*Connection)(nil),                // 12: eolymp.discord.Connection
+	(*Channel)(nil),                   // 13: eolymp.discord.Channel
+	(*ecm.Content)(nil),               // 14: eolymp.ecm.Content
 }
 var file_eolymp_discord_connection_service_proto_depIdxs = []int32{
-	10, // 0: eolymp.discord.DescribeConnectionOutput.connection:type_name -> eolymp.discord.Connection
-	11, // 1: eolymp.discord.UpdateConnectionInput.connection:type_name -> eolymp.discord.Connection.Patch
-	12, // 2: eolymp.discord.ListChannelsOutput.items:type_name -> eolymp.discord.Channel
-	13, // 3: eolymp.discord.PostMessageInput.content:type_name -> eolymp.ecm.Content
-	0,  // 4: eolymp.discord.ConnectionService.DescribeConnection:input_type -> eolymp.discord.DescribeConnectionInput
-	2,  // 5: eolymp.discord.ConnectionService.UpdateConnection:input_type -> eolymp.discord.UpdateConnectionInput
-	4,  // 6: eolymp.discord.ConnectionService.DeleteConnection:input_type -> eolymp.discord.DeleteConnectionInput
-	6,  // 7: eolymp.discord.ConnectionService.ListChannels:input_type -> eolymp.discord.ListChannelsInput
-	8,  // 8: eolymp.discord.ConnectionService.PostMessage:input_type -> eolymp.discord.PostMessageInput
+	12, // 0: eolymp.discord.DescribeConnectionOutput.connection:type_name -> eolymp.discord.Connection
+	13, // 1: eolymp.discord.ListChannelsOutput.items:type_name -> eolymp.discord.Channel
+	14, // 2: eolymp.discord.PostMessageInput.content:type_name -> eolymp.ecm.Content
+	0,  // 3: eolymp.discord.ConnectionService.DescribeConnection:input_type -> eolymp.discord.DescribeConnectionInput
+	2,  // 4: eolymp.discord.ConnectionService.AuthorizeConnection:input_type -> eolymp.discord.AuthorizeConnectionInput
+	4,  // 5: eolymp.discord.ConnectionService.CreateConnection:input_type -> eolymp.discord.CreateConnectionInput
+	6,  // 6: eolymp.discord.ConnectionService.DeleteConnection:input_type -> eolymp.discord.DeleteConnectionInput
+	8,  // 7: eolymp.discord.ConnectionService.ListChannels:input_type -> eolymp.discord.ListChannelsInput
+	10, // 8: eolymp.discord.ConnectionService.PostMessage:input_type -> eolymp.discord.PostMessageInput
 	1,  // 9: eolymp.discord.ConnectionService.DescribeConnection:output_type -> eolymp.discord.DescribeConnectionOutput
-	3,  // 10: eolymp.discord.ConnectionService.UpdateConnection:output_type -> eolymp.discord.UpdateConnectionOutput
-	5,  // 11: eolymp.discord.ConnectionService.DeleteConnection:output_type -> eolymp.discord.DeleteConnectionOutput
-	7,  // 12: eolymp.discord.ConnectionService.ListChannels:output_type -> eolymp.discord.ListChannelsOutput
-	9,  // 13: eolymp.discord.ConnectionService.PostMessage:output_type -> eolymp.discord.PostMessageOutput
-	9,  // [9:14] is the sub-list for method output_type
-	4,  // [4:9] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	3,  // 10: eolymp.discord.ConnectionService.AuthorizeConnection:output_type -> eolymp.discord.AuthorizeConnectionOutput
+	5,  // 11: eolymp.discord.ConnectionService.CreateConnection:output_type -> eolymp.discord.CreateConnectionOutput
+	7,  // 12: eolymp.discord.ConnectionService.DeleteConnection:output_type -> eolymp.discord.DeleteConnectionOutput
+	9,  // 13: eolymp.discord.ConnectionService.ListChannels:output_type -> eolymp.discord.ListChannelsOutput
+	11, // 14: eolymp.discord.ConnectionService.PostMessage:output_type -> eolymp.discord.PostMessageOutput
+	9,  // [9:15] is the sub-list for method output_type
+	3,  // [3:9] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_discord_connection_service_proto_init() }
@@ -597,7 +697,7 @@ func file_eolymp_discord_connection_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_discord_connection_service_proto_rawDesc), len(file_eolymp_discord_connection_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

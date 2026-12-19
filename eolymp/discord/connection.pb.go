@@ -25,10 +25,8 @@ const (
 
 type Connection struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TokenSet      bool                   `protobuf:"varint,1,opt,name=token_set,json=tokenSet,proto3" json:"token_set,omitempty"` // bot token is write-only and never returned
 	GuildId       string                 `protobuf:"bytes,2,opt,name=guild_id,json=guildId,proto3" json:"guild_id,omitempty"`
 	GuildName     string                 `protobuf:"bytes,3,opt,name=guild_name,json=guildName,proto3" json:"guild_name,omitempty"`
-	BotUsername   string                 `protobuf:"bytes,4,opt,name=bot_username,json=botUsername,proto3" json:"bot_username,omitempty"`
 	ConnectedAt   *timestamppb.Timestamp `protobuf:"bytes,20,opt,name=connected_at,json=connectedAt,proto3" json:"connected_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -64,13 +62,6 @@ func (*Connection) Descriptor() ([]byte, []int) {
 	return file_eolymp_discord_connection_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Connection) GetTokenSet() bool {
-	if x != nil {
-		return x.TokenSet
-	}
-	return false
-}
-
 func (x *Connection) GetGuildId() string {
 	if x != nil {
 		return x.GuildId
@@ -81,13 +72,6 @@ func (x *Connection) GetGuildId() string {
 func (x *Connection) GetGuildName() string {
 	if x != nil {
 		return x.GuildName
-	}
-	return ""
-}
-
-func (x *Connection) GetBotUsername() string {
-	if x != nil {
-		return x.BotUsername
 	}
 	return ""
 }
@@ -159,77 +143,17 @@ func (x *Channel) GetWritable() bool {
 	return false
 }
 
-type Connection_Patch struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	BotToken      *string                `protobuf:"bytes,1,opt,name=bot_token,json=botToken,proto3,oneof" json:"bot_token,omitempty"`
-	GuildId       *string                `protobuf:"bytes,2,opt,name=guild_id,json=guildId,proto3,oneof" json:"guild_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Connection_Patch) Reset() {
-	*x = Connection_Patch{}
-	mi := &file_eolymp_discord_connection_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Connection_Patch) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Connection_Patch) ProtoMessage() {}
-
-func (x *Connection_Patch) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_discord_connection_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Connection_Patch.ProtoReflect.Descriptor instead.
-func (*Connection_Patch) Descriptor() ([]byte, []int) {
-	return file_eolymp_discord_connection_proto_rawDescGZIP(), []int{0, 0}
-}
-
-func (x *Connection_Patch) GetBotToken() string {
-	if x != nil && x.BotToken != nil {
-		return *x.BotToken
-	}
-	return ""
-}
-
-func (x *Connection_Patch) GetGuildId() string {
-	if x != nil && x.GuildId != nil {
-		return *x.GuildId
-	}
-	return ""
-}
-
 var File_eolymp_discord_connection_proto protoreflect.FileDescriptor
 
 const file_eolymp_discord_connection_proto_rawDesc = "" +
 	"\n" +
-	"\x1feolymp/discord/connection.proto\x12\x0eeolymp.discord\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcb\x02\n" +
+	"\x1feolymp/discord/connection.proto\x12\x0eeolymp.discord\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9d\x01\n" +
 	"\n" +
-	"Connection\x12#\n" +
-	"\ttoken_set\x18\x01 \x01(\bB\x06\xa8\xf0\xf0\xe4\x01\x01R\btokenSet\x12\x19\n" +
-	"\bguild_id\x18\x02 \x01(\tR\aguildId\x12%\n" +
+	"Connection\x12!\n" +
+	"\bguild_id\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\aguildId\x12%\n" +
 	"\n" +
-	"guild_name\x18\x03 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\tguildName\x12)\n" +
-	"\fbot_username\x18\x04 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\vbotUsername\x12E\n" +
-	"\fconnected_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\vconnectedAt\x1ad\n" +
-	"\x05Patch\x12 \n" +
-	"\tbot_token\x18\x01 \x01(\tH\x00R\bbotToken\x88\x01\x01\x12\x1e\n" +
-	"\bguild_id\x18\x02 \x01(\tH\x01R\aguildId\x88\x01\x01B\f\n" +
-	"\n" +
-	"_bot_tokenB\v\n" +
-	"\t_guild_id\"I\n" +
+	"guild_name\x18\x03 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\tguildName\x12E\n" +
+	"\fconnected_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\vconnectedAt\"I\n" +
 	"\aChannel\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -247,15 +171,14 @@ func file_eolymp_discord_connection_proto_rawDescGZIP() []byte {
 	return file_eolymp_discord_connection_proto_rawDescData
 }
 
-var file_eolymp_discord_connection_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_eolymp_discord_connection_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_eolymp_discord_connection_proto_goTypes = []any{
 	(*Connection)(nil),            // 0: eolymp.discord.Connection
 	(*Channel)(nil),               // 1: eolymp.discord.Channel
-	(*Connection_Patch)(nil),      // 2: eolymp.discord.Connection.Patch
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
+	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
 }
 var file_eolymp_discord_connection_proto_depIdxs = []int32{
-	3, // 0: eolymp.discord.Connection.connected_at:type_name -> google.protobuf.Timestamp
+	2, // 0: eolymp.discord.Connection.connected_at:type_name -> google.protobuf.Timestamp
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -268,14 +191,13 @@ func file_eolymp_discord_connection_proto_init() {
 	if File_eolymp_discord_connection_proto != nil {
 		return
 	}
-	file_eolymp_discord_connection_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_discord_connection_proto_rawDesc), len(file_eolymp_discord_connection_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

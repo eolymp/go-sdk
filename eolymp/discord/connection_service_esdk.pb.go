@@ -111,11 +111,22 @@ func (s *ConnectionServiceService) DescribeConnection(ctx context.Context, in *D
 	return out, nil
 }
 
-func (s *ConnectionServiceService) UpdateConnection(ctx context.Context, in *UpdateConnectionInput) (*UpdateConnectionOutput, error) {
-	out := &UpdateConnectionOutput{}
+func (s *ConnectionServiceService) AuthorizeConnection(ctx context.Context, in *AuthorizeConnectionInput) (*AuthorizeConnectionOutput, error) {
+	out := &AuthorizeConnectionOutput{}
+	path := "/discord/connection/authorize"
+
+	if err := s.do(ctx, "POST", path, in, out); err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+
+func (s *ConnectionServiceService) CreateConnection(ctx context.Context, in *CreateConnectionInput) (*CreateConnectionOutput, error) {
+	out := &CreateConnectionOutput{}
 	path := "/discord/connection"
 
-	if err := s.do(ctx, "PUT", path, in, out); err != nil {
+	if err := s.do(ctx, "POST", path, in, out); err != nil {
 		return nil, err
 	}
 
