@@ -549,11 +549,11 @@ var File_eolymp_social_post_proto protoreflect.FileDescriptor
 
 const file_eolymp_social_post_proto_rawDesc = "" +
 	"\n" +
-	"\x18eolymp/social/post.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xee\x0e\n" +
+	"\x18eolymp/social/post.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc7\x0f\n" +
 	"\x04Post\x12\x16\n" +
-	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12J\n" +
-	"\x05title\x18\x02 \x01(\tB4\xa2\xf0\xf0\xe4\x01.short headline, shown as the title of the postR\x05title\x12n\n" +
-	"\acontent\x18\x03 \x01(\v2\x13.eolymp.ecm.ContentB?\xa2\xf0\xf0\xe4\x019body of the post, keep it short: a few paragraphs at mostR\acontent\x12^\n" +
+	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12t\n" +
+	"\x05title\x18\x02 \x01(\tB^\xa2\xf0\xf0\xe4\x01Xname of the post for admins, never posted to the channels; put the headline in `content`R\x05title\x12\x9c\x01\n" +
+	"\acontent\x18\x03 \x01(\v2\x13.eolymp.ecm.ContentBm\xa2\xf0\xf0\xe4\x01gwhat is posted to the channels as a plain message, at most 2000 characters; keep it to a few paragraphsR\acontent\x12^\n" +
 	"\vchannel_ids\x18\x04 \x03(\tB=\xa2\xf0\xf0\xe4\x017ids of the channels to publish to, from `list_channels`R\n" +
 	"channelIds\x12:\n" +
 	"\x06status\x18\x05 \x01(\x0e2\x1a.eolymp.social.Post.StatusB\x06\xa8\xf0\xf0\xe4\x01\x01R\x06status\x12K\n" +
