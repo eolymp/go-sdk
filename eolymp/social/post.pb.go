@@ -130,6 +130,7 @@ type Post_Publication_Kind int32
 const (
 	Post_Publication_UNKNOWN_KIND Post_Publication_Kind = 0
 	Post_Publication_DISCORD      Post_Publication_Kind = 1
+	Post_Publication_TELEGRAM     Post_Publication_Kind = 2
 )
 
 // Enum value maps for Post_Publication_Kind.
@@ -137,10 +138,12 @@ var (
 	Post_Publication_Kind_name = map[int32]string{
 		0: "UNKNOWN_KIND",
 		1: "DISCORD",
+		2: "TELEGRAM",
 	}
 	Post_Publication_Kind_value = map[string]int32{
 		"UNKNOWN_KIND": 0,
 		"DISCORD":      1,
+		"TELEGRAM":     2,
 	}
 )
 
@@ -385,7 +388,7 @@ type Post_Publication struct {
 	Error         string                  `protobuf:"bytes,4,opt,name=error,proto3" json:"error,omitempty"`
 	Url           string                  `protobuf:"bytes,5,opt,name=url,proto3" json:"url,omitempty"` // link to the message in the channel
 	SyncedAt      *timestamppb.Timestamp  `protobuf:"bytes,6,opt,name=synced_at,json=syncedAt,proto3" json:"synced_at,omitempty"`
-	Kind          Post_Publication_Kind   `protobuf:"varint,7,opt,name=kind,proto3,enum=eolymp.social.Post_Publication_Kind" json:"kind,omitempty"` // type of the channel, e.g. DISCORD
+	Kind          Post_Publication_Kind   `protobuf:"varint,7,opt,name=kind,proto3,enum=eolymp.social.Post_Publication_Kind" json:"kind,omitempty"` // type of the channel, e.g. DISCORD or TELEGRAM
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -549,7 +552,7 @@ var File_eolymp_social_post_proto protoreflect.FileDescriptor
 
 const file_eolymp_social_post_proto_rawDesc = "" +
 	"\n" +
-	"\x18eolymp/social/post.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc7\x0f\n" +
+	"\x18eolymp/social/post.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x18eolymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd5\x0f\n" +
 	"\x04Post\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12t\n" +
 	"\x05title\x18\x02 \x01(\tB^\xa2\xf0\xf0\xe4\x01Xname of the post for admins, never posted to the channels; put the headline in `content`R\x05title\x12\x9c\x01\n" +
@@ -567,7 +570,7 @@ const file_eolymp_social_post_proto_rawDesc = "" +
 	"\x05Field\x12\x11\n" +
 	"\rUNKNOWN_EXTRA\x10\x00\x12\x11\n" +
 	"\rCONTENT_VALUE\x10\x01\x12\x12\n" +
-	"\x0eCONTENT_RENDER\x10\x02\x1a\x94\x03\n" +
+	"\x0eCONTENT_RENDER\x10\x02\x1a\xa2\x03\n" +
 	"\vPublication\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x01 \x01(\tR\tchannelId\x12!\n" +
@@ -576,10 +579,11 @@ const file_eolymp_social_post_proto_rawDesc = "" +
 	"\x05error\x18\x04 \x01(\tR\x05error\x12\x10\n" +
 	"\x03url\x18\x05 \x01(\tR\x03url\x127\n" +
 	"\tsynced_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\bsyncedAt\x128\n" +
-	"\x04kind\x18\a \x01(\x0e2$.eolymp.social.Post.Publication.KindR\x04kind\"%\n" +
+	"\x04kind\x18\a \x01(\x0e2$.eolymp.social.Post.Publication.KindR\x04kind\"3\n" +
 	"\x04Kind\x12\x10\n" +
 	"\fUNKNOWN_KIND\x10\x00\x12\v\n" +
-	"\aDISCORD\x10\x01\"A\n" +
+	"\aDISCORD\x10\x01\x12\f\n" +
+	"\bTELEGRAM\x10\x02\"A\n" +
 	"\x06Status\x12\x12\n" +
 	"\x0eUNKNOWN_STATUS\x10\x00\x12\v\n" +
 	"\aPENDING\x10\x01\x12\n" +

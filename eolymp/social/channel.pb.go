@@ -30,6 +30,7 @@ type Channel struct {
 	// Types that are valid to be assigned to Target:
 	//
 	//	*Channel_Discord_
+	//	*Channel_Telegram_
 	Target        isChannel_Target       `protobuf_oneof:"target"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,20,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -96,6 +97,15 @@ func (x *Channel) GetDiscord() *Channel_Discord {
 	return nil
 }
 
+func (x *Channel) GetTelegram() *Channel_Telegram {
+	if x != nil {
+		if x, ok := x.Target.(*Channel_Telegram_); ok {
+			return x.Telegram
+		}
+	}
+	return nil
+}
+
 func (x *Channel) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreatedAt
@@ -111,7 +121,13 @@ type Channel_Discord_ struct {
 	Discord *Channel_Discord `protobuf:"bytes,10,opt,name=discord,proto3,oneof"`
 }
 
+type Channel_Telegram_ struct {
+	Telegram *Channel_Telegram `protobuf:"bytes,11,opt,name=telegram,proto3,oneof"`
+}
+
 func (*Channel_Discord_) isChannel_Target() {}
+
+func (*Channel_Telegram_) isChannel_Target() {}
 
 type Channel_Discord struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -165,17 +181,70 @@ func (x *Channel_Discord) GetChannelName() string {
 	return ""
 }
 
+type Channel_Telegram struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatTitle     string                 `protobuf:"bytes,2,opt,name=chat_title,json=chatTitle,proto3" json:"chat_title,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Channel_Telegram) Reset() {
+	*x = Channel_Telegram{}
+	mi := &file_eolymp_social_channel_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Channel_Telegram) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Channel_Telegram) ProtoMessage() {}
+
+func (x *Channel_Telegram) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_social_channel_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Channel_Telegram.ProtoReflect.Descriptor instead.
+func (*Channel_Telegram) Descriptor() ([]byte, []int) {
+	return file_eolymp_social_channel_proto_rawDescGZIP(), []int{0, 1}
+}
+
+func (x *Channel_Telegram) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *Channel_Telegram) GetChatTitle() string {
+	if x != nil {
+		return x.ChatTitle
+	}
+	return ""
+}
+
 type Channel_Patch struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	Discord       *Channel_Discord       `protobuf:"bytes,10,opt,name=discord,proto3" json:"discord,omitempty"`
+	Telegram      *Channel_Telegram      `protobuf:"bytes,11,opt,name=telegram,proto3" json:"telegram,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Channel_Patch) Reset() {
 	*x = Channel_Patch{}
-	mi := &file_eolymp_social_channel_proto_msgTypes[2]
+	mi := &file_eolymp_social_channel_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -187,7 +256,7 @@ func (x *Channel_Patch) String() string {
 func (*Channel_Patch) ProtoMessage() {}
 
 func (x *Channel_Patch) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_social_channel_proto_msgTypes[2]
+	mi := &file_eolymp_social_channel_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -200,7 +269,7 @@ func (x *Channel_Patch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Channel_Patch.ProtoReflect.Descriptor instead.
 func (*Channel_Patch) Descriptor() ([]byte, []int) {
-	return file_eolymp_social_channel_proto_rawDescGZIP(), []int{0, 1}
+	return file_eolymp_social_channel_proto_rawDescGZIP(), []int{0, 2}
 }
 
 func (x *Channel_Patch) GetName() string {
@@ -217,26 +286,39 @@ func (x *Channel_Patch) GetDiscord() *Channel_Discord {
 	return nil
 }
 
+func (x *Channel_Patch) GetTelegram() *Channel_Telegram {
+	if x != nil {
+		return x.Telegram
+	}
+	return nil
+}
+
 var File_eolymp_social_channel_proto protoreflect.FileDescriptor
 
 const file_eolymp_social_channel_proto_rawDesc = "" +
 	"\n" +
-	"\x1beolymp/social/channel.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbe\x03\n" +
+	"\x1beolymp/social/channel.proto\x12\reolymp.social\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf5\x05\n" +
 	"\aChannel\x12\x16\n" +
 	"\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\x02id\x12X\n" +
 	"\x04name\x18\x02 \x01(\tBD\xa2\xf0\xf0\xe4\x01>name the space admin gave to the channel, e.g. `Announcements`R\x04name\x12:\n" +
 	"\adiscord\x18\n" +
-	" \x01(\v2\x1e.eolymp.social.Channel.DiscordH\x00R\adiscord\x12A\n" +
+	" \x01(\v2\x1e.eolymp.social.Channel.DiscordH\x00R\adiscord\x12=\n" +
+	"\btelegram\x18\v \x01(\v2\x1f.eolymp.social.Channel.TelegramH\x00R\btelegram\x12A\n" +
 	"\n" +
 	"created_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01R\tcreatedAt\x1aS\n" +
 	"\aDiscord\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x01 \x01(\tR\tchannelId\x12)\n" +
-	"\fchannel_name\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\vchannelName\x1ac\n" +
+	"\fchannel_name\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\vchannelName\x1a\xb7\x01\n" +
+	"\bTelegram\x12\x83\x01\n" +
+	"\achat_id\x18\x01 \x01(\tBj\xa2\xf0\xf0\xe4\x01dpublic `@username` of the Telegram channel or its numeric id; the space's bot must be an admin thereR\x06chatId\x12%\n" +
+	"\n" +
+	"chat_title\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01R\tchatTitle\x1a\xa0\x01\n" +
 	"\x05Patch\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x128\n" +
 	"\adiscord\x18\n" +
-	" \x01(\v2\x1e.eolymp.social.Channel.DiscordR\adiscordB\a\n" +
+	" \x01(\v2\x1e.eolymp.social.Channel.DiscordR\adiscord\x12;\n" +
+	"\btelegram\x18\v \x01(\v2\x1f.eolymp.social.Channel.TelegramR\btelegramB\a\n" +
 	"\x05_nameB\b\n" +
 	"\x06targetB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3"
 
@@ -252,22 +334,25 @@ func file_eolymp_social_channel_proto_rawDescGZIP() []byte {
 	return file_eolymp_social_channel_proto_rawDescData
 }
 
-var file_eolymp_social_channel_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_eolymp_social_channel_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_eolymp_social_channel_proto_goTypes = []any{
 	(*Channel)(nil),               // 0: eolymp.social.Channel
 	(*Channel_Discord)(nil),       // 1: eolymp.social.Channel.Discord
-	(*Channel_Patch)(nil),         // 2: eolymp.social.Channel.Patch
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
+	(*Channel_Telegram)(nil),      // 2: eolymp.social.Channel.Telegram
+	(*Channel_Patch)(nil),         // 3: eolymp.social.Channel.Patch
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
 }
 var file_eolymp_social_channel_proto_depIdxs = []int32{
 	1, // 0: eolymp.social.Channel.discord:type_name -> eolymp.social.Channel.Discord
-	3, // 1: eolymp.social.Channel.created_at:type_name -> google.protobuf.Timestamp
-	1, // 2: eolymp.social.Channel.Patch.discord:type_name -> eolymp.social.Channel.Discord
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	2, // 1: eolymp.social.Channel.telegram:type_name -> eolymp.social.Channel.Telegram
+	4, // 2: eolymp.social.Channel.created_at:type_name -> google.protobuf.Timestamp
+	1, // 3: eolymp.social.Channel.Patch.discord:type_name -> eolymp.social.Channel.Discord
+	2, // 4: eolymp.social.Channel.Patch.telegram:type_name -> eolymp.social.Channel.Telegram
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_social_channel_proto_init() }
@@ -277,15 +362,16 @@ func file_eolymp_social_channel_proto_init() {
 	}
 	file_eolymp_social_channel_proto_msgTypes[0].OneofWrappers = []any{
 		(*Channel_Discord_)(nil),
+		(*Channel_Telegram_)(nil),
 	}
-	file_eolymp_social_channel_proto_msgTypes[2].OneofWrappers = []any{}
+	file_eolymp_social_channel_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_social_channel_proto_rawDesc), len(file_eolymp_social_channel_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
