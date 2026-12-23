@@ -360,38 +360,38 @@ const file_eolymp_telegram_connection_service_proto_rawDesc = "" +
 	"\x11DescribeChatInput\x12\x12\n" +
 	"\x04chat\x18\x01 \x01(\tR\x04chat\"?\n" +
 	"\x12DescribeChatOutput\x12)\n" +
-	"\x04chat\x18\x01 \x01(\v2\x15.eolymp.telegram.ChatR\x04chat2\x92\x06\n" +
-	"\x11ConnectionService\x12\xbe\x01\n" +
-	"\x12DescribeConnection\x12(.eolymp.telegram.DescribeConnectionInput\x1a).eolymp.telegram.DescribeConnectionOutput\"S\xea\xe2\n" +
+	"\x04chat\x18\x01 \x01(\v2\x15.eolymp.telegram.ChatR\x04chat2\xfe\x05\n" +
+	"\x11ConnectionService\x12\xb9\x01\n" +
+	"\x12DescribeConnection\x12(.eolymp.telegram.DescribeConnectionInput\x1a).eolymp.telegram.DescribeConnectionOutput\"N\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\xa0A\xf8\xe2\n" +
 	"d\x82\xe3\n" +
-	"\x1c\x8a\xe3\n" +
-	"\x18telegram:connection:read\xa2\xe3\n" +
+	"\x17\x8a\xe3\n" +
+	"\x13social:channel:read\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x01\x82\xd3\xe4\x93\x02\x16\x12\x14/telegram/connection\x12\xb9\x01\n" +
-	"\x10CreateConnection\x12&.eolymp.telegram.CreateConnectionInput\x1a'.eolymp.telegram.CreateConnectionOutput\"T\xea\xe2\n" +
+	"\x01\x82\xd3\xe4\x93\x02\x16\x12\x14/telegram/connection\x12\xb4\x01\n" +
+	"\x10CreateConnection\x12&.eolymp.telegram.CreateConnectionInput\x1a'.eolymp.telegram.CreateConnectionOutput\"O\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\x80?\xf8\xe2\n" +
 	"\x05\x82\xe3\n" +
-	"\x1d\x8a\xe3\n" +
-	"\x19telegram:connection:write\xa2\xe3\n" +
+	"\x18\x8a\xe3\n" +
+	"\x14social:channel:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x02\x82\xd3\xe4\x93\x02\x16\"\x14/telegram/connection\x12\xb9\x01\n" +
-	"\x10DeleteConnection\x12&.eolymp.telegram.DeleteConnectionInput\x1a'.eolymp.telegram.DeleteConnectionOutput\"T\xea\xe2\n" +
+	"\x02\x82\xd3\xe4\x93\x02\x16\"\x14/telegram/connection\x12\xb4\x01\n" +
+	"\x10DeleteConnection\x12&.eolymp.telegram.DeleteConnectionInput\x1a'.eolymp.telegram.DeleteConnectionOutput\"O\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\x80?\xf8\xe2\n" +
 	"\x05\x82\xe3\n" +
-	"\x1d\x8a\xe3\n" +
-	"\x19telegram:connection:write\xa2\xe3\n" +
+	"\x18\x8a\xe3\n" +
+	"\x14social:channel:write\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
-	"\x03\x82\xd3\xe4\x93\x02\x16*\x14/telegram/connection\x12\xa6\x01\n" +
-	"\fDescribeChat\x12\".eolymp.telegram.DescribeChatInput\x1a#.eolymp.telegram.DescribeChatOutput\"M\xea\xe2\n" +
+	"\x03\x82\xd3\xe4\x93\x02\x16*\x14/telegram/connection\x12\xa1\x01\n" +
+	"\fDescribeChat\x12\".eolymp.telegram.DescribeChatInput\x1a#.eolymp.telegram.DescribeChatOutput\"H\xea\xe2\n" +
 	"\v\xf5\xe2\n" +
 	"\x00\x00\xa0@\xf8\xe2\n" +
 	"\x14\x82\xe3\n" +
-	"\x1c\x8a\xe3\n" +
-	"\x18telegram:connection:read\xa2\xe3\n" +
+	"\x17\x8a\xe3\n" +
+	"\x13social:channel:read\xa2\xe3\n" +
 	"\x04\xa8\xe3\n" +
 	"\x01\x82\xd3\xe4\x93\x02\x10\x12\x0e/telegram/chat\x1a\x1b\x82\xf0\xf0\xe4\x01\x15eolymp.universe.SpaceB3Z1github.com/eolymp/go-sdk/eolymp/telegram;telegramb\x06proto3"
 
