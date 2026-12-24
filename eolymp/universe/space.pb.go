@@ -136,20 +136,22 @@ const (
 	Space_TEMPLATE_GENERATOR Space_Feature = 6
 	Space_ACHIEVEMENTS       Space_Feature = 7
 	Space_PROCTORING         Space_Feature = 8
+	Space_BATTLES            Space_Feature = 10
 )
 
 // Enum value maps for Space_Feature.
 var (
 	Space_Feature_name = map[int32]string{
-		0: "UNKNOWN_FEATURE",
-		1: "PRINTERS",
-		2: "NEWSLETTERS",
-		3: "MEMBER_CREDITS",
-		4: "MERCHANDISE_STORE",
-		5: "RATING",
-		6: "TEMPLATE_GENERATOR",
-		7: "ACHIEVEMENTS",
-		8: "PROCTORING",
+		0:  "UNKNOWN_FEATURE",
+		1:  "PRINTERS",
+		2:  "NEWSLETTERS",
+		3:  "MEMBER_CREDITS",
+		4:  "MERCHANDISE_STORE",
+		5:  "RATING",
+		6:  "TEMPLATE_GENERATOR",
+		7:  "ACHIEVEMENTS",
+		8:  "PROCTORING",
+		10: "BATTLES",
 	}
 	Space_Feature_value = map[string]int32{
 		"UNKNOWN_FEATURE":    0,
@@ -161,6 +163,7 @@ var (
 		"TEMPLATE_GENERATOR": 6,
 		"ACHIEVEMENTS":       7,
 		"PROCTORING":         8,
+		"BATTLES":            10,
 	}
 )
 
@@ -681,7 +684,7 @@ var File_eolymp_universe_space_proto protoreflect.FileDescriptor
 
 const file_eolymp_universe_space_proto_rawDesc = "" +
 	"\n" +
-	"\x1beolymp/universe/space.proto\x12\x0feolymp.universe\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1beolymp/universe/quota.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfb\x0f\n" +
+	"\x1beolymp/universe/space.proto\x12\x0feolymp.universe\x1a\x1ceolymp/annotations/mcp.proto\x1a\x1beolymp/universe/quota.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x90\x10\n" +
 	"\x05Space\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x10\n" +
 	"\x03url\x18\x03 \x01(\tR\x03url\x12\x19\n" +
@@ -754,7 +757,7 @@ const file_eolymp_universe_space_proto_rawDesc = "" +
 	"\x12UNKNOWN_VISIBILITY\x10\x00\x12\n" +
 	"\n" +
 	"\x06PUBLIC\x10\x01\x12\v\n" +
-	"\aPRIVATE\x10\x02\"\xb6\x01\n" +
+	"\aPRIVATE\x10\x02\"\xcb\x01\n" +
 	"\aFeature\x12\x13\n" +
 	"\x0fUNKNOWN_FEATURE\x10\x00\x12\f\n" +
 	"\bPRINTERS\x10\x01\x12\x0f\n" +
@@ -766,7 +769,9 @@ const file_eolymp_universe_space_proto_rawDesc = "" +
 	"\x12TEMPLATE_GENERATOR\x10\x06\x12\x10\n" +
 	"\fACHIEVEMENTS\x10\a\x12\x16\n" +
 	"\n" +
-	"PROCTORING\x10\b\x1a\x06\xb8\xf0\xf0\xe4\x01\x01B3Z1github.com/eolymp/go-sdk/eolymp/universe;universeb\x06proto3"
+	"PROCTORING\x10\b\x1a\x06\xb8\xf0\xf0\xe4\x01\x01\x12\x13\n" +
+	"\aBATTLES\x10\n" +
+	"\x1a\x06\xb8\xf0\xf0\xe4\x01\x01B3Z1github.com/eolymp/go-sdk/eolymp/universe;universeb\x06proto3"
 
 var (
 	file_eolymp_universe_space_proto_rawDescOnce sync.Once
