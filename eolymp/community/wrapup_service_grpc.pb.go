@@ -32,8 +32,7 @@ const (
 // problems. Not every space has them, and in a space which does, not every member has one.
 type WrapupServiceClient interface {
 	// DescribeWrapup returns the member's most recent wrap-up, or not found when there is none. It is
-	// visible to everyone who can see the member, except for the hours of the day the member is active at,
-	// which are returned only to the member.
+	// visible to everyone who can see the member.
 	DescribeWrapup(ctx context.Context, in *DescribeWrapupInput, opts ...grpc.CallOption) (*DescribeWrapupOutput, error)
 }
 
@@ -65,8 +64,7 @@ func (c *wrapupServiceClient) DescribeWrapup(ctx context.Context, in *DescribeWr
 // problems. Not every space has them, and in a space which does, not every member has one.
 type WrapupServiceServer interface {
 	// DescribeWrapup returns the member's most recent wrap-up, or not found when there is none. It is
-	// visible to everyone who can see the member, except for the hours of the day the member is active at,
-	// which are returned only to the member.
+	// visible to everyone who can see the member.
 	DescribeWrapup(context.Context, *DescribeWrapupInput) (*DescribeWrapupOutput, error)
 }
 

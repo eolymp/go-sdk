@@ -83,7 +83,7 @@ type Wrapup struct {
 	Submissions       int32                  `protobuf:"varint,10,opt,name=submissions,proto3" json:"submissions,omitempty"`
 	Solved            int32                  `protobuf:"varint,11,opt,name=solved,proto3" json:"solved,omitempty"`                                                       // problems solved
 	DailySolved       []int32                `protobuf:"varint,12,rep,packed,name=daily_solved,json=dailySolved,proto3" json:"daily_solved,omitempty"`                   // problems solved on each day of the year, starting on January 1, in UTC
-	HourlySubmissions []int32                `protobuf:"varint,13,rep,packed,name=hourly_submissions,json=hourlySubmissions,proto3" json:"hourly_submissions,omitempty"` // submissions by hour of the day in UTC, returned only to the member
+	HourlySubmissions []int32                `protobuf:"varint,13,rep,packed,name=hourly_submissions,json=hourlySubmissions,proto3" json:"hourly_submissions,omitempty"` // submissions by hour of the day in UTC
 	FirstProblem      *Wrapup_FirstProblem   `protobuf:"bytes,20,opt,name=first_problem,json=firstProblem,proto3" json:"first_problem,omitempty"`
 	HardWon           *Wrapup_HardWon        `protobuf:"bytes,21,opt,name=hard_won,json=hardWon,proto3" json:"hard_won,omitempty"`
 	Unsolved          *Wrapup_Unsolved       `protobuf:"bytes,22,opt,name=unsolved,proto3" json:"unsolved,omitempty"`
