@@ -80,10 +80,11 @@ type Wrapup struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	MemberId          string                 `protobuf:"bytes,1,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	Year              int32                  `protobuf:"varint,2,opt,name=year,proto3" json:"year,omitempty"`
+	Timezone          string                 `protobuf:"bytes,3,opt,name=timezone,proto3" json:"timezone,omitempty"` // timezone the days and hours are counted in, eg. "Europe/Kyiv", UTC when empty
 	Submissions       int32                  `protobuf:"varint,10,opt,name=submissions,proto3" json:"submissions,omitempty"`
 	Solved            int32                  `protobuf:"varint,11,opt,name=solved,proto3" json:"solved,omitempty"`                                                       // problems solved
-	DailySolved       []int32                `protobuf:"varint,12,rep,packed,name=daily_solved,json=dailySolved,proto3" json:"daily_solved,omitempty"`                   // problems solved on each day of the year, starting on January 1, in UTC
-	HourlySubmissions []int32                `protobuf:"varint,13,rep,packed,name=hourly_submissions,json=hourlySubmissions,proto3" json:"hourly_submissions,omitempty"` // submissions by hour of the day in UTC
+	DailySolved       []int32                `protobuf:"varint,12,rep,packed,name=daily_solved,json=dailySolved,proto3" json:"daily_solved,omitempty"`                   // problems solved on each day of the year, starting on January 1
+	HourlySubmissions []int32                `protobuf:"varint,13,rep,packed,name=hourly_submissions,json=hourlySubmissions,proto3" json:"hourly_submissions,omitempty"` // submissions by hour of the day
 	FirstProblem      *Wrapup_FirstProblem   `protobuf:"bytes,20,opt,name=first_problem,json=firstProblem,proto3" json:"first_problem,omitempty"`
 	HardWon           *Wrapup_HardWon        `protobuf:"bytes,21,opt,name=hard_won,json=hardWon,proto3" json:"hard_won,omitempty"`
 	Unsolved          *Wrapup_Unsolved       `protobuf:"bytes,22,opt,name=unsolved,proto3" json:"unsolved,omitempty"`
@@ -138,6 +139,13 @@ func (x *Wrapup) GetYear() int32 {
 		return x.Year
 	}
 	return 0
+}
+
+func (x *Wrapup) GetTimezone() string {
+	if x != nil {
+		return x.Timezone
+	}
+	return ""
 }
 
 func (x *Wrapup) GetSubmissions() int32 {
@@ -1119,10 +1127,11 @@ var File_eolymp_community_wrapup_proto protoreflect.FileDescriptor
 
 const file_eolymp_community_wrapup_proto_rawDesc = "" +
 	"\n" +
-	"\x1deolymp/community/wrapup.proto\x12\x10eolymp.community\x1a\x1deolymp/atlas/submission.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdb\x14\n" +
+	"\x1deolymp/community/wrapup.proto\x12\x10eolymp.community\x1a\x1deolymp/atlas/submission.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf7\x14\n" +
 	"\x06Wrapup\x12\x1b\n" +
 	"\tmember_id\x18\x01 \x01(\tR\bmemberId\x12\x12\n" +
-	"\x04year\x18\x02 \x01(\x05R\x04year\x12 \n" +
+	"\x04year\x18\x02 \x01(\x05R\x04year\x12\x1a\n" +
+	"\btimezone\x18\x03 \x01(\tR\btimezone\x12 \n" +
 	"\vsubmissions\x18\n" +
 	" \x01(\x05R\vsubmissions\x12\x16\n" +
 	"\x06solved\x18\v \x01(\x05R\x06solved\x12!\n" +
