@@ -23,13 +23,17 @@ const (
 )
 
 // Streak counts the problems of the day a member solved on their day, in a row. Days without a problem of the
-// day are skipped, so they neither extend nor break it.
+// day do not count, so they neither extend nor break it.
+//
+// A member earns a skip when the streak reaches 3, 7 and 15, and then at every multiple of 30. A featured day that
+// passes unsolved uses up one skip and leaves the streak as it was; without a skip the streak ends.
 type Streak struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MemberId      string                 `protobuf:"bytes,1,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
-	Current       uint32                 `protobuf:"varint,2,opt,name=current,proto3" json:"current,omitempty"`               // problems of the day solved in a row, zero once a featured day passes unsolved
+	Current       uint32                 `protobuf:"varint,2,opt,name=current,proto3" json:"current,omitempty"`               // problems of the day solved in a row, zero once a featured day passes unsolved with no skip left
 	Best          uint32                 `protobuf:"varint,3,opt,name=best,proto3" json:"best,omitempty"`                     // longest streak the member ever had
-	LastDay       *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=last_day,json=lastDay,proto3" json:"last_day,omitempty"` // last day, as midnight UTC, that extended the streak
+	LastDay       *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=last_day,json=lastDay,proto3" json:"last_day,omitempty"` // last day, as midnight UTC, that extended the streak or was covered by a skip
+	Skips         uint32                 `protobuf:"varint,5,opt,name=skips,proto3" json:"skips,omitempty"`                   // skips the member has left
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -92,16 +96,24 @@ func (x *Streak) GetLastDay() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Streak) GetSkips() uint32 {
+	if x != nil {
+		return x.Skips
+	}
+	return 0
+}
+
 var File_eolymp_atlas_scoring_streak_proto protoreflect.FileDescriptor
 
 const file_eolymp_atlas_scoring_streak_proto_rawDesc = "" +
 	"\n" +
-	"!eolymp/atlas/scoring_streak.proto\x12\feolymp.atlas\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8a\x01\n" +
+	"!eolymp/atlas/scoring_streak.proto\x12\feolymp.atlas\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa0\x01\n" +
 	"\x06Streak\x12\x1b\n" +
 	"\tmember_id\x18\x01 \x01(\tR\bmemberId\x12\x18\n" +
 	"\acurrent\x18\x02 \x01(\rR\acurrent\x12\x12\n" +
 	"\x04best\x18\x03 \x01(\rR\x04best\x125\n" +
-	"\blast_day\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\alastDayB-Z+github.com/eolymp/go-sdk/eolymp/atlas;atlasb\x06proto3"
+	"\blast_day\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\alastDay\x12\x14\n" +
+	"\x05skips\x18\x05 \x01(\rR\x05skipsB-Z+github.com/eolymp/go-sdk/eolymp/atlas;atlasb\x06proto3"
 
 var (
 	file_eolymp_atlas_scoring_streak_proto_rawDescOnce sync.Once
