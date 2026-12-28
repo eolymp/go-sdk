@@ -75,6 +75,64 @@ func (Wrapup_Medal) EnumDescriptor() ([]byte, []int) {
 	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 0}
 }
 
+type Wrapup_Standing_Metric int32
+
+const (
+	Wrapup_Standing_UNKNOWN_METRIC Wrapup_Standing_Metric = 0
+	Wrapup_Standing_SOLVED         Wrapup_Standing_Metric = 1 // problems solved
+	Wrapup_Standing_ACTIVE_DAYS    Wrapup_Standing_Metric = 2 // days with a solved problem
+	Wrapup_Standing_HARD_PROBLEMS  Wrapup_Standing_Metric = 3 // problems of the two highest difficulty levels solved
+	Wrapup_Standing_TOPIC          Wrapup_Standing_Metric = 4 // problems solved on a topic, compared to members who solved any on it
+	Wrapup_Standing_CONTESTS       Wrapup_Standing_Metric = 5 // contests with a result
+)
+
+// Enum value maps for Wrapup_Standing_Metric.
+var (
+	Wrapup_Standing_Metric_name = map[int32]string{
+		0: "UNKNOWN_METRIC",
+		1: "SOLVED",
+		2: "ACTIVE_DAYS",
+		3: "HARD_PROBLEMS",
+		4: "TOPIC",
+		5: "CONTESTS",
+	}
+	Wrapup_Standing_Metric_value = map[string]int32{
+		"UNKNOWN_METRIC": 0,
+		"SOLVED":         1,
+		"ACTIVE_DAYS":    2,
+		"HARD_PROBLEMS":  3,
+		"TOPIC":          4,
+		"CONTESTS":       5,
+	}
+)
+
+func (x Wrapup_Standing_Metric) Enum() *Wrapup_Standing_Metric {
+	p := new(Wrapup_Standing_Metric)
+	*p = x
+	return p
+}
+
+func (x Wrapup_Standing_Metric) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Wrapup_Standing_Metric) Descriptor() protoreflect.EnumDescriptor {
+	return file_eolymp_community_wrapup_proto_enumTypes[1].Descriptor()
+}
+
+func (Wrapup_Standing_Metric) Type() protoreflect.EnumType {
+	return &file_eolymp_community_wrapup_proto_enumTypes[1]
+}
+
+func (x Wrapup_Standing_Metric) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Wrapup_Standing_Metric.Descriptor instead.
+func (Wrapup_Standing_Metric) EnumDescriptor() ([]byte, []int) {
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 0}
+}
+
 // Wrapup is a summary of what one member did during a year.
 type Wrapup struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
@@ -85,6 +143,7 @@ type Wrapup struct {
 	Solved            int32                  `protobuf:"varint,11,opt,name=solved,proto3" json:"solved,omitempty"`                                                       // problems solved
 	DailySolved       []int32                `protobuf:"varint,12,rep,packed,name=daily_solved,json=dailySolved,proto3" json:"daily_solved,omitempty"`                   // problems solved on each day of the year, starting on January 1
 	HourlySubmissions []int32                `protobuf:"varint,13,rep,packed,name=hourly_submissions,json=hourlySubmissions,proto3" json:"hourly_submissions,omitempty"` // submissions by hour of the day
+	Standing          *Wrapup_Standing       `protobuf:"bytes,14,opt,name=standing,proto3" json:"standing,omitempty"`                                                    // set when the member is in the top 10%
 	FirstProblem      *Wrapup_FirstProblem   `protobuf:"bytes,20,opt,name=first_problem,json=firstProblem,proto3" json:"first_problem,omitempty"`
 	HardWon           *Wrapup_HardWon        `protobuf:"bytes,21,opt,name=hard_won,json=hardWon,proto3" json:"hard_won,omitempty"`
 	Unsolved          *Wrapup_Unsolved       `protobuf:"bytes,22,opt,name=unsolved,proto3" json:"unsolved,omitempty"`
@@ -172,6 +231,13 @@ func (x *Wrapup) GetDailySolved() []int32 {
 func (x *Wrapup) GetHourlySubmissions() []int32 {
 	if x != nil {
 		return x.HourlySubmissions
+	}
+	return nil
+}
+
+func (x *Wrapup) GetStanding() *Wrapup_Standing {
+	if x != nil {
+		return x.Standing
 	}
 	return nil
 }
@@ -423,13 +489,81 @@ func (x *Wrapup_Unsolved) GetAttemptedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+// Standing is where the member did best compared to the other members with a wrap-up that year.
+type Wrapup_Standing struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Metric        Wrapup_Standing_Metric `protobuf:"varint,1,opt,name=metric,proto3,enum=eolymp.community.Wrapup_Standing_Metric" json:"metric,omitempty"`
+	TopPercent    int32                  `protobuf:"varint,2,opt,name=top_percent,json=topPercent,proto3" json:"top_percent,omitempty"` // 1 means the member is in the top 1%
+	Value         int32                  `protobuf:"varint,3,opt,name=value,proto3" json:"value,omitempty"`                             // the member's own number, eg. days for ACTIVE_DAYS
+	TopicId       string                 `protobuf:"bytes,4,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`           // set for TOPIC
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Wrapup_Standing) Reset() {
+	*x = Wrapup_Standing{}
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Wrapup_Standing) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Wrapup_Standing) ProtoMessage() {}
+
+func (x *Wrapup_Standing) ProtoReflect() protoreflect.Message {
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Wrapup_Standing.ProtoReflect.Descriptor instead.
+func (*Wrapup_Standing) Descriptor() ([]byte, []int) {
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3}
+}
+
+func (x *Wrapup_Standing) GetMetric() Wrapup_Standing_Metric {
+	if x != nil {
+		return x.Metric
+	}
+	return Wrapup_Standing_UNKNOWN_METRIC
+}
+
+func (x *Wrapup_Standing) GetTopPercent() int32 {
+	if x != nil {
+		return x.TopPercent
+	}
+	return 0
+}
+
+func (x *Wrapup_Standing) GetValue() int32 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
+func (x *Wrapup_Standing) GetTopicId() string {
+	if x != nil {
+		return x.TopicId
+	}
+	return ""
+}
+
 // Fact is something the member can be proud of, only the ones worth showing are present.
 type Wrapup_Fact struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Fact:
 	//
 	//	*Wrapup_Fact_Medals_
-	//	*Wrapup_Fact_TopSolver_
 	//	*Wrapup_Fact_HardProblem_
 	//	*Wrapup_Fact_RareProblem_
 	//	*Wrapup_Fact_Comeback_
@@ -441,7 +575,7 @@ type Wrapup_Fact struct {
 
 func (x *Wrapup_Fact) Reset() {
 	*x = Wrapup_Fact{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[4]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -453,7 +587,7 @@ func (x *Wrapup_Fact) String() string {
 func (*Wrapup_Fact) ProtoMessage() {}
 
 func (x *Wrapup_Fact) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[4]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -466,7 +600,7 @@ func (x *Wrapup_Fact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Fact.ProtoReflect.Descriptor instead.
 func (*Wrapup_Fact) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4}
 }
 
 func (x *Wrapup_Fact) GetFact() isWrapup_Fact_Fact {
@@ -480,15 +614,6 @@ func (x *Wrapup_Fact) GetMedals() *Wrapup_Fact_Medals {
 	if x != nil {
 		if x, ok := x.Fact.(*Wrapup_Fact_Medals_); ok {
 			return x.Medals
-		}
-	}
-	return nil
-}
-
-func (x *Wrapup_Fact) GetTopSolver() *Wrapup_Fact_TopSolver {
-	if x != nil {
-		if x, ok := x.Fact.(*Wrapup_Fact_TopSolver_); ok {
-			return x.TopSolver
 		}
 	}
 	return nil
@@ -538,10 +663,6 @@ type Wrapup_Fact_Medals_ struct {
 	Medals *Wrapup_Fact_Medals `protobuf:"bytes,1,opt,name=medals,proto3,oneof"`
 }
 
-type Wrapup_Fact_TopSolver_ struct {
-	TopSolver *Wrapup_Fact_TopSolver `protobuf:"bytes,2,opt,name=top_solver,json=topSolver,proto3,oneof"`
-}
-
 type Wrapup_Fact_HardProblem_ struct {
 	HardProblem *Wrapup_Fact_HardProblem `protobuf:"bytes,3,opt,name=hard_problem,json=hardProblem,proto3,oneof"`
 }
@@ -559,8 +680,6 @@ type Wrapup_Fact_Streak_ struct {
 }
 
 func (*Wrapup_Fact_Medals_) isWrapup_Fact_Fact() {}
-
-func (*Wrapup_Fact_TopSolver_) isWrapup_Fact_Fact() {}
 
 func (*Wrapup_Fact_HardProblem_) isWrapup_Fact_Fact() {}
 
@@ -584,7 +703,7 @@ type Wrapup_Round struct {
 
 func (x *Wrapup_Round) Reset() {
 	*x = Wrapup_Round{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[5]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -596,7 +715,7 @@ func (x *Wrapup_Round) String() string {
 func (*Wrapup_Round) ProtoMessage() {}
 
 func (x *Wrapup_Round) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[5]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -609,7 +728,7 @@ func (x *Wrapup_Round) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Round.ProtoReflect.Descriptor instead.
 func (*Wrapup_Round) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 5}
 }
 
 func (x *Wrapup_Round) GetContestId() string {
@@ -657,7 +776,7 @@ type Wrapup_Topic struct {
 
 func (x *Wrapup_Topic) Reset() {
 	*x = Wrapup_Topic{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[6]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -669,7 +788,7 @@ func (x *Wrapup_Topic) String() string {
 func (*Wrapup_Topic) ProtoMessage() {}
 
 func (x *Wrapup_Topic) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[6]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -682,7 +801,7 @@ func (x *Wrapup_Topic) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Topic.ProtoReflect.Descriptor instead.
 func (*Wrapup_Topic) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 5}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 6}
 }
 
 func (x *Wrapup_Topic) GetTopicId() string {
@@ -709,7 +828,7 @@ type Wrapup_Language struct {
 
 func (x *Wrapup_Language) Reset() {
 	*x = Wrapup_Language{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[7]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -721,7 +840,7 @@ func (x *Wrapup_Language) String() string {
 func (*Wrapup_Language) ProtoMessage() {}
 
 func (x *Wrapup_Language) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[7]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -734,7 +853,7 @@ func (x *Wrapup_Language) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Language.ProtoReflect.Descriptor instead.
 func (*Wrapup_Language) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 6}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 7}
 }
 
 func (x *Wrapup_Language) GetLanguage() string {
@@ -762,7 +881,7 @@ type Wrapup_Award struct {
 
 func (x *Wrapup_Award) Reset() {
 	*x = Wrapup_Award{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[8]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -774,7 +893,7 @@ func (x *Wrapup_Award) String() string {
 func (*Wrapup_Award) ProtoMessage() {}
 
 func (x *Wrapup_Award) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[8]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -787,7 +906,7 @@ func (x *Wrapup_Award) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Award.ProtoReflect.Descriptor instead.
 func (*Wrapup_Award) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 7}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 8}
 }
 
 func (x *Wrapup_Award) GetAchievementId() string {
@@ -823,7 +942,7 @@ type Wrapup_Fact_Medals struct {
 
 func (x *Wrapup_Fact_Medals) Reset() {
 	*x = Wrapup_Fact_Medals{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[9]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -835,7 +954,7 @@ func (x *Wrapup_Fact_Medals) String() string {
 func (*Wrapup_Fact_Medals) ProtoMessage() {}
 
 func (x *Wrapup_Fact_Medals) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[9]
+	mi := &file_eolymp_community_wrapup_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -848,7 +967,7 @@ func (x *Wrapup_Fact_Medals) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Fact_Medals.ProtoReflect.Descriptor instead.
 func (*Wrapup_Fact_Medals) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 0}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4, 0}
 }
 
 func (x *Wrapup_Fact_Medals) GetMedals() []Wrapup_Medal {
@@ -875,50 +994,6 @@ func (x *Wrapup_Fact_Medals) GetRank() int32 {
 func (x *Wrapup_Fact_Medals) GetParticipants() int32 {
 	if x != nil {
 		return x.Participants
-	}
-	return 0
-}
-
-type Wrapup_Fact_TopSolver struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Percent       int32                  `protobuf:"varint,1,opt,name=percent,proto3" json:"percent,omitempty"` // percentage of members who solved fewer problems
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Wrapup_Fact_TopSolver) Reset() {
-	*x = Wrapup_Fact_TopSolver{}
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Wrapup_Fact_TopSolver) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Wrapup_Fact_TopSolver) ProtoMessage() {}
-
-func (x *Wrapup_Fact_TopSolver) ProtoReflect() protoreflect.Message {
-	mi := &file_eolymp_community_wrapup_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Wrapup_Fact_TopSolver.ProtoReflect.Descriptor instead.
-func (*Wrapup_Fact_TopSolver) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 1}
-}
-
-func (x *Wrapup_Fact_TopSolver) GetPercent() int32 {
-	if x != nil {
-		return x.Percent
 	}
 	return 0
 }
@@ -957,7 +1032,7 @@ func (x *Wrapup_Fact_HardProblem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Fact_HardProblem.ProtoReflect.Descriptor instead.
 func (*Wrapup_Fact_HardProblem) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 2}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4, 1}
 }
 
 func (x *Wrapup_Fact_HardProblem) GetProblemId() string {
@@ -1002,7 +1077,7 @@ func (x *Wrapup_Fact_RareProblem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Fact_RareProblem.ProtoReflect.Descriptor instead.
 func (*Wrapup_Fact_RareProblem) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 3}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4, 2}
 }
 
 func (x *Wrapup_Fact_RareProblem) GetProblemId() string {
@@ -1055,7 +1130,7 @@ func (x *Wrapup_Fact_Comeback) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Fact_Comeback.ProtoReflect.Descriptor instead.
 func (*Wrapup_Fact_Comeback) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 4}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4, 3}
 }
 
 func (x *Wrapup_Fact_Comeback) GetProblemId() string {
@@ -1113,7 +1188,7 @@ func (x *Wrapup_Fact_Streak) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wrapup_Fact_Streak.ProtoReflect.Descriptor instead.
 func (*Wrapup_Fact_Streak) Descriptor() ([]byte, []int) {
-	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 3, 5}
+	return file_eolymp_community_wrapup_proto_rawDescGZIP(), []int{0, 4, 4}
 }
 
 func (x *Wrapup_Fact_Streak) GetDays() int32 {
@@ -1127,7 +1202,7 @@ var File_eolymp_community_wrapup_proto protoreflect.FileDescriptor
 
 const file_eolymp_community_wrapup_proto_rawDesc = "" +
 	"\n" +
-	"\x1deolymp/community/wrapup.proto\x12\x10eolymp.community\x1a\x1deolymp/atlas/submission.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf7\x14\n" +
+	"\x1deolymp/community/wrapup.proto\x12\x10eolymp.community\x1a\x1deolymp/atlas/submission.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcd\x16\n" +
 	"\x06Wrapup\x12\x1b\n" +
 	"\tmember_id\x18\x01 \x01(\tR\bmemberId\x12\x12\n" +
 	"\x04year\x18\x02 \x01(\x05R\x04year\x12\x1a\n" +
@@ -1136,7 +1211,8 @@ const file_eolymp_community_wrapup_proto_rawDesc = "" +
 	" \x01(\x05R\vsubmissions\x12\x16\n" +
 	"\x06solved\x18\v \x01(\x05R\x06solved\x12!\n" +
 	"\fdaily_solved\x18\f \x03(\x05R\vdailySolved\x12-\n" +
-	"\x12hourly_submissions\x18\r \x03(\x05R\x11hourlySubmissions\x12J\n" +
+	"\x12hourly_submissions\x18\r \x03(\x05R\x11hourlySubmissions\x12=\n" +
+	"\bstanding\x18\x0e \x01(\v2!.eolymp.community.Wrapup.StandingR\bstanding\x12J\n" +
 	"\rfirst_problem\x18\x14 \x01(\v2%.eolymp.community.Wrapup.FirstProblemR\ffirstProblem\x12;\n" +
 	"\bhard_won\x18\x15 \x01(\v2 .eolymp.community.Wrapup.HardWonR\ahardWon\x12=\n" +
 	"\bunsolved\x18\x16 \x01(\v2!.eolymp.community.Wrapup.UnsolvedR\bunsolved\x123\n" +
@@ -1160,11 +1236,23 @@ const file_eolymp_community_wrapup_proto_rawDesc = "" +
 	"\n" +
 	"problem_id\x18\x01 \x01(\tR\tproblemId\x12\x1a\n" +
 	"\battempts\x18\x02 \x01(\x05R\battempts\x12=\n" +
-	"\fattempted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vattemptedAt\x1a\xb7\a\n" +
-	"\x04Fact\x12>\n" +
-	"\x06medals\x18\x01 \x01(\v2$.eolymp.community.Wrapup.Fact.MedalsH\x00R\x06medals\x12H\n" +
+	"\fattempted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vattemptedAt\x1a\x85\x02\n" +
+	"\bStanding\x12@\n" +
+	"\x06metric\x18\x01 \x01(\x0e2(.eolymp.community.Wrapup.Standing.MetricR\x06metric\x12\x1f\n" +
+	"\vtop_percent\x18\x02 \x01(\x05R\n" +
+	"topPercent\x12\x14\n" +
+	"\x05value\x18\x03 \x01(\x05R\x05value\x12\x19\n" +
+	"\btopic_id\x18\x04 \x01(\tR\atopicId\"e\n" +
+	"\x06Metric\x12\x12\n" +
+	"\x0eUNKNOWN_METRIC\x10\x00\x12\n" +
 	"\n" +
-	"top_solver\x18\x02 \x01(\v2'.eolymp.community.Wrapup.Fact.TopSolverH\x00R\ttopSolver\x12N\n" +
+	"\x06SOLVED\x10\x01\x12\x0f\n" +
+	"\vACTIVE_DAYS\x10\x02\x12\x11\n" +
+	"\rHARD_PROBLEMS\x10\x03\x12\t\n" +
+	"\x05TOPIC\x10\x04\x12\f\n" +
+	"\bCONTESTS\x10\x05\x1a\xc6\x06\n" +
+	"\x04Fact\x12>\n" +
+	"\x06medals\x18\x01 \x01(\v2$.eolymp.community.Wrapup.Fact.MedalsH\x00R\x06medals\x12N\n" +
 	"\fhard_problem\x18\x03 \x01(\v2).eolymp.community.Wrapup.Fact.HardProblemH\x00R\vhardProblem\x12N\n" +
 	"\frare_problem\x18\x04 \x01(\v2).eolymp.community.Wrapup.Fact.RareProblemH\x00R\vrareProblem\x12D\n" +
 	"\bcomeback\x18\x05 \x01(\v2&.eolymp.community.Wrapup.Fact.ComebackH\x00R\bcomeback\x12>\n" +
@@ -1174,9 +1262,7 @@ const file_eolymp_community_wrapup_proto_rawDesc = "" +
 	"\n" +
 	"contest_id\x18\x02 \x01(\tR\tcontestId\x12\x12\n" +
 	"\x04rank\x18\x03 \x01(\x05R\x04rank\x12\"\n" +
-	"\fparticipants\x18\x04 \x01(\x05R\fparticipants\x1a%\n" +
-	"\tTopSolver\x12\x18\n" +
-	"\apercent\x18\x01 \x01(\x05R\apercent\x1a,\n" +
+	"\fparticipants\x18\x04 \x01(\x05R\fparticipants\x1a,\n" +
 	"\vHardProblem\x12\x1d\n" +
 	"\n" +
 	"problem_id\x18\x01 \x01(\tR\tproblemId\x1aF\n" +
@@ -1229,58 +1315,60 @@ func file_eolymp_community_wrapup_proto_rawDescGZIP() []byte {
 	return file_eolymp_community_wrapup_proto_rawDescData
 }
 
-var file_eolymp_community_wrapup_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_eolymp_community_wrapup_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_eolymp_community_wrapup_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_eolymp_community_wrapup_proto_goTypes = []any{
 	(Wrapup_Medal)(0),               // 0: eolymp.community.Wrapup.Medal
-	(*Wrapup)(nil),                  // 1: eolymp.community.Wrapup
-	(*Wrapup_FirstProblem)(nil),     // 2: eolymp.community.Wrapup.FirstProblem
-	(*Wrapup_HardWon)(nil),          // 3: eolymp.community.Wrapup.HardWon
-	(*Wrapup_Unsolved)(nil),         // 4: eolymp.community.Wrapup.Unsolved
-	(*Wrapup_Fact)(nil),             // 5: eolymp.community.Wrapup.Fact
-	(*Wrapup_Round)(nil),            // 6: eolymp.community.Wrapup.Round
-	(*Wrapup_Topic)(nil),            // 7: eolymp.community.Wrapup.Topic
-	(*Wrapup_Language)(nil),         // 8: eolymp.community.Wrapup.Language
-	(*Wrapup_Award)(nil),            // 9: eolymp.community.Wrapup.Award
-	(*Wrapup_Fact_Medals)(nil),      // 10: eolymp.community.Wrapup.Fact.Medals
-	(*Wrapup_Fact_TopSolver)(nil),   // 11: eolymp.community.Wrapup.Fact.TopSolver
-	(*Wrapup_Fact_HardProblem)(nil), // 12: eolymp.community.Wrapup.Fact.HardProblem
-	(*Wrapup_Fact_RareProblem)(nil), // 13: eolymp.community.Wrapup.Fact.RareProblem
-	(*Wrapup_Fact_Comeback)(nil),    // 14: eolymp.community.Wrapup.Fact.Comeback
-	(*Wrapup_Fact_Streak)(nil),      // 15: eolymp.community.Wrapup.Fact.Streak
-	(*timestamppb.Timestamp)(nil),   // 16: google.protobuf.Timestamp
-	(atlas.Submission_Verdict)(0),   // 17: eolymp.atlas.Submission.Verdict
+	(Wrapup_Standing_Metric)(0),     // 1: eolymp.community.Wrapup.Standing.Metric
+	(*Wrapup)(nil),                  // 2: eolymp.community.Wrapup
+	(*Wrapup_FirstProblem)(nil),     // 3: eolymp.community.Wrapup.FirstProblem
+	(*Wrapup_HardWon)(nil),          // 4: eolymp.community.Wrapup.HardWon
+	(*Wrapup_Unsolved)(nil),         // 5: eolymp.community.Wrapup.Unsolved
+	(*Wrapup_Standing)(nil),         // 6: eolymp.community.Wrapup.Standing
+	(*Wrapup_Fact)(nil),             // 7: eolymp.community.Wrapup.Fact
+	(*Wrapup_Round)(nil),            // 8: eolymp.community.Wrapup.Round
+	(*Wrapup_Topic)(nil),            // 9: eolymp.community.Wrapup.Topic
+	(*Wrapup_Language)(nil),         // 10: eolymp.community.Wrapup.Language
+	(*Wrapup_Award)(nil),            // 11: eolymp.community.Wrapup.Award
+	(*Wrapup_Fact_Medals)(nil),      // 12: eolymp.community.Wrapup.Fact.Medals
+	(*Wrapup_Fact_HardProblem)(nil), // 13: eolymp.community.Wrapup.Fact.HardProblem
+	(*Wrapup_Fact_RareProblem)(nil), // 14: eolymp.community.Wrapup.Fact.RareProblem
+	(*Wrapup_Fact_Comeback)(nil),    // 15: eolymp.community.Wrapup.Fact.Comeback
+	(*Wrapup_Fact_Streak)(nil),      // 16: eolymp.community.Wrapup.Fact.Streak
+	(*timestamppb.Timestamp)(nil),   // 17: google.protobuf.Timestamp
+	(atlas.Submission_Verdict)(0),   // 18: eolymp.atlas.Submission.Verdict
 }
 var file_eolymp_community_wrapup_proto_depIdxs = []int32{
-	2,  // 0: eolymp.community.Wrapup.first_problem:type_name -> eolymp.community.Wrapup.FirstProblem
-	3,  // 1: eolymp.community.Wrapup.hard_won:type_name -> eolymp.community.Wrapup.HardWon
-	4,  // 2: eolymp.community.Wrapup.unsolved:type_name -> eolymp.community.Wrapup.Unsolved
-	5,  // 3: eolymp.community.Wrapup.facts:type_name -> eolymp.community.Wrapup.Fact
-	6,  // 4: eolymp.community.Wrapup.rounds:type_name -> eolymp.community.Wrapup.Round
-	7,  // 5: eolymp.community.Wrapup.topics:type_name -> eolymp.community.Wrapup.Topic
-	8,  // 6: eolymp.community.Wrapup.languages:type_name -> eolymp.community.Wrapup.Language
-	9,  // 7: eolymp.community.Wrapup.awards:type_name -> eolymp.community.Wrapup.Award
-	16, // 8: eolymp.community.Wrapup.FirstProblem.solved_at:type_name -> google.protobuf.Timestamp
-	17, // 9: eolymp.community.Wrapup.HardWon.verdicts:type_name -> eolymp.atlas.Submission.Verdict
-	16, // 10: eolymp.community.Wrapup.HardWon.attempted_at:type_name -> google.protobuf.Timestamp
-	16, // 11: eolymp.community.Wrapup.HardWon.solved_at:type_name -> google.protobuf.Timestamp
-	16, // 12: eolymp.community.Wrapup.Unsolved.attempted_at:type_name -> google.protobuf.Timestamp
-	10, // 13: eolymp.community.Wrapup.Fact.medals:type_name -> eolymp.community.Wrapup.Fact.Medals
-	11, // 14: eolymp.community.Wrapup.Fact.top_solver:type_name -> eolymp.community.Wrapup.Fact.TopSolver
-	12, // 15: eolymp.community.Wrapup.Fact.hard_problem:type_name -> eolymp.community.Wrapup.Fact.HardProblem
-	13, // 16: eolymp.community.Wrapup.Fact.rare_problem:type_name -> eolymp.community.Wrapup.Fact.RareProblem
-	14, // 17: eolymp.community.Wrapup.Fact.comeback:type_name -> eolymp.community.Wrapup.Fact.Comeback
-	15, // 18: eolymp.community.Wrapup.Fact.streak:type_name -> eolymp.community.Wrapup.Fact.Streak
-	16, // 19: eolymp.community.Wrapup.Round.rated_at:type_name -> google.protobuf.Timestamp
-	0,  // 20: eolymp.community.Wrapup.Round.medal:type_name -> eolymp.community.Wrapup.Medal
-	0,  // 21: eolymp.community.Wrapup.Fact.Medals.medals:type_name -> eolymp.community.Wrapup.Medal
-	16, // 22: eolymp.community.Wrapup.Fact.Comeback.attempted_at:type_name -> google.protobuf.Timestamp
-	16, // 23: eolymp.community.Wrapup.Fact.Comeback.solved_at:type_name -> google.protobuf.Timestamp
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	6,  // 0: eolymp.community.Wrapup.standing:type_name -> eolymp.community.Wrapup.Standing
+	3,  // 1: eolymp.community.Wrapup.first_problem:type_name -> eolymp.community.Wrapup.FirstProblem
+	4,  // 2: eolymp.community.Wrapup.hard_won:type_name -> eolymp.community.Wrapup.HardWon
+	5,  // 3: eolymp.community.Wrapup.unsolved:type_name -> eolymp.community.Wrapup.Unsolved
+	7,  // 4: eolymp.community.Wrapup.facts:type_name -> eolymp.community.Wrapup.Fact
+	8,  // 5: eolymp.community.Wrapup.rounds:type_name -> eolymp.community.Wrapup.Round
+	9,  // 6: eolymp.community.Wrapup.topics:type_name -> eolymp.community.Wrapup.Topic
+	10, // 7: eolymp.community.Wrapup.languages:type_name -> eolymp.community.Wrapup.Language
+	11, // 8: eolymp.community.Wrapup.awards:type_name -> eolymp.community.Wrapup.Award
+	17, // 9: eolymp.community.Wrapup.FirstProblem.solved_at:type_name -> google.protobuf.Timestamp
+	18, // 10: eolymp.community.Wrapup.HardWon.verdicts:type_name -> eolymp.atlas.Submission.Verdict
+	17, // 11: eolymp.community.Wrapup.HardWon.attempted_at:type_name -> google.protobuf.Timestamp
+	17, // 12: eolymp.community.Wrapup.HardWon.solved_at:type_name -> google.protobuf.Timestamp
+	17, // 13: eolymp.community.Wrapup.Unsolved.attempted_at:type_name -> google.protobuf.Timestamp
+	1,  // 14: eolymp.community.Wrapup.Standing.metric:type_name -> eolymp.community.Wrapup.Standing.Metric
+	12, // 15: eolymp.community.Wrapup.Fact.medals:type_name -> eolymp.community.Wrapup.Fact.Medals
+	13, // 16: eolymp.community.Wrapup.Fact.hard_problem:type_name -> eolymp.community.Wrapup.Fact.HardProblem
+	14, // 17: eolymp.community.Wrapup.Fact.rare_problem:type_name -> eolymp.community.Wrapup.Fact.RareProblem
+	15, // 18: eolymp.community.Wrapup.Fact.comeback:type_name -> eolymp.community.Wrapup.Fact.Comeback
+	16, // 19: eolymp.community.Wrapup.Fact.streak:type_name -> eolymp.community.Wrapup.Fact.Streak
+	17, // 20: eolymp.community.Wrapup.Round.rated_at:type_name -> google.protobuf.Timestamp
+	0,  // 21: eolymp.community.Wrapup.Round.medal:type_name -> eolymp.community.Wrapup.Medal
+	0,  // 22: eolymp.community.Wrapup.Fact.Medals.medals:type_name -> eolymp.community.Wrapup.Medal
+	17, // 23: eolymp.community.Wrapup.Fact.Comeback.attempted_at:type_name -> google.protobuf.Timestamp
+	17, // 24: eolymp.community.Wrapup.Fact.Comeback.solved_at:type_name -> google.protobuf.Timestamp
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_eolymp_community_wrapup_proto_init() }
@@ -1288,9 +1376,8 @@ func file_eolymp_community_wrapup_proto_init() {
 	if File_eolymp_community_wrapup_proto != nil {
 		return
 	}
-	file_eolymp_community_wrapup_proto_msgTypes[4].OneofWrappers = []any{
+	file_eolymp_community_wrapup_proto_msgTypes[5].OneofWrappers = []any{
 		(*Wrapup_Fact_Medals_)(nil),
-		(*Wrapup_Fact_TopSolver_)(nil),
 		(*Wrapup_Fact_HardProblem_)(nil),
 		(*Wrapup_Fact_RareProblem_)(nil),
 		(*Wrapup_Fact_Comeback_)(nil),
@@ -1301,7 +1388,7 @@ func file_eolymp_community_wrapup_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_eolymp_community_wrapup_proto_rawDesc), len(file_eolymp_community_wrapup_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
