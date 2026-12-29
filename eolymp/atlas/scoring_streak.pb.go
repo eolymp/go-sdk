@@ -25,8 +25,9 @@ const (
 // Streak counts the problems of the day a member solved on their day, in a row. Days without a problem of the
 // day do not count, so they neither extend nor break it.
 //
-// A member earns a skip when the streak reaches 3, 7 and 15, and then at every multiple of 30. A featured day that
-// passes unsolved uses up one skip and leaves the streak as it was; without a skip the streak ends.
+// A member earns a skip when the streak reaches 3, 7 and 15, and then at every multiple of 30, and holds
+// three at most. A featured day that passes unsolved uses up one skip and leaves the streak as it was; without a
+// skip the streak ends.
 type Streak struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MemberId      string                 `protobuf:"bytes,1,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`

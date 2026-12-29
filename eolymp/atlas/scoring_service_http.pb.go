@@ -204,6 +204,9 @@ func RegisterScoringServiceHttpHandlers(router *mux.Router, prefix string, cli S
 	router.Handle(prefix+"/problems/{problem_id}/scores/{member_id}", _ScoringService_DescribeScore_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.atlas.ScoringService.DescribeScore")
+	router.Handle(prefix+"/members/{member_id}/streak", _ScoringService_DescribeStreak_Rule0(cli)).
+		Methods("GET").
+		Name("eolymp.atlas.ScoringService.DescribeStreak")
 	router.Handle(prefix+"/problems/{problem_id}/grading", _ScoringService_DescribeProblemGrading_Rule0(cli)).
 		Methods("GET").
 		Name("eolymp.atlas.ScoringService.DescribeProblemGrading")
@@ -230,6 +233,30 @@ func _ScoringService_DescribeScore_Rule0(cli ScoringServiceClient) http.Handler 
 		var header, trailer metadata.MD
 
 		out, err := cli.DescribeScore(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
+		if err != nil {
+			_ScoringService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		_ScoringService_HTTPWriteResponse(w, out, header, trailer)
+	})
+}
+
+func _ScoringService_DescribeStreak_Rule0(cli ScoringServiceClient) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		in := &DescribeStreakInput{}
+
+		if err := _ScoringService_HTTPReadQueryString(r, in, 131072); err != nil {
+			_ScoringService_HTTPWriteErrorResponse(w, err)
+			return
+		}
+
+		vars := mux.Vars(r)
+		in.MemberId = vars["member_id"]
+
+		var header, trailer metadata.MD
+
+		out, err := cli.DescribeStreak(r.Context(), in, grpc.Header(&header), grpc.Trailer(&trailer))
 		if err != nil {
 			_ScoringService_HTTPWriteErrorResponse(w, err)
 			return

@@ -117,6 +117,22 @@ func (s *ScoringServiceService) DescribeScore(ctx context.Context, in *DescribeS
 	return out, nil
 }
 
+func (s *ScoringServiceService) DescribeStreak(ctx context.Context, in *DescribeStreakInput) (*DescribeStreakOutput, error) {
+	out := &DescribeStreakOutput{}
+	path := "/members/" + url.PathEscape(in.GetMemberId()) + "/streak"
+
+	// Cleanup URL parameters to avoid any ambiguity
+	if in != nil {
+		in.MemberId = ""
+	}
+
+	if err := s.do(ctx, "GET", path, in, out); err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+
 func (s *ScoringServiceService) DescribeProblemGrading(ctx context.Context, in *DescribeProblemGradingInput) (*DescribeProblemGradingOutput, error) {
 	out := &DescribeProblemGradingOutput{}
 	path := "/problems/" + url.PathEscape(in.GetProblemId()) + "/grading"

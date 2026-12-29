@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	ScoringService_DescribeScore_FullMethodName          = "/eolymp.atlas.ScoringService/DescribeScore"
+	ScoringService_DescribeStreak_FullMethodName         = "/eolymp.atlas.ScoringService/DescribeStreak"
 	ScoringService_DescribeProblemGrading_FullMethodName = "/eolymp.atlas.ScoringService/DescribeProblemGrading"
 )
 
@@ -27,18 +28,21 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// ScoringService reports scoring data for a single problem: how far a member has got on it, and how the
-// problem turns a submission's resource usage into a grade.
+// ScoringService reports scoring data: how far a member has got on a problem, how the problem turns a
+// submission's resource usage into a grade, and the member's problem of the day streak.
 //
-// A call takes its problem from `problem_id`, or from the problem url when the field is empty.
+// A call about a problem takes it from `problem_id`, or from the problem url when the field is empty.
 //
-// Both methods are read-only and report what has already been recorded — they never retest or recompute a
+// All methods are read-only and report what has already been recorded — they never retest or recompute a
 // score. A member score covers the problem as a whole rather than an individual submission; per-submission
 // results come from SubmissionService instead.
 type ScoringServiceClient interface {
 	// DescribeScore returns the score recorded for one member on this problem. A member with nothing
 	// recorded is not an error: the response simply comes back empty.
 	DescribeScore(ctx context.Context, in *DescribeScoreInput, opts ...grpc.CallOption) (*DescribeScoreOutput, error)
+	// DescribeStreak returns the member's problem of the day streak as it is now, with the skips they have left.
+	// A member who never solved a problem of the day is not an error: the response simply comes back empty.
+	DescribeStreak(ctx context.Context, in *DescribeStreakInput, opts ...grpc.CallOption) (*DescribeStreakOutput, error)
 	// DescribeProblemGrading returns the problem's grade ranges, so a caller can map a submission's resource
 	// usage onto a grade itself using the algorithm documented on the ranges field. It grades nothing on its
 	// own, and a problem with no grading configured returns an empty response rather than an error.
@@ -63,6 +67,16 @@ func (c *scoringServiceClient) DescribeScore(ctx context.Context, in *DescribeSc
 	return out, nil
 }
 
+func (c *scoringServiceClient) DescribeStreak(ctx context.Context, in *DescribeStreakInput, opts ...grpc.CallOption) (*DescribeStreakOutput, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DescribeStreakOutput)
+	err := c.cc.Invoke(ctx, ScoringService_DescribeStreak_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *scoringServiceClient) DescribeProblemGrading(ctx context.Context, in *DescribeProblemGradingInput, opts ...grpc.CallOption) (*DescribeProblemGradingOutput, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DescribeProblemGradingOutput)
@@ -77,18 +91,21 @@ func (c *scoringServiceClient) DescribeProblemGrading(ctx context.Context, in *D
 // All implementations should embed UnimplementedScoringServiceServer
 // for forward compatibility.
 //
-// ScoringService reports scoring data for a single problem: how far a member has got on it, and how the
-// problem turns a submission's resource usage into a grade.
+// ScoringService reports scoring data: how far a member has got on a problem, how the problem turns a
+// submission's resource usage into a grade, and the member's problem of the day streak.
 //
-// A call takes its problem from `problem_id`, or from the problem url when the field is empty.
+// A call about a problem takes it from `problem_id`, or from the problem url when the field is empty.
 //
-// Both methods are read-only and report what has already been recorded — they never retest or recompute a
+// All methods are read-only and report what has already been recorded — they never retest or recompute a
 // score. A member score covers the problem as a whole rather than an individual submission; per-submission
 // results come from SubmissionService instead.
 type ScoringServiceServer interface {
 	// DescribeScore returns the score recorded for one member on this problem. A member with nothing
 	// recorded is not an error: the response simply comes back empty.
 	DescribeScore(context.Context, *DescribeScoreInput) (*DescribeScoreOutput, error)
+	// DescribeStreak returns the member's problem of the day streak as it is now, with the skips they have left.
+	// A member who never solved a problem of the day is not an error: the response simply comes back empty.
+	DescribeStreak(context.Context, *DescribeStreakInput) (*DescribeStreakOutput, error)
 	// DescribeProblemGrading returns the problem's grade ranges, so a caller can map a submission's resource
 	// usage onto a grade itself using the algorithm documented on the ranges field. It grades nothing on its
 	// own, and a problem with no grading configured returns an empty response rather than an error.
@@ -104,6 +121,9 @@ type UnimplementedScoringServiceServer struct{}
 
 func (UnimplementedScoringServiceServer) DescribeScore(context.Context, *DescribeScoreInput) (*DescribeScoreOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeScore not implemented")
+}
+func (UnimplementedScoringServiceServer) DescribeStreak(context.Context, *DescribeStreakInput) (*DescribeStreakOutput, error) {
+	return nil, status.Error(codes.Unimplemented, "method DescribeStreak not implemented")
 }
 func (UnimplementedScoringServiceServer) DescribeProblemGrading(context.Context, *DescribeProblemGradingInput) (*DescribeProblemGradingOutput, error) {
 	return nil, status.Error(codes.Unimplemented, "method DescribeProblemGrading not implemented")
@@ -146,6 +166,24 @@ func _ScoringService_DescribeScore_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ScoringService_DescribeStreak_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DescribeStreakInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScoringServiceServer).DescribeStreak(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScoringService_DescribeStreak_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScoringServiceServer).DescribeStreak(ctx, req.(*DescribeStreakInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ScoringService_DescribeProblemGrading_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DescribeProblemGradingInput)
 	if err := dec(in); err != nil {
@@ -174,6 +212,10 @@ var ScoringService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DescribeScore",
 			Handler:    _ScoringService_DescribeScore_Handler,
+		},
+		{
+			MethodName: "DescribeStreak",
+			Handler:    _ScoringService_DescribeStreak_Handler,
 		},
 		{
 			MethodName: "DescribeProblemGrading",
